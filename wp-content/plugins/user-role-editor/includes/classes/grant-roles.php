@@ -18,6 +18,12 @@ class URE_Grant_Roles {
     
     private $lib = null;
     private static $counter = 0;
+    /**
+     * Roles the user of a saved profile has already. They are not a new grant and stay in the list of editable roles
+     *
+     * @var array
+     */
+    private static $keptRoles = array();
     
     
     public function __construct() {
@@ -31,32 +37,214 @@ class URE_Grant_Roles {
     
     
     public function load() {
-        
-        add_action('restrict_manage_users', array($this, 'show_roles_manage_html') );
-        add_action('admin_head', array(User_Role_Editor::get_instance(), 'add_css_to_users_page') );
-        add_action('admin_enqueue_scripts', array($this, 'load_js') );        
-        
+        add_action( 'restrict_manage_users', [$this, 'show_roles_manage_html'] );
+        add_action( 'admin_head', [User_Role_Editor::get_instance(), 'add_css_to_users_page'] );
+        add_action( 'admin_enqueue_scripts', [$this, 'load_js'] );
+
     }
     // end of load()
+
+
+    /**
+     * Intercept WP's built-in "Change Role" bulk action (action=promote) before users.php
+     * processes it. This runs on load-users.php, which fires before the switch statement.
+     */
+    public static function check_promote_bulk_action() {
+        // Let the installed WordPress version tell which action users.php is going to process -
+        // the same call users.php makes itself.  Its request parsing changed over versions
+        // (changeit is checked before filter_action, new_role2 and action2 were dropped later),
+        // and a copy of it kept here went out of sync with core more than once.
+        $list_table = _get_list_table( 'WP_Users_List_Table' );
+        if ( 'promote' !== $list_table->current_action() ) {
+            return;
+        }
+        // The same nonce users.php itself checks before it processes the "Change role to..."
+        // bulk action: the request must come from WordPress's own form.
+        check_admin_referer( 'bulk-users' );
+        if ( empty( $_REQUEST['users'] ) ) {
+            return;
+        }
+        $user_ids = array_map( 'intval', (array) $_REQUEST['users'] );
+        $answer   = self::validate_users( $user_ids );
+        if ( $answer['result'] === 'error' ) {
+            wp_die( esc_html( $answer['message'] ), 403 );
+        }
+        // users.php works with the request values as they are.  sanitize_key() could turn a role
+        // ID into another role or into an empty string, so that no role would be validated at all.
+        // sanitize_text_field() only strips markup and extra whitespace, which no role ID contains:
+        // a valid role ID is validated unchanged, a crafted value can not pass as another role.
+        // WordPress before 5.7 reads new_role2 first, later versions read new_role only.
+        foreach ( array( 'new_role', 'new_role2' ) as $key ) {
+            if ( empty( $_REQUEST[$key] ) || ! is_string( $_REQUEST[$key] ) || 'none' === $_REQUEST[$key] ) {
+                continue;
+            }
+            $role = sanitize_text_field( wp_unslash( $_REQUEST[$key] ) );
+            $answer = self::validate_roles( array( $role => $role ) );
+            if ( $answer['result'] === 'error' ) {
+                wp_die( esc_html( $answer['message'] ), 403 );
+            }
+        }
+        // users.php takes the roles it may give from get_editable_roles(): a role which got
+        // through above is refused by WordPress itself
+        self::restrict_editable_roles();
+    }
+    // end of check_promote_bulk_action()
+
+
+    // WordPress asks get_editable_roles() about the role before it gives the role to a user -
+    // at the user profile page (edit_user()).  Runs right before that, for own and others profile.
+    public static function restrict_editable_roles_at_profile( $user_id ) {
+
+        // The roles the user has at this moment are not a new grant: they stay in the list while the profile is saved
+        $profile_user = get_userdata( (int) $user_id );
+        $kept_roles = array();
+        if ( $profile_user instanceof WP_User ) {
+            $kept_roles = array_map( 'strval', (array) $profile_user->roles );   // the list of role names
+        }
+
+        self::restrict_editable_roles( $kept_roles );
+    }
+    // end of restrict_editable_roles_at_profile()
+
+
+    /**
+     * WordPress asks get_editable_roles() about the role of a new user at the "Add New User" page
+     * (wp_ensure_editable_role()).
+     */
+    public static function restrict_editable_roles_at_user_new() {
+
+        // phpcs:disable WordPress.Security.NonceVerification.Recommended -- the action name is read only to pick the nonce of the submitted WordPress core form, which is verified right below; user-new.php itself reads the action first for the same reason - the nonce to check depends on the action.
+        if ( ! isset( $_REQUEST['action'] ) || ! is_string( $_REQUEST['action'] ) ) {
+            return;
+        }
+        $action = sanitize_key( wp_unslash( $_REQUEST['action'] ) );
+        // phpcs:enable
+        if ( ! in_array( $action, array( 'createuser', 'adduser' ), true ) ) {
+            return;
+        }
+
+        // The same nonce user-new.php itself checks before it processes the submitted form.
+        if ( 'adduser' === $action ) {
+            check_admin_referer( 'add-user', '_wpnonce_add-user' );
+        } else {
+            check_admin_referer( 'create-user', '_wpnonce_create-user' );
+        }
+
+        // The "Add Existing User" invitation stores the posted role in the 'new_user_<key>'
+        // option before WordPress reads get_editable_roles(), and applies it on acceptance
+        // (maybe_add_existing_user_to_blog()). The editable_roles filter below can not stop the
+        // stored value, so the role is validated here, before user-new.php creates the invitation.
+        if ( 'adduser' === $action && ! empty( $_REQUEST['role'] ) && is_string( $_REQUEST['role'] ) ) {
+            $role = sanitize_text_field( wp_unslash( $_REQUEST['role'] ) );
+            $answer = self::validate_roles( array( $role => $role ) );
+            if ( $answer['result'] === 'error' ) {
+                wp_die( esc_html( $answer['message'] ), 403 );
+            }
+        }
+
+        self::restrict_editable_roles();
+    }
+    // end of restrict_editable_roles_at_user_new()
+
+
+    // REST API does not load the admin back-end, so the restrictions registered at admin_init
+    // do not exist there.  The users endpoints check a role against get_editable_roles() themselves.
+    // 'rest_pre_dispatch' fires for every request, including single requests of a batch.
+    public static function restrict_editable_roles_at_rest( $result, $server, $request ) {
+
+        $route = '/' . ltrim( $request->get_route(), '/' );   // like /wp/v2/users/5, no 'wp-json' in it
+        if ( 0 === strpos( $route, '/wp/v2/users' ) && in_array( $request->get_method(), array( 'POST', 'PUT', 'PATCH' ), true ) ) {
+            self::restrict_editable_roles();
+        }
+
+        return $result;
+    }
+    // end of restrict_editable_roles_at_rest()
+
+
+    /**
+     * Remove roles with critical capabilities the current user does not have from the list
+     * WordPress consults before it gives a role to a user.
+     *
+     * @param array $roles
+     * @return array
+     */
+    public static function exclude_roles_with_critical_caps( array $roles ) {
+
+        // Nobody is logged in gives no roles
+        if ( ! is_user_logged_in() ) {
+            return $roles;
+        }
+
+        // Critical capabilities the current user does not have.  get_editable_roles() is read many
+        // times per request, so the current user is asked once per capability, not once per role.
+        $missing_caps = array();
+        foreach ( self::get_critical_caps() as $cap ) {
+            if ( ! current_user_can( $cap ) ) {
+                $missing_caps[] = $cap;
+            }
+        }
+        if ( empty( $missing_caps ) ) {
+            return $roles;
+        }
+        $missing_caps = array_flip( $missing_caps );
+
+        foreach ( $roles as $role => $details ) {
+            $capabilities = isset( $details['capabilities'] ) ? $details['capabilities'] : array();
+            if ( empty( array_filter( array_intersect_key( $capabilities, $missing_caps ) ) ) ) {
+                continue;   // the role does not grant any of them
+            }
+            if ( in_array( (string) $role, self::$keptRoles, true ) ) {
+                continue;   // the user of the saved profile has this role already
+            }
+            unset( $roles[$role] );   // the role grants at least one capability the current user lacks
+        }
+
+        return $roles;
+    }
+    // end of exclude_roles_with_critical_caps()
+
+
+    /**
+     * Keep roles with critical capabilities out of get_editable_roles() until the end of request
+     *
+     * @param array $kept_roles
+     */
+    private static function restrict_editable_roles( array $kept_roles = array() ) {
+
+        self::$keptRoles = $kept_roles;
+        add_filter( 'editable_roles', array( __CLASS__, 'exclude_roles_with_critical_caps' ) );
+    }
+    // end of restrict_editable_roles()
             
     
-    private static function validate_users( array $users ) {
+    public static function validate_users( array $users ) {
 
+	$current_user_id = get_current_user_id();
+	$answer['result'] = 'error';
         foreach ( $users as $user_id ) {
             if ( !is_numeric( $user_id ) ) {
-                return false;
+		$answer['message'] = esc_html__('Invalid data at the users list', 'user-role-editor');
+                return $answer;
             }
+	    if ( (int) $user_id === $current_user_id ) {
+		$answer['message'] = esc_html__('You can not change own user role', 'user-role-editor');
+                return $answer;
+	    }
             if ( !current_user_can( 'promote_user', $user_id ) ) {
-                return false;
+	        $answer['message'] = esc_html__('You can not edit this user', 'user-role-editor') .': '. $user_id;
+                return $answer;
             }
 
             if ( is_multisite() && !is_user_member_of_blog( $user_id ) ) {
-                return false;
+		$answer['message'] = esc_html__('User does not belong to this blog', 'user-role-editor') .' '. $user_id;
+                return $answer;
             }
-
         }
         
-        return true;
+	$answer['result'] = true;
+	
+        return $answer;
     }
     // end of validate_users()
     
@@ -73,15 +261,15 @@ class URE_Grant_Roles {
              return $answer;
         }
         
-        if ( !self::validate_users( $users ) ) {
-            $answer = array('result'=>'error', 'message'=>esc_html__('Can not edit user or invalid data at the users list', 'user-role-editor') );
+	$answer = self::validate_users( $users );
+        if ( $answer['result']==='error' ) {
             return $answer;
         }
         
         $lib = URE_Lib::get_instance();
         $role = $lib->get_request_var('role', 'post', 'string');
-        if ( !self::validate_roles( array($role=>$role) ) ) {
-            $answer = array('result'=>'error', 'message'=>esc_html__('Invalid role', 'user-role-editor') );
+	$answer = self::validate_roles( array($role=>$role) );
+        if ( $answer['result']==='error' ) {            
             return $answer;
         }
         
@@ -154,15 +342,15 @@ class URE_Grant_Roles {
              return $answer;
         }
         
-        if ( !self::validate_users( $users ) ) {
-            $answer = array('result'=>'error', 'message'=>esc_html__('Can not edit user or invalid data at the users list', 'user-role-editor') );
+        $answer = self::validate_users( $users );
+        if ( $answer['result']==='error' ) {
             return $answer;
         }
         
         $lib = URE_Lib::get_instance();
         $role = $lib->get_request_var('role', 'post', 'string');
-        if ( !self::validate_roles( array($role=>$role) ) ) {
-            $answer = array('result'=>'error', 'message'=>esc_html__('Invalid role', 'user-role-editor') );
+	$answer = self::validate_roles( array($role=>$role) );
+        if ( $answer['result']==='error' ) {
             return $answer;
         }
                  
@@ -192,12 +380,88 @@ class URE_Grant_Roles {
         return $answer;
     }
     // end of revoke_role()
+    
+    
+    // Compare role capabilities with the list critical capabilities
+    private static function check_for_critical_caps( $critical_caps, $role_caps ) {
+	
+        foreach ( $critical_caps as $cap ) {
+            // Check the role capabilities first, so current_user_can() runs only for the
+            // critical capabilities the role really carries.
+            if ( ! empty( $role_caps[$cap] ) && ! current_user_can( $cap ) ) {
+		return false;
+            }
+        }
+	
+	return true;
+    }
+    // end of check_role_for_prohibited_capabilities()
+    
+
+    /*
+     * Current user can grant role with one of critical user capabilities only if he can that capability
+     */
+    public static function check_roles_for_critical_caps( $roles ) {
+	
+	$critical_caps = self::get_critical_caps();
+	foreach( $roles as $role ) {
+	    $role_obj = get_role( $role );
+	    $role_caps = $role_obj ? $role_obj->capabilities : array();
+	    if ( !self::check_for_critical_caps( $critical_caps, $role_caps ) ) {
+		return false;
+	    }
+	}
+	
+	return true;
+    }
+    // end of check_roles_for_critical_caps()
+    
+
+    /**
+     * Capabilities prohibited for promotion by the current user: he can give a role with such
+     * capability only if he has the capability himself.  The 'ure_get_critical_capabilities'
+     * filter may change the list, e.g. add 'unfiltered_html' to it.
+     */
+    private static function get_critical_caps() {
+
+	$critical_caps = array(
+	    'activate_plugins',
+	    'create_users',
+	    'delete_plugins',
+	    'delete_users',
+	    'edit_theme_options',
+	    'edit_themes',
+	    'edit_users',
+	    'import',
+	    'install_plugins',
+	    'install_themes',
+	    'manage_network_plugins',
+	    'manage_options',
+	    'switch_themes',
+	    'unfiltered_html',
+	    'ure_edit_roles',
+	    'ure_manage_options',
+	);
+
+	// The capability of the User Role Editor Settings page is computed, not fixed: it is
+	// 'ure_manage_options' on a single site, 'manage_network_plugins' for a network install,
+	// and a site may override it. A role which carries it gives access to the plugin settings,
+	// so it is critical as well.
+	$critical_caps[] = URE_Own_Capabilities::get_settings_capability();
+
+	$critical_caps = apply_filters( 'ure_get_critical_capabilities', $critical_caps );
+
+	return array_values( array_unique( $critical_caps ) );
+    }
+    // end of get_critical_caps()
 
 
-    private static function validate_roles( $roles ) {
+    public static function validate_roles( $roles ) {
 
+	$answer = ['result'=>'error'];
         if ( !is_array( $roles ) ) {
-            return false;
+	    $answer['message'] = esc_html__('Invalid user roles data', 'user-role-editor');
+            return $answer;
         }
         
         $lib = URE_Lib::get_instance();
@@ -205,13 +469,82 @@ class URE_Grant_Roles {
         $valid_roles = array_keys( $editable_roles );
         foreach( $roles as $role ) {
             if ( !in_array( $role, $valid_roles ) ) {
-                return false;
+		$answer['message'] = esc_html__('User role is not allowed', 'user-role-editor');
+                return $answer;
             }
         }
+	
+	if ( !self::check_roles_for_critical_caps( $roles ) ) {
+	    $answer['message'] = esc_html__('Target role contains capabilities you are not allowed to assign.', 'user-role-editor');
+            return $answer;
+	}
         
-        return true;        
+	$answer = ['result'=>'success'];
+	
+        return $answer;        
     }
     // end of validate_roles()
+
+
+    /**
+     * Split role IDs into the roles the current user may assign and the refused ones.
+     *
+     * The validate_roles() method checks a whole list and refuses it as a unit.  Here the same two
+     * checks are applied per role - the role is not editable by the current user
+     * (WordPress get_editable_roles(), which URE filters as well) or it carries a critical
+     * capability the current user does not hold - so the roles which pass can still be
+     * granted while the refused ones are reported.
+     *
+     * @param array $roles Role IDs.
+     * @return array ['allowed'=>array, 'refused'=>array]
+     */
+    public static function split_roles_by_permission( array $roles ) {
+
+        $lib = URE_Lib::get_instance();
+        $valid_roles = array_keys( $lib->get_all_editable_roles() );
+        // Computed once per call: get_critical_caps() runs the 'ure_get_critical_capabilities' filter
+        $critical_caps = self::get_critical_caps();
+        $allowed = array();
+        $refused = array();
+        foreach ( $roles as $role ) {
+            $role_obj = get_role( $role );
+            $role_caps = $role_obj ? $role_obj->capabilities : array();
+            if ( !in_array( $role, $valid_roles ) || !self::check_for_critical_caps( $critical_caps, $role_caps ) ) {
+                $refused[] = $role;
+            } else {
+                $allowed[] = $role;
+            }
+        }
+
+        return array( 'allowed'=>$allowed, 'refused'=>$refused );
+    }
+    // end of split_roles_by_permission()
+
+
+    /**
+     * The message about the roles which were not assigned.  The same text the user profile
+     * page shows for the roles it refused at a profile save.
+     *
+     * @param array $roles Refused role IDs.
+     * @return string
+     */
+    public static function refused_roles_message( array $roles ) {
+
+        $role_names = wp_roles()->get_names();
+        $names = array();
+        foreach ( $roles as $role_id ) {
+            if ( isset( $role_names[$role_id] ) ) {
+                $names[] = esc_html( $role_names[$role_id] ) .' ('. esc_html( $role_id ) .')';
+            } else {
+                $names[] = esc_html( $role_id );
+            }
+        }
+        // translators: %s is the comma separated list of role names which were not assigned
+        $message = sprintf( esc_html__('These roles are not assigned, as you are not allowed to grant them: %s.', 'user-role-editor'), implode(', ', $names) );
+
+        return $message;
+    }
+    // end of refused_roles_message()
         
     
     private static function grant_primary_role_to_user($user_id, $role) {
@@ -306,37 +639,63 @@ class URE_Grant_Roles {
             return $answer;
         }
                 
-        if ( !self::validate_users( $users ) ) {
-            $answer = array('result'=>'error', 'message'=>esc_html__('Can not edit user or invalid data at the users list', 'user-role-editor') );
+	$answer = self::validate_users( $users );
+        if ( $answer['result']==='error' ) {
             return $answer;
+        }
+	
+// Primary role
+        // A refused role is skipped and reported, the other roles are still granted below - the
+        // same per-role behaviour the user profile page applies to its additional roles.
+        $refused_roles = array();
+        $granted = false;
+        $select_primary_role = self::is_select_primary_role( $primary_role );
+        if ( $select_primary_role && $primary_role!==self::NO_ROLE_FOR_THIS_SITE ) {
+            $split = self::split_roles_by_permission( array( $primary_role ) );
+            if ( !empty( $split['refused'] ) ) {
+                $refused_roles = array_merge( $refused_roles, $split['refused'] );
+                $select_primary_role = false;
+            }
+        }
+        if ( $select_primary_role ) {
+            foreach ( $users as $user_id ) {
+                self::grant_primary_role_to_user( $user_id, $primary_role );
+            }
+            $granted = true;
         }
 
-// Primary role       
-        if ( !empty( $primary_role ) && ( $primary_role!==self::NO_ROLE_FOR_THIS_SITE ) && 
-            !self::validate_roles( [$primary_role=>$primary_role] ) ) {
-            $answer = array('result'=>'error', 'message'=>esc_html__('Invalid primary role', 'user-role-editor'));
-            return $answer;
-        }
-                
-        if ( self::is_select_primary_role( $primary_role ) ) {            
-            foreach ( $users as $user_id ) {                
-                self::grant_primary_role_to_user( $user_id, $primary_role );
-            }            
-        }
-        
-// Other roles                
-        if ( !empty( $other_roles ) && !self::validate_roles( $other_roles ) ) {
-            $answer = array('result'=>'error', 'message'=>esc_html__('Invalid data at the other roles list', 'user-role-editor'));
-            return $answer;
-        }
-        
+// Other roles
+        $other_roles_to_grant = array();
         if ( !empty( $other_roles ) ) {
-            foreach( $users as $user_id ) {
-                self::grant_other_roles_to_user( $user_id, $other_roles ); 
-            }                
+            $split = self::split_roles_by_permission( $other_roles );
+            $other_roles_to_grant = $split['allowed'];
+            $refused_roles = array_merge( $refused_roles, $split['refused'] );
         }
+
+        if ( !empty( $other_roles_to_grant ) ) {
+            foreach( $users as $user_id ) {
+                self::grant_other_roles_to_user( $user_id, $other_roles_to_grant );
+            }
+            $granted = true;
+        }
+
+        $refused_roles = array_values( array_unique( $refused_roles ) );
+        $refused_message = '';
+        if ( !empty( $refused_roles ) ) {
+            $refused_message = self::refused_roles_message( $refused_roles );
+            if ( !$granted ) {
+                // Nothing was granted: report it as an error, so the dialog stays open for correction
+                $answer = array( 'result'=>'error', 'message'=>$refused_message, 'refused_roles'=>$refused_roles );
+                return $answer;
+            }
+        }
+
         $answer = array('result'=>'success', 'message'=>esc_html__('Roles were granted to users successfully', 'user-role-editor'));
-        
+        if ( !empty( $refused_roles ) ) {
+            $answer['refused_roles'] = $refused_roles;
+            $answer['refused_message'] = $refused_message;
+        }
+
         return $answer;
     }
     // end of grant_roles()
@@ -382,8 +741,13 @@ class URE_Grant_Roles {
         echo '<option value="'. esc_attr( self::NO_ROLE_FOR_THIS_SITE ) .'">' . esc_html__('&mdash; No role for this site &mdash;', 'user-role-editor') . '</option>'. PHP_EOL;
 ?>        
         </select>
+        <?php
+        // The Role Auto-Expire Pro add-on renders the primary role expiration block here -
+        // below the select, above the separator, so it visually belongs to the primary role row.
+        do_action( 'ure_grant_roles_after_primary_role' );
+        ?>
         <hr/>
-<?php        
+<?php
     }
     // end of select_primary_role_html()
             
@@ -434,7 +798,15 @@ class URE_Grant_Roles {
         $data = self::get_user_roles( $user_id );
         ob_start();
         self::select_primary_role_html( $data['primary_role'] );
-        self::select_other_roles_html( $data['other_roles'] );
+        // The Role Auto-Expire Pro add-on can replace the "Other Roles" checkbox list with
+        // its own version which adds a per-role expiration block to every row
+        // (like it does at the user profile page "Assigned Roles & Expiration" section).
+        $other_roles_html = apply_filters( 'ure_grant_roles_other_roles_html', null, $data['other_roles'] );
+        if ( $other_roles_html===null ) {
+            self::select_other_roles_html( $data['other_roles'] );
+        } else {
+            echo $other_roles_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Pro add-on markup built with escaping at output time.
+        }
         $output = ob_get_clean();
         $answer = array('result'=>'success', 'message'=>'Grant roles dialog HTML', 'html'=>$output );
         
@@ -520,6 +892,7 @@ class URE_Grant_Roles {
         ));
     }
     // end of load_js()
+    
     
 }
 // end of URE_Grant_Roles class

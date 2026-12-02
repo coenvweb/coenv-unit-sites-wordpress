@@ -1,14 +1,13 @@
 <?php
 /*
 Plugin Name: External Links
-Plugin URI: http://www.semiologic.com/software/external-links/
 Description: Marks outbound links as such, with various effects that are configurable under <a href="options-general.php?page=external-links">Settings / External Links</a>.
-Version: 6.8.1
+Version: 6.8.3
 Author: Denis de Bernardy & Mike Koepke
-Author URI: https://www.semiologic.com
 Text Domain: sem-external-links
 Domain Path: /lang
-License: Dual licensed under the MIT and GPLv2 licenses
+License: GPLv2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
 */
 
 /*
@@ -19,7 +18,13 @@ This software is copyright Denis de Bernardy & Mike Koepke, and is distributed u
 
 **/
 
-define('sem_external_links_version', '6.8.1');
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+define('sem_external_links_version', '6.8.3');
+
+require_once dirname( __FILE__ ) . '/sem-external-links-html.php';
 
 /**
  * external_links
@@ -84,7 +89,7 @@ class sem_external_links {
 	{
 		load_plugin_textdomain(
 			$domain,
-			FALSE,
+			false,
 			dirname(plugin_basename(__FILE__)) . '/lang'
 		);
 	}
@@ -181,47 +186,79 @@ class sem_external_links {
 	 **/
 
 	function process_content($text, $context = "global") {
+		if ( !is_string($text) )
+			return $text;
+
 		// short circuit if there's no anchors at all in the text
-		if ( false === stripos($text, '<a ') )
+		if ( false === stripos($text, '<a') )
 			return($text);
 
-		$escape_needed = array( 'global', 'content', 'widgets' );
-		if ( in_array($context, $escape_needed ) ) {
-			global $escape_anchor_filter;
-			$escape_anchor_filter = array();
+		// Only start tags found by the scanner are edited, each by attribute offsets, so an
+		// attribute value is never mistaken for markup. Script, style and textarea contents
+		// are never tags to the scanner; object (and pre and code when exclude_code_blocks
+		// is on) are skipped here; in the whole-page buffer, so is everything up to </head>.
+		$segments = sem_external_links_html::scan($text);
+		$count = count($segments);
 
-			$text = $this->escape($text, $context);
+		$skip = array( 'object' => true );
+		if ( $this->opts['exclude_code_blocks'] ) {
+			$skip['pre'] = true;
+			$skip['code'] = true;
 		}
 
-		// find all occurrences of anchors and fill matches with links
-		preg_match_all("/
-					<\s*a\s+
-					([^<>]+)
-					>
-					(.*?)
-					<\s*\/\s*a\s*>
-					/isx", $text, $matches, PREG_SET_ORDER);
-
-		$raw_links = array();
-		$processed_links = array();
-
-		foreach ($matches as $match)
-		{
-			$updated_link = $this->process_link($match);
-			if ( $updated_link ) {
-				$raw_links[]     = $match[0];
-				$processed_links[] = $updated_link;
+		$first = 0;
+		if ( $context == 'global' ) {
+			for ( $i = 0; $i < $count; $i++ ) {
+				if ( 'end' === $segments[$i]['type'] && 'head' === $segments[$i]['name'] ) {
+					$first = $i + 1;
+					break;
+				}
 			}
 		}
 
-		if ( !empty($raw_links) && !empty($processed_links) )
-			$text = str_replace($raw_links, $processed_links, $text);
+		$out = '';
+		$done = 0;
+		$depth = 0;
+		for ( $i = $first; $i < $count; $i++ ) {
+			$segment = $segments[$i];
+			if ( 'start' !== $segment['type'] && 'end' !== $segment['type'] )
+				continue;
 
-		if ( in_array($context, $escape_needed ) ) {
-			$text = $this->unescape($text);
+			if ( isset($skip[$segment['name']]) ) {
+				if ( 'start' === $segment['type'] )
+					$depth++;
+				elseif ( $depth > 0 )
+					$depth--;
+				continue;
+			}
+
+			if ( $depth > 0 || 'start' !== $segment['type'] || 'a' !== $segment['name'] )
+				continue;
+
+			// the anchor's body runs to the next </a>; an anchor without one is left alone
+			$body_start = $segment['offset'] + $segment['length'];
+			$body_end = false;
+			for ( $j = $i + 1; $j < $count; $j++ ) {
+				if ( 'end' === $segments[$j]['type'] && 'a' === $segments[$j]['name'] ) {
+					$body_end = $segments[$j]['offset'];
+					break;
+				}
+			}
+			if ( false === $body_end )
+				continue;
+
+			$tag = substr($text, $segment['offset'], $segment['length']);
+			$updated_link = $this->process_link($tag, $segment, substr($text, $body_start, $body_end - $body_start));
+			if ( $updated_link ) {
+				$out .= substr($text, $done, $segment['offset'] - $done) . $updated_link;
+				$done = $body_start;
+			}
 		}
 
-		return $text;
+		if ( 0 === $done )
+			return $text;
+
+		return $out . substr($text, $done);
 	} # process_content()
 
 
@@ -270,93 +307,17 @@ class sem_external_links {
 	}
 
 	/**
-	 * escape()
+	 * process_link()
 	 *
-	 * @param string $text
-	 * @param string $context
-	 * @return string $text
+	 * @param string $tag the anchor's start tag
+	 * @param array $segment its sem_external_links_html::scan() segment
+	 * @param string $body the html between the start tag and its </a>
+	 * @return string|false $tag the rewritten start tag, or false to leave it alone
 	 **/
 
-	function escape($text, $context) {
-		global $escape_anchor_filter;
-
-		if ( !isset($escape_anchor_filter) )
-			$escape_anchor_filter = array();
-
-		$exclusions = array();
-
-		if ( $context == 'global' ) {
-			$exclusions['head'] = "/
-							.*?
-							<\s*\/\s*head\s*>
-							/isx";
-		}
-
-		$ignore_blocks = 'script|style|object|textarea';
-		if ( $this->opts['exclude_code_blocks'] ) {
-			$ignore_blocks .= '|pre|code';
-		}
-
-		$exclusions['blocks'] = "/
-						<\s*(" . $ignore_blocks . ")(?:\s.*?)?>
-						.*?
-						<\s*\/\s*\\1\s*>
-						/isx";
-
-		foreach ( $exclusions as $regex ) {
-			$text = preg_replace_callback($regex, array($this, 'escape_callback'), $text);
-		}
-
-		return $text;
-	} # escape()
-
-
-	/**
-	 * escape_callback()
-	 *
-	 * @param array $match
-	 * @return string $text
-	 **/
-
-	function escape_callback($match) {
-		global $escape_anchor_filter;
-
-		$tag_id = "----escape_sem_external_links:" . md5($match[0]) . "----";
-		$escape_anchor_filter[$tag_id] = $match[0];
-
-		return $tag_id;
-	} # escape_callback()
-
-
-	/**
-	 * unescape()
-	 *
-	 * @param string $text
-	 * @return string $text
-	 **/
-
-	function unescape($text) {
-		global $escape_anchor_filter;
-
-		if ( !$escape_anchor_filter )
-			return $text;
-
-		$unescape = array_reverse($escape_anchor_filter);
-
-		return str_replace(array_keys($unescape), array_values($unescape), $text);
-	} # unescape()
-
-
-	/**
-	 * filter_callback()
-	 *
-	 * @param array $match
-	 * @return string $str
-	 **/
-
-	function process_link($match) {
+	function process_link($tag, $segment, $body) {
 		# parse anchor
-		$anchor = $this->parse_anchor($match);
+		$anchor = $this->parse_anchor($segment, $body);
 
 		if ( !$anchor )
 			return false;
@@ -365,7 +326,7 @@ class sem_external_links {
 		$anchor = $this->filter_anchor( $anchor );
 
 		if ( $anchor )
-			$anchor = $this->build_anchor($match[0], $anchor);
+			$anchor = $this->build_anchor($tag, $segment, $anchor);
 
 		return $anchor;
 	} # process_link()
@@ -374,20 +335,26 @@ class sem_external_links {
 	/**
 	 * parse_anchor()
 	 *
-	 * @param array $match
+	 * @param array $segment
+	 * @param string $body
 	 * @return array $anchor
 	 **/
 
-	function parse_anchor($match) {
+	function parse_anchor($segment, $body) {
 		$anchor = array();
-		$anchor['attr'] = $this->parseAttributes( $match[1] );
+		$anchor['attr'] = array();
+		foreach ( $segment['attrs'] as $attr )
+			$anchor['attr'][$attr['name']] = $attr['value'];
 
-		if ( !is_array($anchor['attr']) || empty($anchor['attr']['href']) # parser error or no link
-		|| trim($anchor['attr']['href']) != esc_attr($anchor['attr']['href'], null, 'db') ) # likely a script
+		# attribute values as written, to tell later which ones changed
+		$anchor['raw'] = $anchor['attr'];
+
+		if ( empty($anchor['attr']['href']) # no link
+		|| trim($anchor['attr']['href']) != esc_attr($anchor['attr']['href']) ) # likely a script
 			return false;
 
 		foreach ( array('class', 'rel') as $attr ) {
-			if ( !isset($anchor['attr'][$attr]) ) {
+			if ( !isset($anchor['attr'][$attr]) || '' === $anchor['attr'][$attr] ) {
 				$anchor['attr'][$attr] = array();
 			} else {
 				$anchor['attr'][$attr] = explode(' ', $anchor['attr'][$attr]);
@@ -395,7 +362,7 @@ class sem_external_links {
 			}
 		}
 
-		$anchor['body'] = $match[2];
+		$anchor['body'] = $body;
 
 		$anchor['attr']['href'] = @html_entity_decode($anchor['attr']['href'], ENT_COMPAT, get_option('blog_charset'));
 
@@ -406,14 +373,19 @@ class sem_external_links {
 	/**
 	 * build_anchor()
 	 *
-	 * @param $link
+	 * Sets class, rel and target on the start tag, touching only the attributes whose
+	 * value changed, through sem_external_links_html::rewrite_start_tag().
+	 *
+	 * @param string $tag
+	 * @param array $segment
 	 * @param array $anchor
-	 * @return string $anchor
+	 * @return string|false $tag
 	 */
 
-	function build_anchor($link, $anchor) {
+	function build_anchor($tag, $segment, $anchor) {
 
 		$attrs = array( 'class', 'rel', 'target');
+		$changes = array();
 
 		foreach ( $attrs as $attr ) {
 			if ( isset($anchor['attr'][$attr]) ) {
@@ -427,59 +399,17 @@ class sem_external_links {
 					$new_attr_value = $values;
 				}
 
-				if ( $new_attr_value )
-					$link = $this->update_attribute($link, $attr, $new_attr_value);
+				if ( $new_attr_value
+					&& ( !isset($anchor['raw'][$attr]) || $anchor['raw'][$attr] !== $new_attr_value ) )
+					$changes[$attr] = $new_attr_value;
 			}
 		}
 
-		return $link;
+		if ( !$changes )
+			return false;
+
+		return sem_external_links_html::rewrite_start_tag($tag, $segment['attrs'], $segment['close_at'], $changes);
 	} # build_anchor()
-
-
-	/**
-	 * Updates attribute of an HTML tag.
-	 *
-	 * @param $html
-	 * @param $attr_name
-	 * @param $new_attr_value
-	 * @return string
-	 */
-	function update_attribute($html, $attr_name, $new_attr_value) {
-
-		$attr_value     = false;
-		$quote          = false; // quotes to wrap attribute values
-
-		preg_match('/(<a.*>)/isU', $html, $match);
-
-		$link_str = $match[1];
-		if ($link_str == "")
-			return $html;
-
-		$re = '/' . preg_quote($attr_name) . '=([\'"])?((?(1).+?|[^\s>]+))(?(1)\1)/is';
-		if (preg_match($re, $link_str, $matches)
-		) {
-			// two possible ways to get existing attributes
-			$attr_value = $matches[2];
-
-			$quote = false !== stripos($html, $attr_name . "='") ? "'" : '"';
-		}
-
-		if ($attr_value)
-		{
-			//replace current attribute
-			$html = str_ireplace("$attr_name=" . $quote . "$attr_value" . $quote,
-				$attr_name . '="' . esc_attr($new_attr_value) . '"', $html);
-		}
-		else {
-			// attribute does not currently exist, add it
-			$pos = strpos( $html, '>' );
-			if ($pos !== false) {
-				$html = substr_replace( $html, " $attr_name=\"" . esc_attr($new_attr_value) . '">', $pos, strlen('>') );
-			}
-		}
-
-		return $html;
-	} # update_attribute()
 
 	/**
 	 * filter_anchor()
@@ -558,29 +488,6 @@ class sem_external_links {
 			return null;
 	} # filter_anchor()
 
-
-	function parseAttributes($text) {
-	    $attributes = array();
-	    $pattern = '#(?(DEFINE)
-	            (?<name>[a-zA-Z][a-zA-Z0-9-:]*)
-	            (?<value_double>"[^"]+")
-	            (?<value_single>\'[^\']+\')
-	            (?<value_none>[^\s>]+)
-	            (?<value>((?&value_double)|(?&value_single)|(?&value_none)))
-	        )
-	        (?<n>(?&name))(=(?<v>(?&value)))?#xs';
-
-	    if (preg_match_all($pattern, $text, $matches, PREG_SET_ORDER)) {
-	        foreach ($matches as $match) {
-	            $attributes[$match['n']] = isset($match['v'])
-	                ? trim($match['v'], '\'"')
-	                : null;
-	        }
-	    }
-
-	    return $attributes;
-	}
-
 	/**
 	 * is_external()
 	 *
@@ -589,10 +496,6 @@ class sem_external_links {
 	 **/
 
 	function is_external($url) {
-		if ( (substr($url, 0, 2) != '//') && (strpos($url, 'http://') !== false)
-			&& (strpos($url, 'https://') !== false) )
-			return false;
-
 		if ( $url == 'http://' || $url == 'https://' )
 			return false;
 
@@ -603,7 +506,8 @@ class sem_external_links {
 		static $site_domain;
 
 		if ( !isset($site_domain) ) {
-			$site_domain = home_url();
+			// home_url() arrived in WordPress 3.0; 2.8 and 2.9 only have the home option.
+			$site_domain = function_exists('home_url') ? home_url() : get_option('home');
 			$site_domain = parse_url($site_domain);
 			$site_domain = $site_domain['host'];
             if ($site_domain == false)

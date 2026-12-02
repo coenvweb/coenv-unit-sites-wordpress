@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the External Links package.
 msgid ""
 msgstr ""
-"Project-Id-Version: External Links 6.6\n"
+"Project-Id-Version: External Links 6.8.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sem-external-"
 "links\n"
 "POT-Creation-Date: 2015-09-25 16:41:00+00:00\n"
@@ -136,7 +136,7 @@ msgstr ""
 
 #: sem-external-links-admin.php:274
 msgid ""
-"Links found inside either &ltcode&gt or &ltpre&gt html tags will be ignored."
+"Links found inside either &lt;code&gt; or &lt;pre&gt; html tags will be ignored."
 msgstr ""
 
 #: sem-external-links-admin.php:280

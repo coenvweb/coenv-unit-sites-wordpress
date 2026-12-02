@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-10-29T04:26:37+00:00\n"
-"PO-Revision-Date: 2026-10-31 16:50+0000\n"
+"PO-Revision-Date: 2026-11-24 22:44+0000\n"
 "X-Generator: WP-CLI 2.13.0-alpha\n"
 "X-Domain: revisionary\n"
 "% 100 >= 3 && n % 100 <= 10 ? 3 : n % 100 >= 11 ? 4 : 5);\n"
@@ -19,17 +19,17 @@ msgstr ""
 "&& n%100<=10 ? 3: n%100>=11 ? 4 : 5);\n"
 "Plural-Forms: nplurals=6; plural=(n == 0 ? 0 : n == 1 ? 1 : n == 2 ? 2 : n % 100 >= 3 && n % 100 <= 10 ? 3 : n % 100 >= 11 ? 4 : 5);\n"
 
-#: revisionary.php:5
+#: revisionary.php:3
 #. Plugin Name of the plugin
 msgid "PublishPress Revisions Free"
 msgstr "PublishPress Revisions Free"
 
-#: revisionary.php:7
+#: revisionary.php:4
 #. Plugin URI of the plugin
 msgid "https://publishpress.com/revisionary/"
 msgstr "https://publishpress.com/revisionary/"
 
-#: revisionary.php:9
+#: revisionary.php:5
 #. Description of the plugin
 msgid ""
 "Maintain published content with teamwork and precision using the Revisions "
@@ -38,12 +38,13 @@ msgstr ""
 "الحفاظ على المحتوى المنشور من خلال العمل الجماعي والدقة باستخدام نموذج "
 "التعديلات لتقديم التغييرات والموافقة عليها وجدولتها."
 
-#: revisionary.php:11
+#: revisionary.php:6
+#: includes/Mcp/bootstrap.php:16
 #. Author of the plugin
 msgid "PublishPress"
 msgstr "PublishPress"
 
-#: revisionary.php:13
+#: revisionary.php:7
 #. Author URI of the plugin
 msgid "https://publishpress.com"
 msgstr "https://publishpress.com"
@@ -65,7 +66,7 @@ msgid "Migration failed."
 msgstr "فشلت عملية الترحيل."
 
 #: admin/action-scheduler_rvy.php:105
-#: admin/action-scheduler_rvy.php:282
+#: admin/action-scheduler_rvy.php:302
 msgid "Permission denied."
 msgstr "تم رفض الإذن."
 
@@ -86,88 +87,88 @@ msgstr "%d مراجعة مجدولة متبقية."
 msgid "Scheduled Revision migration complete."
 msgstr "اكتمل ترحيل المراجعة المجدولة."
 
-#: admin/action-scheduler_rvy.php:173
-#: admin/action-scheduler_rvy.php:174
+#: admin/action-scheduler_rvy.php:193
+#: admin/action-scheduler_rvy.php:194
 #: admin/admin_rvy.php:282
 #: admin/revision-queue_rvy.php:172
-#: rvy_init-functions.php:370
+#: rvy_init-functions.php:382
 #: visual-compare_rvy.php:176
 msgid "Scheduled Revisions"
 msgstr "تم جدولة المراجعات"
 
-#: admin/action-scheduler_rvy.php:189
+#: admin/action-scheduler_rvy.php:209
 msgid "Scheduling Log"
 msgstr "سجل الجدولة"
 
-#: admin/action-scheduler_rvy.php:191
-#: admin/admin-posts_rvy.php:289
-#: admin/class-list-table-archive.php:582
-#: admin/post-edit-block-ui_rvy.php:165
+#: admin/action-scheduler_rvy.php:211
+#: admin/admin-posts_rvy.php:292
+#: admin/class-list-table-archive.php:477
+#: admin/post-edit-block-ui_rvy.php:171
 #: admin/post-edit_rvy.php:136
-#: rvy_init-functions.php:477
+#: rvy_init-functions.php:489
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3204
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3205
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3457
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3204
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3205
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3457
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3225
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3226
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3478
 msgid "Revision"
 msgstr "مراجعة"
 
-#: admin/action-scheduler_rvy.php:192
-#: admin/class-list-table_rvy.php:2199
-#: admin/history_rvy.php:1423
-#: admin/post-editor-workflow-ui_rvy.php:71
-#: admin/post-editor-workflow-ui_rvy.php:112
-#: admin/post-editor-workflow-ui_rvy.php:230
+#: admin/action-scheduler_rvy.php:212
+#: admin/class-list-table_rvy.php:2223
+#: admin/history_rvy.php:1427
+#: admin/post-editor-workflow-ui_rvy.php:74
+#: admin/post-editor-workflow-ui_rvy.php:115
+#: admin/post-editor-workflow-ui_rvy.php:233
 #: admin/RevisionEditSubmitMetabox.php:125
 msgid "Preview"
 msgstr "معاينة"
 
-#: admin/action-scheduler_rvy.php:193
-#: admin/action-scheduler_rvy.php:381
-#: admin/action-scheduler_rvy.php:438
+#: admin/action-scheduler_rvy.php:213
+#: admin/action-scheduler_rvy.php:411
+#: admin/action-scheduler_rvy.php:468
 msgid "Hook"
 msgstr "خطاف"
 
-#: admin/action-scheduler_rvy.php:194
-#: admin/class-list-table_rvy.php:818
-#: admin/options.php:1242
+#: admin/action-scheduler_rvy.php:214
+#: admin/class-list-table_rvy.php:825
+#: admin/options.php:1364
 msgid "Publication"
 msgstr "نشر"
 
-#: admin/action-scheduler_rvy.php:195
-#: admin/action-scheduler_rvy.php:382
-#: admin/action-scheduler_rvy.php:439
+#: admin/action-scheduler_rvy.php:215
+#: admin/action-scheduler_rvy.php:412
+#: admin/action-scheduler_rvy.php:469
 msgid "Arguments"
 msgstr "المعطيات"
 
-#: admin/action-scheduler_rvy.php:196
-#: admin/action-scheduler_rvy.php:383
-#: admin/action-scheduler_rvy.php:440
+#: admin/action-scheduler_rvy.php:216
+#: admin/action-scheduler_rvy.php:413
+#: admin/action-scheduler_rvy.php:470
 msgid "Scheduled Date"
 msgstr "التاريخ المجدول"
 
-#: admin/action-scheduler_rvy.php:197
-#: admin/action-scheduler_rvy.php:392
-#: admin/action-scheduler_rvy.php:441
+#: admin/action-scheduler_rvy.php:217
+#: admin/action-scheduler_rvy.php:422
+#: admin/action-scheduler_rvy.php:471
 msgid "Log"
 msgstr "سجل"
 
-#: admin/action-scheduler_rvy.php:205
+#: admin/action-scheduler_rvy.php:225
 msgid "Search revision or hook ID"
 msgstr "ابحث عن مراجعة أو معرف خطاف"
 
-#: admin/action-scheduler_rvy.php:258
-#: admin/class-list-table_rvy.php:851
+#: admin/action-scheduler_rvy.php:278
+#: admin/class-list-table_rvy.php:858
 msgid "View preview"
 msgstr "عرض المعاينة"
 
-#: admin/action-scheduler_rvy.php:286
+#: admin/action-scheduler_rvy.php:309
 #, php-format
 msgid ""
 "Note: %1$d Revision is scheduled for future publication with legacy "
-"triggering. %2$s for better reliability."
+"triggering."
 msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
@@ -176,128 +177,138 @@ msgstr[3] ""
 msgstr[4] ""
 msgstr[5] ""
 "Note: %1$d Revisions are scheduled for future publication with legacy "
-"triggering. %2$s for better reliability."
-msgstr[0] ""
-"ملاحظة: %1$d مراجعة مجدولة للنشر في المستقبل مع تفعيل قديم. %2$s لتحسين "
-"الاعتمادية.|ملاحظة: %1$d مراجعات مجدولة للنشر في المستقبل مع تفعيل قديم. "
-"%2$s لتحسين الاعتمادية."
+"triggering."
+msgstr[0] "ملاحظة: من المقرر نشر %1$d مراجعة في المستقبل مع تفعيل قديم."
+msgstr[1] "ملاحظة: من المقرر نشر %1$d مراجعات في المستقبل مع تفعيل قديم."
+msgstr[2] "ملاحظة: من المقرر نشر %1$d مراجعة في المستقبل مع تفعيل قديم."
+msgstr[3] "ملاحظة: من المقرر نشر %1$d مراجعات في المستقبل مع تفعيل قديم."
+msgstr[4] "ملاحظة: من المقرر نشر %1$d مراجعة في المستقبل مع تفعيل قديم."
+msgstr[5] "ملاحظة: من المقرر نشر %1$d مراجعات في المستقبل مع تفعيل قديم."
 
-#: admin/action-scheduler_rvy.php:292
-msgid "Migrate it to Action Scheduler"
-msgid_plural "Migrate those to Action Scheduler"
-msgstr[0] "ترحيلها إلى جدول الإجراءات"
-msgstr[1] "ترحيل تلك إلى جدول الإجراءات"
+#: admin/action-scheduler_rvy.php:318
+msgid "Migrate it to Action Scheduler for better reliability"
+msgid_plural "Migrate those to Action Scheduler for better reliability"
+msgstr[0] ""
+msgstr[1] ""
 msgstr[2] ""
 msgstr[3] ""
 msgstr[4] ""
 msgstr[5] ""
 
-#: admin/action-scheduler_rvy.php:371
-#: admin/action-scheduler_rvy.php:420
+#: admin/action-scheduler_rvy.php:341
+msgid ""
+"Scheduler details show up to 100 accessible scheduled revisions and their "
+"10 most recent actions. Historical logs are omitted from this view."
+msgstr ""
+"تفاصيل الجدول الزمني تعرض حتى 100 تعديل مجدول قابل للوصول و10 من أحدث "
+"الإجراءات. تم استبعاد السجلات التاريخية من هذه العرض."
+
+#: admin/action-scheduler_rvy.php:401
+#: admin/action-scheduler_rvy.php:450
 msgid "Missed Schedule"
 msgstr "جدول مفقود"
 
-#: admin/action-scheduler_rvy.php:371
-#: admin/action-scheduler_rvy.php:423
-#: admin/action-scheduler_rvy.php:428
-#: admin/class-list-table_rvy.php:1681
+#: admin/action-scheduler_rvy.php:401
+#: admin/action-scheduler_rvy.php:453
+#: admin/action-scheduler_rvy.php:458
+#: admin/class-list-table_rvy.php:1688
 #: admin/revisions.php:72
-#: rvy_init-functions.php:371
+#: rvy_init-functions.php:383
 msgid "Scheduled"
 msgstr "مجدوَل"
 
-#: admin/action-scheduler_rvy.php:374
+#: admin/action-scheduler_rvy.php:404
 msgid "Scheduler"
 msgstr "جدولة"
 
-#: admin/action-scheduler_rvy.php:374, fuzzy
+#: admin/action-scheduler_rvy.php:404, fuzzy
 msgid "WP-Cron"
 msgstr "WP-Cron"
 
-#: admin/action-scheduler_rvy.php:377
+#: admin/action-scheduler_rvy.php:407
 msgid "Non-repeating"
 msgstr "غير متكرر"
 
-#: admin/action-scheduler_rvy.php:379
+#: admin/action-scheduler_rvy.php:409
 #, php-format
 msgid "%s seconds"
 msgstr "%s ثواني"
 
-#: admin/action-scheduler_rvy.php:384
+#: admin/action-scheduler_rvy.php:414
 msgid "Recurrence"
 msgstr "تكرار"
 
-#: admin/action-scheduler_rvy.php:387
+#: admin/action-scheduler_rvy.php:417
 msgid "Requested Publication"
 msgstr "النشر المطلوب"
 
-#: admin/action-scheduler_rvy.php:389
+#: admin/action-scheduler_rvy.php:419
 msgid "Event"
 msgstr "حدث"
 
-#: admin/action-scheduler_rvy.php:390
+#: admin/action-scheduler_rvy.php:420
 msgid "No matching WP-Cron event was found."
 msgstr "لم يتم العثور على حدث WP-Cron مطابق."
 
-#: admin/action-scheduler_rvy.php:393
+#: admin/action-scheduler_rvy.php:423
 msgid ""
 "WP-Cron does not retain an execution log. These details show the currently "
 "registered events only."
 msgstr "WP-Cron لا يحتفظ بسجل التنفيذ. تظهر هذه التفاصيل الأحداث المسجلة حاليًا فقط."
 
-#: admin/action-scheduler_rvy.php:395
-#: admin/action-scheduler_rvy.php:443
+#: admin/action-scheduler_rvy.php:425
+#: admin/action-scheduler_rvy.php:473
 msgid "Click to view scheduling log."
 msgstr "انقر لعرض سجل الجدولة."
 
-#: admin/action-scheduler_rvy.php:396
-#: admin/action-scheduler_rvy.php:444
+#: admin/action-scheduler_rvy.php:426
+#: admin/action-scheduler_rvy.php:474
 msgid "(view scheduling log)"
 msgstr "(عرض سجل الجدولة)"
 
-#: admin/action-scheduler_rvy.php:398
-#: admin/action-scheduler_rvy.php:445
-#: admin/class-list-table-archive.php:758
-#: functions.php:480
+#: admin/action-scheduler_rvy.php:428
+#: admin/action-scheduler_rvy.php:475
+#: admin/class-list-table-archive.php:653
+#: functions.php:592
 msgid "Scheduled Revision Publication"
 msgstr "نشر مراجعة مجدولة"
 
-#: admin/admin-init_rvy.php:144
-#: admin/admin-init_rvy.php:385
+#: admin/admin-init_rvy.php:147
+#: admin/admin-init_rvy.php:388
 msgid "Sorry, you are not allowed to delete this revision."
 msgstr "عذرًا، ليس لديك الإذن لحذف هذه المراجعة."
 
-#: admin/admin-init_rvy.php:148
-#: admin/admin-init_rvy.php:399
+#: admin/admin-init_rvy.php:151
+#: admin/admin-init_rvy.php:402
 msgid "Error in deleting."
 msgstr "خطأ في الحذف."
 
-#: admin/admin-init_rvy.php:239
-#: admin/admin-init_rvy.php:351
+#: admin/admin-init_rvy.php:242
+#: admin/admin-init_rvy.php:354
 msgid "Sorry, you are not allowed to approve this revision."
 msgstr "عذرًا، لا يُسمح لك بالموافقة على هذه المراجعة."
 
-#: admin/admin-init_rvy.php:276
+#: admin/admin-init_rvy.php:279
 msgid "Sorry, you are not allowed to submit this revision."
 msgstr "عذرًا، لا يُسمح لك بتقديم هذه المراجعة."
 
-#: admin/admin-init_rvy.php:316
+#: admin/admin-init_rvy.php:319
 msgid "Sorry, you are not allowed to decline this revision."
 msgstr "عذرًا، لا يُسمح لك برفض هذه المراجعة."
 
-#: admin/admin-posts_rvy.php:185
+#: admin/admin-posts_rvy.php:188
 msgid "The revision was restored."
 msgstr "تم استعادة المراجعة."
 
-#: admin/admin-posts_rvy.php:190
+#: admin/admin-posts_rvy.php:193
 msgid "The revision was scheduled for publication."
 msgstr "تم جدولة المراجعة للنشر."
 
-#: admin/admin-posts_rvy.php:195
+#: admin/admin-posts_rvy.php:198
 msgid "The revision was published."
 msgstr "تم نشر المراجعة."
 
-#: admin/admin-posts_rvy.php:200
+#: admin/admin-posts_rvy.php:203
 #, php-format
 msgid ""
 "The unfiltered_html capability is required to create a revision of this "
@@ -306,44 +317,44 @@ msgstr ""
 "مطلوب القدرة على unfiltered_html لإنشاء مراجعة لهذه المشاركة. راجع "
 "%sالتوثيق%s."
 
-#: admin/admin-posts_rvy.php:205
+#: admin/admin-posts_rvy.php:208
 #: rvy_init-functions.php:813
 msgid "The post already has a revision in process."
 msgstr "تحتوي المشاركة بالفعل على مراجعة قيد المعالجة."
 
-#: admin/admin-posts_rvy.php:306
+#: admin/admin-posts_rvy.php:309
 msgid "Has Revision"
 msgstr "لديها مراجعة"
 
-#: admin/admin-posts_rvy.php:326
+#: admin/admin-posts_rvy.php:329
 #: admin/admin_rvy.php:468
 #: admin/admin_rvy.php:538
-#: admin/options.php:185
-#: admin/options.php:679
+#: admin/options.php:424
+#: admin/options.php:830
 msgid "New Revisions"
 msgstr "مراجعات جديدة"
 
-#: admin/admin-posts_rvy.php:350
-#: admin/class-list-table_rvy.php:2318
+#: admin/admin-posts_rvy.php:352
+#: admin/class-list-table_rvy.php:2346
 #: admin/duplicate-capabilities_rvy.php:47
-#: rvy_init-functions.php:271
+#: rvy_init-functions.php:283
 msgid "Duplicate"
 msgstr "مكرر"
 
-#: admin/admin-posts_rvy.php:358
-#: admin/class-list-table_rvy.php:1055
-#: admin/class-list-table_rvy.php:2307
+#: admin/admin-posts_rvy.php:359
+#: admin/class-list-table_rvy.php:1062
+#: admin/class-list-table_rvy.php:2335
 #: admin/edit-revision-classic-ui_rvy.php:216
-#: admin/history_rvy.php:1465
-#: admin/post-editor-workflow-ui_rvy.php:117
-#: admin/post-editor-workflow-ui_rvy.php:231
+#: admin/history_rvy.php:1469
+#: admin/post-editor-workflow-ui_rvy.php:120
+#: admin/post-editor-workflow-ui_rvy.php:234
 #: admin/RevisionEditSubmitMetabox.php:198
-#: front_rvy.php:584
+#: front_rvy.php:673
 msgid "Edit"
 msgstr "تعديل"
 
 #: admin/admin_lib-mu_rvy.php:12
-#: admin/options.php:371
+#: admin/options.php:504
 msgid "PublishPress Revisions Network Settings"
 msgstr "إعدادات شبكة PublishPress Revisions"
 
@@ -352,7 +363,7 @@ msgid "Network Settings"
 msgstr "إعدادات الشبكة"
 
 #: admin/admin_lib-mu_rvy.php:23
-#: admin/options.php:373
+#: admin/options.php:506
 msgid "PublishPress Revisions Network Defaults"
 msgstr "إعدادات شبكة PublishPress Revisions الافتراضية"
 
@@ -371,8 +382,8 @@ msgstr "مراجعات"
 #: admin/admin_rvy.php:477
 #: admin/admin_rvy.php:478
 #: admin/admin_rvy.php:539
-#: admin/options.php:184
-#: admin/options.php:580
+#: admin/options.php:423
+#: admin/options.php:731
 #: admin/revision-archive_rvy.php:99
 #: admin/revisions.php:236
 #: visual-compare_rvy.php:144
@@ -380,26 +391,26 @@ msgid "Past Revisions"
 msgstr "الإصدارات السابقة"
 
 #: admin/admin_rvy.php:495
-#: admin/options.php:377
+#: admin/options.php:510
 msgid "PublishPress Revisions Settings"
 msgstr "إعدادات PublishPress Revisions"
 
 #: admin/admin_rvy.php:495
 #: admin/admin_rvy.php:542
-#: admin/options.php:179
+#: admin/options.php:418
 msgid "Settings"
 msgstr "الإعدادات"
 
 #: admin/admin_rvy.php:504
 #: admin/admin_rvy.php:505
 #: admin/admin_rvy.php:545
-#: admin/options.php:2134
-#: admin/options.php:2162
-#: admin/options.php:2423
-#: admin/options.php:2820
+#: admin/options.php:1949
+#: admin/options.php:1976
+#: admin/options.php:2530
+#: admin/options.php:2927
 #: includes/CoreAdmin.php:214
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2680
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2680
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2701
 msgid "Upgrade to Pro"
 msgstr "الترقية إلى النسخة الاحترافية"
 
@@ -498,50 +509,50 @@ msgstr "حدد"
 msgid "unselect"
 msgstr "إلغاء التحديد"
 
-#: admin/class-list-table-archive.php:24
+#: admin/class-list-table-archive.php:27
 #: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:70
 msgid "This was an update to a revision which is still in the workflow process."
 msgstr "كان هذا تحديثًا لمراجعة لا تزال في عملية سير العمل."
 
-#: admin/class-list-table-archive.php:26
+#: admin/class-list-table-archive.php:29
 #: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:71
 msgid "This was an update to a revision which was published after further editing."
 msgstr "كان هذا تحديثًا لمراجعة نُشرت بعد تحرير إضافي."
 
-#: admin/class-list-table-archive.php:203
+#: admin/class-list-table-archive.php:230
 #, php-format
 msgid "Revision Author: %s"
 msgstr "مؤلف المراجعة: %s"
 
-#: admin/class-list-table-archive.php:222
+#: admin/class-list-table-archive.php:249
 #, php-format
 msgid "Post Author: %s"
 msgstr "مؤلف المنشور: %s"
 
-#: admin/class-list-table-archive.php:232
+#: admin/class-list-table-archive.php:259
 #, php-format
 msgid "Revision Date: %s"
 msgstr "تاريخ المراجعة: %s"
 
-#: admin/class-list-table-archive.php:242
+#: admin/class-list-table-archive.php:269
 #, php-format
 msgid "Approved by: %s"
 msgstr "موافق من: %s"
 
-#: admin/class-list-table-archive.php:252
+#: admin/class-list-table-archive.php:279
 #, php-format
 msgid "Publication Date: %s"
 msgstr "تاريخ النشر: %s"
 
-#: admin/class-list-table-archive.php:273
+#: admin/class-list-table-archive.php:300
 #: admin/revision-queue_rvy.php:183
 #, php-format
 msgid "Search results for \"%s\""
 msgstr "نتائج البحث عن \"%s\""
 
-#: admin/class-list-table-archive.php:542
-#: admin/class-list-table_rvy.php:1826
-#: admin/class-list-table_rvy.php:2333
+#: admin/class-list-table-archive.php:437
+#: admin/class-list-table_rvy.php:1833
+#: admin/class-list-table_rvy.php:2361
 #: admin/post-edit-block-ui_rvy.php:125
 #: admin/post-edit_rvy.php:123
 #: admin/post-edit_rvy.php:129
@@ -549,410 +560,435 @@ msgstr "نتائج البحث عن \"%s\""
 msgid "Delete Revision"
 msgstr "حذف المراجعة"
 
-#: admin/class-list-table-archive.php:581
+#: admin/class-list-table-archive.php:476
 msgid "Select all revisions"
 msgstr "حدد جميع المراجعات"
 
-#: admin/class-list-table-archive.php:583
-#: admin/class-list-table_rvy.php:794
+#: admin/class-list-table-archive.php:478
+#: admin/class-list-table_rvy.php:801
 #: admin/duplicate-capabilities_rvy.php:47
 msgid "Post Type"
 msgstr "Post Type"
 
-#: admin/class-list-table-archive.php:584
-#: rvy_init-functions.php:478
+#: admin/class-list-table-archive.php:479
+#: rvy_init-functions.php:490
 msgid "Revised By"
 msgstr "تمت المراجعة بواسطة"
 
-#: admin/class-list-table-archive.php:585
-#: rvy_init-functions.php:479
+#: admin/class-list-table-archive.php:480
+#: rvy_init-functions.php:491
 msgid "Revision Date"
 msgstr "تاريخ المراجعة"
 
-#: admin/class-list-table-archive.php:586
+#: admin/class-list-table-archive.php:481
 msgid "Action"
 msgstr "إجراء"
 
-#: admin/class-list-table-archive.php:587
+#: admin/class-list-table-archive.php:482
 msgid "Approved By"
 msgstr "تمت الموافقة بواسطة"
 
-#: admin/class-list-table-archive.php:588
+#: admin/class-list-table-archive.php:483
 msgid "Published Date"
 msgstr "تاريخ النشر"
 
-#: admin/class-list-table-archive.php:589
+#: admin/class-list-table-archive.php:484
 msgid "Published Author"
 msgstr "مؤلف النشر"
 
-#: admin/class-list-table-archive.php:618
-#: admin/class-list-table_rvy.php:1012
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:461
+#: admin/class-list-table-archive.php:513
+#: admin/class-list-table_rvy.php:1019
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:464
 msgid "just now"
 msgstr "الآن فقط"
 
-#: admin/class-list-table-archive.php:623
-#: admin/class-list-table_rvy.php:1017
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:466
+#: admin/class-list-table-archive.php:518
+#: admin/class-list-table_rvy.php:1024
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:469
 #, php-format
 msgid "%s minutes ago"
 msgstr "%s دقائق مضت"
 
-#: admin/class-list-table-archive.php:623
-#: admin/class-list-table_rvy.php:1017
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:466
+#: admin/class-list-table-archive.php:518
+#: admin/class-list-table_rvy.php:1024
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:469
 #, php-format
 msgid "%s minute ago"
 msgstr "%s دقيقة مضت"
 
-#: admin/class-list-table-archive.php:630
-#: admin/class-list-table_rvy.php:1024
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:473
+#: admin/class-list-table-archive.php:525
+#: admin/class-list-table_rvy.php:1031
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:476
 #, php-format
 msgid "%s hours ago"
 msgstr "%s ساعات مضت"
 
-#: admin/class-list-table-archive.php:630
-#: admin/class-list-table_rvy.php:1024
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:473
+#: admin/class-list-table-archive.php:525
+#: admin/class-list-table_rvy.php:1031
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:476
 #, php-format
 msgid "%s hour ago"
 msgstr "%s ساعة مضت"
 
-#: admin/class-list-table-archive.php:760
-#: functions.php:482
+#: admin/class-list-table-archive.php:655
+#: functions.php:594
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1449
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1449
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1470
 msgid "Revision Publication"
 msgstr "نشر المراجعة"
 
-#: admin/class-list-table-archive.php:771
-#: functions.php:493
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:391
+#: admin/class-list-table-archive.php:666
+#: functions.php:605
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:394
 #, php-format
 msgid "Autosave of %s"
 msgstr "الحفظ التلقائي لـ %s"
 
-#: admin/class-list-table-archive.php:776
-#: functions.php:498
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:393
+#: admin/class-list-table-archive.php:671
+#: functions.php:610
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:396
 #, php-format
 msgid "Edit of %s"
 msgstr "تحرير %s"
 
-#: admin/class-list-table-archive.php:785
-#: functions.php:507
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:398
+#: admin/class-list-table-archive.php:680
+#: functions.php:619
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:401
 msgid "Autosave of published Revision"
 msgstr "الحفظ التلقائي لمراجعة منشورة"
 
-#: admin/class-list-table-archive.php:790
-#: functions.php:512
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:400
+#: admin/class-list-table-archive.php:685
+#: functions.php:624
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:403
 msgid "Edit of published Revision"
 msgstr "تحرير المراجعة المنشورة"
 
-#: admin/class-list-table-archive.php:795
-#: functions.php:517
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:405
+#: admin/class-list-table-archive.php:690
+#: functions.php:629
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:408
 msgid "Autosave"
 msgstr "الحفظ التلقائي"
 
-#: admin/class-list-table-archive.php:797
-#: functions.php:519
-#: functions.php:583
+#: admin/class-list-table-archive.php:692
+#: functions.php:631
+#: functions.php:695
 msgid "Direct Edit"
 msgstr "تحرير مباشر"
 
-#: admin/class-list-table-archive.php:836
-#: admin/class-list-table_rvy.php:790
+#: admin/class-list-table-archive.php:736
+#: admin/class-list-table_rvy.php:797
 msgid "Select revision"
 msgstr "حدد المراجعة"
 
-#: admin/class-list-table-archive.php:854
+#: admin/class-list-table-archive.php:757
 msgid "Filter by original post type"
 msgstr "تصفية حسب نوع المنشور الأصلي"
 
-#: admin/class-list-table-archive.php:858
-#: admin/class-list-table_rvy.php:1887
+#: admin/class-list-table-archive.php:761
+#: admin/class-list-table_rvy.php:1894
 msgid "All Post Types"
 msgstr "جميع أنواع المنشورات"
 
-#: admin/class-list-table-archive.php:888
-#: admin/class-list-table_rvy.php:1920
+#: admin/class-list-table-archive.php:792
+#: admin/class-list-table_rvy.php:1945
 msgid "Filter by revision author"
 msgstr "تصفية حسب مؤلف المراجعة"
 
-#: admin/class-list-table-archive.php:892
-#: admin/class-list-table_rvy.php:1924
+#: admin/class-list-table-archive.php:796
+#: admin/class-list-table_rvy.php:1949
 msgid "All Revision Authors"
 msgstr "جميع مؤلفي المراجعات"
 
-#: admin/class-list-table-archive.php:937
-#: admin/class-list-table_rvy.php:1954
+#: admin/class-list-table-archive.php:842
+#: admin/class-list-table_rvy.php:1979
 msgid "Filter by revision date"
 msgstr "تصفية حسب تاريخ المراجعة"
 
-#: admin/class-list-table-archive.php:941
-#: admin/class-list-table_rvy.php:1958
+#: admin/class-list-table-archive.php:846
+#: admin/class-list-table_rvy.php:1983
 msgid "All Revision Dates"
 msgstr "جميع تواريخ المراجعة"
 
-#: admin/class-list-table-archive.php:996
+#: admin/class-list-table-archive.php:903
 msgid "Filter by published date"
 msgstr "تصفية حسب تاريخ النشر"
 
-#: admin/class-list-table-archive.php:1000
+#: admin/class-list-table-archive.php:907
 msgid "All Publish Dates"
 msgstr "تاريخ النشر الكل"
 
-#: admin/class-list-table-archive.php:1033
+#: admin/class-list-table-archive.php:941
 msgid "Filter by approver"
 msgstr "تصفية حسب الموافقة"
 
-#: admin/class-list-table-archive.php:1037
+#: admin/class-list-table-archive.php:945
 msgid "All Approvers"
 msgstr "جميع الموافقات"
 
-#: admin/class-list-table-archive.php:1070
-#: admin/class-list-table_rvy.php:2027
+#: admin/class-list-table-archive.php:979
+#: admin/class-list-table_rvy.php:2051
 msgid "Filter by published author"
 msgstr "تصفية حسب المؤلف المنشور"
 
-#: admin/class-list-table-archive.php:1074
-#: admin/class-list-table_rvy.php:2031
+#: admin/class-list-table-archive.php:983
+#: admin/class-list-table_rvy.php:2055
 msgid "All Authors"
 msgstr "جميع المؤلفين"
 
-#: admin/class-list-table-archive.php:1090
-#: admin/class-list-table-archive.php:1270
-#: admin/class-list-table_rvy.php:1070
-#: admin/class-list-table_rvy.php:2047
+#: admin/class-list-table-archive.php:1000
+#: admin/class-list-table-archive.php:1178
+#: admin/class-list-table_rvy.php:1077
+#: admin/class-list-table_rvy.php:2071
 msgid "Filter"
 msgstr "تصفية"
 
-#: admin/class-list-table-archive.php:1096
-#: admin/class-list-table_rvy.php:2067
+#: admin/class-list-table-archive.php:1006
+#: admin/class-list-table_rvy.php:2091
 msgid "Reset Filters"
 msgstr "إعادة تعيين الفلاتر"
 
-#: admin/class-list-table-archive.php:1127
-#: admin/options.php:2434
+#: admin/class-list-table-archive.php:1032
+#: admin/options.php:2541
 msgid "All"
 msgstr "الكل"
 
-#: admin/class-list-table-archive.php:1141
+#: admin/class-list-table-archive.php:1034
 msgid "My Revisions"
 msgstr "مراجعاتي"
 
-#: admin/class-list-table-archive.php:1196
+#: admin/class-list-table-archive.php:1054
+msgid "Previous page"
+msgstr "الصفحة السابقة"
+
+#: admin/class-list-table-archive.php:1057
+#. translators: %d: current archive page number.
+#, php-format
+msgid "Page %d"
+msgstr "الصفحة %d"
+
+#: admin/class-list-table-archive.php:1059
+msgid "Next page"
+msgstr "الصفحة التالية"
+
+#: admin/class-list-table-archive.php:1104
 #, php-format
 msgid "Visually compare changes in %s"
 msgstr "مقارنة التغييرات بصريًا في %s"
 
-#: admin/class-list-table-archive.php:1217
+#: admin/class-list-table-archive.php:1125
 #, php-format
 msgid "Classic text diff for %s"
 msgstr "اختلاف النص الكلاسيكي لـ %s"
 
-#: admin/class-list-table-archive.php:1237
-#: admin/class-list-table_rvy.php:2357
-#: admin/post-editor-workflow-ui_rvy.php:71
-#: admin/post-editor-workflow-ui_rvy.php:230
+#: admin/class-list-table-archive.php:1145
+#: admin/class-list-table_rvy.php:2385
+#: admin/post-editor-workflow-ui_rvy.php:74
+#: admin/post-editor-workflow-ui_rvy.php:233
 msgid "Preview Revision"
 msgstr "معاينة المراجعة"
 
-#: admin/class-list-table-archive.php:1251
+#: admin/class-list-table-archive.php:1159
 msgid "Edit parent revision"
 msgstr "تحرير المراجعة الأصلية"
 
-#: admin/class-list-table-archive.php:1251
+#: admin/class-list-table-archive.php:1159
 msgid "Edit parent post"
 msgstr "تحرير المنشور الأصلي"
 
-#: admin/class-list-table-archive.php:1252
+#: admin/class-list-table-archive.php:1160
 msgid "Edit Parent"
 msgstr "تحرير الأصل"
 
-#: admin/class-list-table-archive.php:1269
+#: admin/class-list-table-archive.php:1177
 msgid "Filter: list revisions of this post"
 msgstr "تصفية: قائمة مراجعات هذا المنشور"
 
-#: admin/class-list-table-archive.php:1282
+#: admin/class-list-table-archive.php:1192
 msgid "Delete Past Revision"
 msgstr "حذف المراجعة السابقة"
 
-#: admin/class-list-table-archive.php:1283
-#: admin/class-list-table_rvy.php:2340
+#: admin/class-list-table-archive.php:1193
+#: admin/class-list-table_rvy.php:2368
 #: admin/post-edit_rvy.php:85
 #: admin/revision-ui_rvy.php:296
 #: admin/revision-ui_rvy.php:408
 #: classes/PublishPress/Revisions/Planner.php:118
 #: classes/PublishPress/Revisions/Planner.php:262
 #: classes/PublishPress/Revisions/PlannerContentBoard.php:22
-#: front_rvy.php:627
+#: front_rvy.php:716
 msgid "Delete"
 msgstr "حذف"
 
-#: admin/class-list-table-archive.php:1370
+#: admin/class-list-table-archive.php:1281
+msgid ""
+"No accessible revisions on this page. Continue to the next page or adjust "
+"the filters."
+msgstr ""
+"لا توجد مراجعات متاحة في هذه الصفحة. تابع إلى الصفحة التالية أو قم بضبط "
+"المرشحات."
+
+#: admin/class-list-table-archive.php:1283
 msgid "No revisions found."
 msgstr "لم يتم العثور على مراجعات."
 
-#: admin/class-list-table_rvy.php:793
-#: admin/options.php:797
-#: admin/options.php:960
-#: admin/post-editor-workflow-ui_rvy.php:33
+#: admin/class-list-table_rvy.php:68
+msgid "Sorry, you are not allowed to delete this item."
+msgstr "عذراً، لا يُسمح لك بحذف هذه العنصر."
+
+#: admin/class-list-table_rvy.php:800
+#: admin/options.php:91
+#: admin/post-editor-workflow-ui_rvy.php:36
 msgid "Status"
 msgstr "الحالة"
 
-#: admin/class-list-table_rvy.php:814
-#: front_rvy.php:704
-#: rvy_init-functions.php:362
+#: admin/class-list-table_rvy.php:821
+#: front_rvy.php:793
+#: rvy_init-functions.php:374
 msgid "Schedule"
 msgstr "الجدول الزمني"
 
-#: admin/class-list-table_rvy.php:879
-#: admin/class-list-table_rvy.php:902
+#: admin/class-list-table_rvy.php:886
+#: admin/class-list-table_rvy.php:909
 #, php-format
 msgid "Scheduled publication: %s"
 msgstr "نشر مجدول: %s"
 
-#: admin/class-list-table_rvy.php:895
-#: admin/history_rvy.php:1336
+#: admin/class-list-table_rvy.php:902
+#: admin/history_rvy.php:1340
 #, php-format
 msgid "%s ago"
 msgstr "%s مضى"
 
-#: admin/class-list-table_rvy.php:905
+#: admin/class-list-table_rvy.php:912
 #, php-format
 msgid "Requested publication: %s"
 msgstr "نشر مطلوب: %s"
 
-#: admin/class-list-table_rvy.php:907
+#: admin/class-list-table_rvy.php:914
 msgid "This revision is not scheduled yet."
 msgstr "هذه المراجعة لم تحدد بعد."
 
-#: admin/class-list-table_rvy.php:918
+#: admin/class-list-table_rvy.php:925
 msgid "Missed schedule"
 msgstr "جدول مفقود"
 
-#: admin/class-list-table_rvy.php:936
+#: admin/class-list-table_rvy.php:943
 #. translators: %s: human-readable time difference, e.g. "3 days"
 #, php-format
 msgid "in %s"
 msgstr "في %s"
 
-#: admin/class-list-table_rvy.php:980
-#: admin/history_rvy.php:1116
+#: admin/class-list-table_rvy.php:987
+#: admin/history_rvy.php:1120
 msgid "No author"
 msgstr "لا يوجد مؤلف"
 
-#: admin/class-list-table_rvy.php:1054
+#: admin/class-list-table_rvy.php:1061
 #. translators: %s: post title
 msgid "Edit published post"
 msgstr "تحرير المنشور المنشور"
 
-#: admin/class-list-table_rvy.php:1069
+#: admin/class-list-table_rvy.php:1076
 #. translators: %s: post title
 #, php-format
 msgid "View only revisions of %s"
 msgstr "عرض مراجعات %s فقط"
 
-#: admin/class-list-table_rvy.php:1080
+#: admin/class-list-table_rvy.php:1087
 msgid "View published post"
 msgstr "عرض المنشور المنشور"
 
-#: admin/class-list-table_rvy.php:1081
+#: admin/class-list-table_rvy.php:1088
 msgid "View"
 msgstr "عرض"
 
-#: admin/class-list-table_rvy.php:1087
+#: admin/class-list-table_rvy.php:1094
 msgid "Preview published post"
 msgstr "معاينة المنشور المنشور"
 
-#: admin/class-list-table_rvy.php:1112
+#: admin/class-list-table_rvy.php:1119
 msgid "History: compare past revisions"
 msgstr "التاريخ: مقارنة المراجعات السابقة"
 
-#: admin/class-list-table_rvy.php:1113
+#: admin/class-list-table_rvy.php:1120
 msgid "History"
 msgstr "التاريخ"
 
-#: admin/class-list-table_rvy.php:1141
+#: admin/class-list-table_rvy.php:1148
 msgid "Show more details"
 msgstr "عرض المزيد من التفاصيل"
 
-#: admin/class-list-table_rvy.php:1442
+#: admin/class-list-table_rvy.php:1449
 msgid "There are no scheduled revisions at this time."
 msgstr "لا توجد مراجعات مجدولة في هذا الوقت."
 
-#: admin/class-list-table_rvy.php:1661
+#: admin/class-list-table_rvy.php:1668
 msgid "My Activity"
 msgstr "نشاطي"
 
-#: admin/class-list-table_rvy.php:1670
+#: admin/class-list-table_rvy.php:1677
 #, php-format
 msgid "All %s"
 msgstr "جميع %s"
 
-#: admin/class-list-table_rvy.php:1730
+#: admin/class-list-table_rvy.php:1737
 #. translators: Hidden accessibility text.
 msgid "Select bulk action"
 msgstr "اختيار إجراء جماعي"
 
-#: admin/class-list-table_rvy.php:1733
+#: admin/class-list-table_rvy.php:1740
 msgid "Bulk actions"
 msgstr "إجراءات جماعية"
 
-#: admin/class-list-table_rvy.php:1754
+#: admin/class-list-table_rvy.php:1761
 #: admin/revision-ui_rvy.php:410
 msgid "Apply"
 msgstr "تطبيق"
 
-#: admin/class-list-table_rvy.php:1809
-#: front_rvy.php:656
-#: rvy_init-functions.php:289
-#: rvy_init-functions.php:345
+#: admin/class-list-table_rvy.php:1816
+#: front_rvy.php:745
+#: rvy_init-functions.php:301
+#: rvy_init-functions.php:357
 msgid "Submit"
 msgstr "إرسال"
 
-#: admin/class-list-table_rvy.php:1814
-#: admin/history_rvy.php:1421
-#: front_rvy.php:653
-#: front_rvy.php:663
-#: front_rvy.php:691
-#: front_rvy.php:725
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:425
-#: includes/visual-post-compare/visual-post-compare.php:321
-#: rvy_init-functions.php:275
-#: rvy_init-functions.php:293
-#: rvy_init-functions.php:331
-#: rvy_init-functions.php:332
-#: rvy_init-functions.php:348
-#: rvy_init-functions.php:349
-#: rvy_init-functions.php:365
-#: rvy_init-functions.php:366
+#: admin/class-list-table_rvy.php:1821
+#: admin/history_rvy.php:1425
+#: front_rvy.php:742
+#: front_rvy.php:752
+#: front_rvy.php:780
+#: front_rvy.php:814
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:428
+#: includes/visual-post-compare/visual-post-compare.php:390
+#: rvy_init-functions.php:287
+#: rvy_init-functions.php:305
+#: rvy_init-functions.php:343
+#: rvy_init-functions.php:344
+#: rvy_init-functions.php:360
+#: rvy_init-functions.php:361
+#: rvy_init-functions.php:377
+#: rvy_init-functions.php:378
 msgid "Approve"
 msgstr "موافقة"
 
-#: admin/class-list-table_rvy.php:1815
-#: front_rvy.php:695
+#: admin/class-list-table_rvy.php:1822
+#: front_rvy.php:784
 msgid "Decline"
 msgstr "رفض"
 
-#: admin/class-list-table_rvy.php:1819
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:422
+#: admin/class-list-table_rvy.php:1826
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:425
 msgid "Publish"
 msgstr "نشر"
 
-#: admin/class-list-table_rvy.php:1822
+#: admin/class-list-table_rvy.php:1829
 #: admin/revision-ui_rvy.php:286
 msgid "Unschedule"
 msgstr "إلغاء الجدولة"
 
-#: admin/class-list-table_rvy.php:1826
-#: admin/class-list-table_rvy.php:2329
-#: admin/class-list-table_rvy.php:2333
+#: admin/class-list-table_rvy.php:1833
+#: admin/class-list-table_rvy.php:2357
+#: admin/class-list-table_rvy.php:2361
 #: admin/post-edit-block-ui_rvy.php:125
 #: admin/post-edit_rvy.php:129
 #: admin/RevisionEditSubmitMetabox.php:64
@@ -960,77 +996,81 @@ msgstr "إلغاء الجدولة"
 msgid "Discard Revision"
 msgstr "تجاهل المراجعة"
 
-#: admin/class-list-table_rvy.php:1847
+#: admin/class-list-table_rvy.php:1854
 msgid "Filter by category"
 msgstr "تصفية حسب الفئة"
 
-#: admin/class-list-table_rvy.php:1864
+#: admin/class-list-table_rvy.php:1871
 msgid "Filter by revision status"
 msgstr "تصفية حسب حالة المراجعة"
 
-#: admin/class-list-table_rvy.php:1866
+#: admin/class-list-table_rvy.php:1873
 msgid "All Revision Statuses"
 msgstr "جميع حالات المراجعة"
 
-#: admin/class-list-table_rvy.php:1885
+#: admin/class-list-table_rvy.php:1892
 #: admin/duplicate-capabilities_rvy.php:44
 #: admin/duplicate-capabilities_rvy.php:45
 msgid "Filter by post type"
 msgstr "تصفية حسب نوع المنشور"
 
-#: admin/class-list-table_rvy.php:1991
+#: admin/class-list-table_rvy.php:2015
 msgid "Filter by published post"
 msgstr "تصفية حسب المنشور المنشور"
 
-#: admin/class-list-table_rvy.php:1995
+#: admin/class-list-table_rvy.php:2019
 msgid "All Posts"
 msgstr "جميع المنشورات"
 
-#: admin/class-list-table_rvy.php:2122
+#: admin/class-list-table_rvy.php:2146
 msgid "Select All"
 msgstr "حدد الكل"
 
-#: admin/class-list-table_rvy.php:2187
+#: admin/class-list-table_rvy.php:2211
 msgid "(clear filter)"
 msgstr "(إزالة التصفية)"
 
-#: admin/class-list-table_rvy.php:2191
+#: admin/class-list-table_rvy.php:2215
 msgid "Sort ascending."
 msgstr "ترتيب تصاعدي."
 
-#: admin/class-list-table_rvy.php:2191
+#: admin/class-list-table_rvy.php:2215
 msgid "Sort descending."
 msgstr "ترتيب تنازلي."
 
-#: admin/class-list-table_rvy.php:2220
+#: admin/class-list-table_rvy.php:2244
 #, php-format
 msgid "Compare changes for &#8220;%s&#8221;"
 msgstr "قارن التغييرات لـ &#8220;%s&#8221;"
 
-#: admin/class-list-table_rvy.php:2228
+#: admin/class-list-table_rvy.php:2252
 #. translators: %s: post title
 #, php-format
 msgid "&#8220;%s&#8221; (Edit)"
 msgstr "&#8220;%s&#8221; (تعديل)"
 
-#: admin/class-list-table_rvy.php:2306
-#: admin/post-editor-workflow-ui_rvy.php:231
+#: admin/class-list-table_rvy.php:2263
+msgid "Publication failed:"
+msgstr "فشل النشر:"
+
+#: admin/class-list-table_rvy.php:2334
+#: admin/post-editor-workflow-ui_rvy.php:234
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3114
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3114
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3135
 #. translators: %s: post title
 msgid "Edit Revision"
 msgstr "تعديل المراجعة"
 
-#: admin/class-list-table_rvy.php:2330
+#: admin/class-list-table_rvy.php:2358
 msgid "Discard"
 msgstr "تجاهل"
 
-#: admin/class-list-table_rvy.php:2371
+#: admin/class-list-table_rvy.php:2399
 msgid "Compare Changes"
 msgstr "قارن التغييرات"
 
 #: admin/duplicate-capabilities_rvy.php:20
-#: admin/options.php:850
+#: admin/options.php:987
 msgid "Duplicate Posts"
 msgstr "المشاركات المكررة"
 
@@ -1141,24 +1181,21 @@ msgid "Return to editor"
 msgstr "العودة إلى المحرر"
 
 #: admin/history_rvy.php:575
-#: admin/options.php:795
-#: admin/options.php:958
+#: admin/options.php:90
 #: admin/restrict-editor-features.php:102
 msgid "Title"
 msgstr "عنوان"
 
 #: admin/history_rvy.php:576
-#: admin/options.php:794
-#: admin/options.php:957
+#: admin/options.php:90
 #: admin/restrict-editor-features.php:108
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3379
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3379
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3400
 msgid "Content"
 msgstr "محتوى"
 
 #: admin/history_rvy.php:577
-#: admin/options.php:800
-#: admin/options.php:963
+#: admin/options.php:93
 #: admin/restrict-editor-features.php:161
 msgid "Excerpt"
 msgstr "مقتطف"
@@ -1169,7 +1206,7 @@ msgid "(no title)"
 msgstr "(لا عنوان)"
 
 #: admin/history_rvy.php:841
-#: admin/options.php:1211
+#: admin/options.php:193
 msgid "Post Date"
 msgstr "تاريخ المنشور"
 
@@ -1189,71 +1226,71 @@ msgstr "حالة التعليق"
 msgid "Ping Status"
 msgstr "حالة Ping"
 
-#: admin/history_rvy.php:984
+#: admin/history_rvy.php:988
 msgid "Page Template"
 msgstr "قالب الصفحة"
 
-#: admin/history_rvy.php:987
+#: admin/history_rvy.php:991
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2664
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2664
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2685
 msgid "Featured Image"
 msgstr "الصورة المميزة"
 
-#: admin/history_rvy.php:991
+#: admin/history_rvy.php:995
 msgid "Beaver Builder Data"
 msgstr "بيانات Beaver Builder"
 
-#: admin/history_rvy.php:992
+#: admin/history_rvy.php:996
 msgid "Beaver Builder Settings"
 msgstr "إعدادات Beaver Builder"
 
-#: admin/history_rvy.php:1071
+#: admin/history_rvy.php:1075
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3436
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3436
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3457
 msgid "No changes detected."
 msgstr "لم يتم الكشف عن تغييرات."
 
-#: admin/history_rvy.php:1263
+#: admin/history_rvy.php:1267
 msgid "Scheduled for "
 msgstr "مجدولة لـ "
 
-#: admin/history_rvy.php:1268
+#: admin/history_rvy.php:1272
 msgid "Requested for "
 msgstr "مطلوب لـ "
 
-#: admin/history_rvy.php:1273
+#: admin/history_rvy.php:1277
 msgid "Modified "
 msgstr "تم التعديل "
 
-#: admin/history_rvy.php:1278
+#: admin/history_rvy.php:1282
 #, php-format
 msgid "%s%s ago"
 msgstr "%s%s مضت"
 
-#: admin/history_rvy.php:1278
+#: admin/history_rvy.php:1282
 #, php-format
 msgid "%s%s from now"
 msgstr "%s%s من الآن"
 
-#: admin/history_rvy.php:1421
+#: admin/history_rvy.php:1425
 msgid "Preview / Approve"
 msgstr "معاينة / الموافقة"
 
-#: admin/history_rvy.php:1465
+#: admin/history_rvy.php:1469
 msgid "Edit revision"
 msgstr "تحرير النسخة"
 
-#: admin/history_rvy.php:1527
+#: admin/history_rvy.php:1531
 msgid "Preview / Restore"
 msgstr "معاينة / استعادة"
 
-#: admin/history_rvy.php:1534
+#: admin/history_rvy.php:1538
 msgid "Manage"
 msgstr "إدارة"
 
-#: admin/history_rvy.php:1535
+#: admin/history_rvy.php:1539
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1429
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1429
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1450
 msgid "List"
 msgstr "قائمة"
 
@@ -1261,338 +1298,396 @@ msgstr "قائمة"
 msgid "PublishPress Capabilities"
 msgstr "قدرات PublishPress"
 
-#: admin/options.php:149
-msgid "All settings on this tab are assigned network-wide."
-msgstr "جميع الإعدادات في هذه الواجهة مخصصة على مستوى الشبكة."
+#: admin/options.php:91
+#: admin/restrict-editor-features.php:114
+msgid "Date"
+msgstr "التاريخ"
 
-#: admin/options.php:179
-msgid "Setting Scope"
-msgstr "نطاق الإعدادات"
+#: admin/options.php:92
+#: admin/restrict-editor-features.php:143
+msgid "Parent"
+msgstr "الأب"
+
+#: admin/options.php:92
+msgid "Slug"
+msgstr "الاسم المستعار"
+
+#: admin/options.php:93
+#: admin/post-edit-block-ui_rvy.php:221
+#: admin/post-edit_rvy.php:382
+#: admin/restrict-editor-features.php:149
+#: admin/revision-ui_rvy.php:388
+msgid "Author"
+msgstr "المؤلف"
+
+#: admin/options.php:94
+msgid "Thumbnail"
+msgstr "الصورة المصغرة"
+
+#: admin/options.php:94
+#: admin/restrict-editor-features.php:122
+msgid "Template"
+msgstr "القالب"
+
+#: admin/options.php:95
+#: admin/restrict-editor-features.php:129
+msgid "Categories"
+msgstr "الفئات"
+
+#: admin/options.php:95
+#: admin/restrict-editor-features.php:136
+msgid "Tags"
+msgstr "العلامات"
+
+#: admin/options.php:96
+#: admin/restrict-editor-features.php:168
+msgid "Taxonomies"
+msgstr "taxonomies"
+
+#: admin/options.php:181
+msgid "Never"
+msgstr "أبدًا"
+
+#: admin/options.php:182
+msgid "By default"
+msgstr "بشكل افتراضي"
 
 #: admin/options.php:183
-msgid "Features"
-msgstr "الميزات"
-
-#: admin/options.php:186
-msgid "Options"
-msgstr "الخيارات"
-
-#: admin/options.php:187
-msgid "Integrations"
-msgstr "التكاملات"
-
-#: admin/options.php:188
-msgid "Statuses"
-msgstr "الحالات"
+msgid "Always"
+msgstr "دائمًا"
 
 #: admin/options.php:189
-#: admin/options.php:1244
-msgid "Notifications"
-msgstr "الإشعارات"
+msgid "Published Post Slug"
+msgstr "Slug المنشور المنشور"
+
+#: admin/options.php:190
+msgid "Revision Slug"
+msgstr "Slug المراجعة"
+
+#: admin/options.php:191
+msgid "Revision ID only"
+msgstr "معرف المراجعة فقط"
+
+#: admin/options.php:193
+msgid "Modification Date"
+msgstr "تاريخ التعديل"
 
 #: admin/options.php:195
+msgid "Allow any number of Revisions per post."
+msgstr "السماح بعدد غير محدود من المراجعات لكل منشور."
+
+#: admin/options.php:196
+msgid "Prevent Revision creation if another was already created."
+msgstr "منع إنشاء مراجعة إذا تم إنشاء أخرى بالفعل."
+
+#: admin/options.php:197
+msgid "Prevent Revision creation if another was already submitted."
+msgstr "منع إنشاء مراجعة إذا تم تقديم أخرى بالفعل."
+
+#: admin/options.php:204
+#: admin/options.php:435
 msgid "Revision Submission"
 msgstr "تقديم النسخة"
 
-#: admin/options.php:203
+#: admin/options.php:212
 msgid ""
 "Use alternate labeling: \"Working Copy\" > \"Change Request\" > \"Scheduled "
 "Change\""
 msgstr "استخدم تسمية بديلة: \"نسخة العمل\" > \"طلب تغيير\" > \"تغيير مجدول\""
 
-#: admin/options.php:204
+#: admin/options.php:213
 msgid "New Revisions access requires role capability"
 msgstr "الوصول إلى النسخ الجديدة يتطلب قدرة الدور"
 
-#: admin/options.php:205
+#: admin/options.php:214
 #, php-format
 msgid "Managing %s requires role capability"
 msgstr "إدارة %s تتطلب قدرة الدور"
 
-#: admin/options.php:206
+#: admin/options.php:215
 msgid "Post Duplication requires role capability"
 msgstr "يتطلب تكرار المنشورات قدرة الدور"
 
-#: admin/options.php:207
+#: admin/options.php:216
 msgid "Working Copy creation requires role capability"
 msgstr "إنشاء نسخة العمل يتطلب قدرة الدور"
 
-#: admin/options.php:207
+#: admin/options.php:216
 msgid "Revision creation requires role capability"
 msgstr "إنشاء النسخة يتطلب قدرة الدور"
 
-#: admin/options.php:208
+#: admin/options.php:217
 #, php-format
 msgid "Posts / Pages list: Use \"Edit\" caption for %s link"
 msgstr "قائمة المنشورات / الصفحات: استخدم تسمية \"تحرير\" لارتباط %s"
 
-#: admin/options.php:209
-#: admin/options.php:216
+#: admin/options.php:218
+#: admin/options.php:225
 #, php-format
 msgid "Enable %s"
 msgstr "تمكين %s"
 
-#: admin/options.php:210
+#: admin/options.php:219
 msgid "Revision Limit"
 msgstr "حدود المراجعة"
 
-#: admin/options.php:211
+#: admin/options.php:220
 msgid "Create Revision redirects to user's existing Unsubmitted Revision"
 msgstr "إنشاء إعادة توجيه المراجعة إلى مراجعة المستخدم غير المرسلة الموجودة"
 
-#: admin/options.php:212
+#: admin/options.php:221
 msgid "Refresh \"Has Revision\" flag before suppressing Create Revision"
 msgstr "تحديث علامة \"لديه مراجعة\" قبل كتم إنشاء مراجعة"
 
-#: admin/options.php:213
+#: admin/options.php:222
 msgid "If post contains custom html, require unfiltered_html capability"
 msgstr "إذا كانت المشاركة تحتوي على HTML مخصص، يتطلب القدرة على unfiltered_html"
 
-#: admin/options.php:214
+#: admin/options.php:223
 msgid "Auto-submit revisions created by a user with publishing capability"
 msgstr "تقديم المراجعات تلقائيًا التي أنشأها مستخدم لديه قدرة النشر"
 
-#: admin/options.php:215
+#: admin/options.php:224
 msgid "Auto-submit revisions"
 msgstr "تقديم المراجعات تلقائيًا"
 
-#: admin/options.php:217
+#: admin/options.php:226
 msgid "Change Request submission require role capability"
 msgstr "تقديم طلب تغيير يتطلب قدرة الدور"
 
-#: admin/options.php:217
+#: admin/options.php:226
 msgid "Revision submission requires role capability"
 msgstr "تقديم المراجعة يتطلب قدرة الدور"
 
-#: admin/options.php:218
+#: admin/options.php:227
 msgid "Editing others' Revisions requires role capability"
 msgstr "تعديل مراجعات الآخرين يتطلب قدرة الدور"
 
-#: admin/options.php:219
+#: admin/options.php:228
 msgid "Listing others' Revisions requires role capability"
 msgstr "قائمة مراجعات الآخرين تتطلب قدرة الدور"
 
-#: admin/options.php:220
+#: admin/options.php:229
 msgid "Enable javascript in visual compare"
 msgstr "تفعيل JavaScript في المقارنة البصرية"
 
-#: admin/options.php:221
+#: admin/options.php:230
 msgid "Use visual compare for Revisions"
 msgstr "استخدام المقارنة البصرية للمراجعات"
 
-#: admin/options.php:222
+#: admin/options.php:231
 msgid "Include unidentified internal fields on Compare screen"
 msgstr "تضمين الحقول الداخلية غير المحددة على شاشة المقارنة"
 
-#: admin/options.php:223
+#: admin/options.php:232
 msgid "Show Submitted Revisions count in Admin menu"
 msgstr "عرض عدد المراجعات المقدمة في قائمة الإدارة"
 
-#: admin/options.php:224
+#: admin/options.php:233
 msgid "Show indicator on front end if page has Revisions"
 msgstr "عرض مؤشر في الواجهة الأمامية إذا كانت الصفحة تحتوي على مراجعات"
 
-#: admin/options.php:225
+#: admin/options.php:234
 msgid "Users can always administer revisions to their own editable posts"
 msgstr "يمكن للمستخدمين دائمًا إدارة المراجعات لمشاركاتهم القابلة للتعديل"
 
-#: admin/options.php:226
+#: admin/options.php:235
 msgid "Also notify on Revision Update"
 msgstr "إخطار أيضًا عند تحديث المراجعة"
 
-#: admin/options.php:227
+#: admin/options.php:236
 msgid "Apply API actions to mimic Post Update"
 msgstr "تطبيق إجراءات API لمحاكاة تحديث المشاركة"
 
-#: admin/options.php:228
+#: admin/options.php:237
 msgid "Hide html tags on Compare screen"
 msgstr "إخفاء علامات HTML على شاشة المقارنة"
 
-#: admin/options.php:229
+#: admin/options.php:238
 msgid "Hide copy buttons on Compare screen"
 msgstr "إخفاء أزرار النسخ على شاشة المقارنة"
 
-#: admin/options.php:230
+#: admin/options.php:239
 msgid "Legacy: Schedule Revisions with WP-Cron"
 msgstr "التقنية القديمة: جدولة المراجعات باستخدام WP-Cron"
 
-#: admin/options.php:231
+#: admin/options.php:240
 msgid "Site uses a custom trigger for WP-Cron tasks"
 msgstr "يستخدم الموقع مشغلًا مخصصًا لمهام WP-Cron"
 
-#: admin/options.php:232
+#: admin/options.php:241
 msgid "Asynchronous Publishing"
 msgstr "النشر غير المتزامن"
 
-#: admin/options.php:233
+#: admin/options.php:242
 msgid "Editor background color"
 msgstr "لون خلفية المحرر"
 
-#: admin/options.php:234
-#: admin/options.php:235
+#: admin/options.php:243
+#: admin/options.php:244
 msgid "Update Publish Date"
 msgstr "تحديث تاريخ النشر"
 
-#: admin/options.php:236
-#: admin/options.php:237
+#: admin/options.php:245
+#: admin/options.php:246
 msgid "Update Modified Date"
 msgstr "تحديث تاريخ التعديل"
 
-#: admin/options.php:240
-#: admin/options.php:241
+#: admin/options.php:249
+#: admin/options.php:250
 #, php-format
 msgid "Use %1$sPlanner Notifications%2$s"
 msgstr "استخدام %1$sإشعارات المخطط%2$s"
 
-#: admin/options.php:243
+#: admin/options.php:252
 #, php-format
 msgid "Email original Author when a %s is submitted"
 msgstr "إرسال بريد إلكتروني للمؤلف الأصلي عند تقديم %s"
 
-#: admin/options.php:244
+#: admin/options.php:253
 #, php-format
 msgid "Email the original Author when a %s is approved"
 msgstr "إرسال بريد إلكتروني للمؤلف الأصلي عند الموافقة على %s"
 
-#: admin/options.php:245
+#: admin/options.php:254
 #, php-format
 msgid "Email the Revisor when a %s is approved"
 msgstr "إرسال بريد إلكتروني للمراجع عند الموافقة على %s"
 
-#: admin/options.php:246
+#: admin/options.php:255
 #, php-format
 msgid "Email the original Author when a %s is published"
 msgstr "إرسال بريد إلكتروني للمؤلف الأصلي عند نشر %s"
 
-#: admin/options.php:247
+#: admin/options.php:256
 #, php-format
 msgid "Email the Revisor when a %s is published"
 msgstr "إرسال بريد إلكتروني للمراجع عند نشر %s"
 
-#: admin/options.php:248
+#: admin/options.php:257
 msgid "Enable notification buffer"
 msgstr "تفعيل حافظة الإشعارات"
 
-#: admin/options.php:249
+#: admin/options.php:258
 msgid "Revisors can create a new revision for any custom post type"
 msgstr "يمكن للمراجعين إنشاء مراجعة جديدة لأي نوع مشاركة مخصص"
 
-#: admin/options.php:250
+#: admin/options.php:259
 msgid "Prevent Revisors from editing others' unpublished Posts"
 msgstr "منع المراجعين من تعديل مشاركات الآخرين غير المنشورة"
 
-#: admin/options.php:251
+#: admin/options.php:260
 msgid "Add database index to posts table for Revision queries"
 msgstr "إضافة فهرس قاعدة البيانات إلى جدول المشاركات لاستعلامات المراجعة"
 
-#: admin/options.php:252
+#: admin/options.php:261
 msgid "Display Hints"
 msgstr "عرض تلميحات"
 
-#: admin/options.php:253
+#: admin/options.php:262
 msgid "Delete settings and Revisions if plugin is deleted"
 msgstr "حذف الإعدادات والمراجعات إذا تم حذف المكون الإضافي"
 
-#: admin/options.php:254
+#: admin/options.php:263
 msgid "Show Preview Links"
 msgstr "عرض روابط المعاينة"
 
-#: admin/options.php:255
+#: admin/options.php:264
 msgid "Preview Link Type"
 msgstr "نوع رابط المعاينة"
 
-#: admin/options.php:256
+#: admin/options.php:265
 msgid "Modify preview link for better theme compatibility"
 msgstr "تعديل رابط المعاينة لتحسين توافق السمة"
 
-#: admin/options.php:257
+#: admin/options.php:266
 msgid "Theme Compat: For front page revision preview, set home flag"
 msgstr "توافق السمة: لعرض معاينة مراجعة الصفحة الرئيسية، قم بتعيين علامة المنزل"
 
-#: admin/options.php:258
+#: admin/options.php:267
 msgid "Approve Button on Compare screen"
 msgstr "زر الموافقة على شاشة المقارنة"
 
-#: admin/options.php:259
+#: admin/options.php:268
 msgid "Copy revision comments to published post"
 msgstr "نسخ تعليقات المراجعة إلى المنشور المنشور"
 
-#: admin/options.php:260
+#: admin/options.php:269
 msgid "Compare Past Revisions ordering:"
 msgstr "مقارنة ترتيب المراجعات السابقة:"
 
-#: admin/options.php:261
+#: admin/options.php:270
 #, php-format
 msgid "List %s for \"My Activity\" or \"Revisions to My Posts\" view"
 msgstr "قائمة %s لـ \"نشاطي\" أو \"المراجعات لمنشورتي\" عرض"
 
-#: admin/options.php:262
+#: admin/options.php:271
 msgid ""
 "Archive a copy of custom fields when a submitted or scheduled revision is "
 "published"
 msgstr "أرشفة نسخة من الحقول المخصصة عند نشر مراجعة مقدمة أو مجدولة"
 
-#: admin/options.php:263
+#: admin/options.php:272
 msgid "Archive a copy of custom fields with each Past Revision"
 msgstr "أرشفة نسخة من الحقول المخصصة مع كل مراجعة سابقة"
 
-#: admin/options.php:264
+#: admin/options.php:273
 msgid "Keep an archive of revision edits, even after the revision is published"
 msgstr "احتفظ بأرشيف لتعديلات المراجعة، حتى بعد نشر المراجعة"
 
-#: admin/options.php:265
+#: admin/options.php:274
 msgid "On Revision publication, delete Editorial Comments"
 msgstr "عند نشر المراجعة، احذف التعليقات التحريرية"
 
-#: admin/options.php:266
+#: admin/options.php:275
 msgid "Enable deletion queue"
 msgstr "تمكين قائمة الحذف"
 
-#: admin/options.php:267
+#: admin/options.php:276
 msgid "Allow Past Revisions to be deleted"
 msgstr "السماح بحذف المراجعات السابقة"
 
-#: admin/options.php:268
+#: admin/options.php:277
 msgid "Restoring a Revision requires role capability"
 msgstr "استعادة مراجعة تتطلب قدرة الدور"
 
-#: admin/options.php:269
+#: admin/options.php:278
 msgid "Compatibility Mode"
 msgstr "وضع التوافق"
 
-#: admin/options.php:270
+#: admin/options.php:279
 msgid "Planner Notifications Access-Limited"
 msgstr "إشعارات المخطط محدودة الوصول"
 
-#: admin/options.php:271
+#: admin/options.php:280
 msgid "Maximum Revisions per post"
 msgstr "الحد الأقصى للمراجعات لكل منشور"
 
-#: admin/options.php:272
+#: admin/options.php:281
 msgid "Apply Post Permissions to Revisions"
 msgstr "تطبيق أذونات المنشور على المراجعات"
 
-#: admin/options.php:273
+#: admin/options.php:282
 msgid "Enable legacy email notifications"
 msgstr "تمكين إشعارات البريد الإلكتروني القديمة"
 
-#: admin/options.php:274
+#: admin/options.php:283
 msgid "Revision Approval requires role capability"
 msgstr "تتطلب موافقة المراجعة قدرة الدور"
 
-#: admin/options.php:275
+#: admin/options.php:284
 msgid "Use extended captions for Approve button in Post Editor"
 msgstr "استخدام تسميات موسعة لزر الموافقة في محرر المنشورات"
 
-#: admin/options.php:276
+#: admin/options.php:285
 msgid "Allow the Author field to be modified by Revision"
 msgstr "السماح بتعديل حقل المؤلف بواسطة المراجعة"
 
-#: admin/options.php:277
+#: admin/options.php:286
 msgid "Create Revision button in editor opens new tab"
 msgstr "زر إنشاء مراجعة في المحرر يفتح علامة تبويب جديدة"
 
-#: admin/options.php:278
+#: admin/options.php:287
 msgid ""
 "Query Loop Block: Adjust Revisor and Contributor capabilities to allow "
 "previewing in Revision editor"
@@ -1600,61 +1695,94 @@ msgstr ""
 "استعلام حلقة الكتلة: ضبط قدرات المراجع والمساهم للسماح بالمعاينة في محرر "
 "المراجعة"
 
-#: admin/options.php:279
+#: admin/options.php:288
 msgid "Disable Rank Math SEO panel for Revision edit"
 msgstr "تعطيل لوحة تحسين محركات البحث Rank Math لتعديل المراجعة"
 
-#: admin/options.php:280
+#: admin/options.php:289
 msgid "Allow custom fields (post meta) to be revisioned"
 msgstr "السماح للحقول المخصصة (بيانات المنشور) بأن تكون قابلة للمراجعة"
 
-#: admin/options.php:281
+#: admin/options.php:290
 msgid "Permission for Submit Revision also enables Revision creation"
 msgstr "إذن لتقديم مراجعة يمكن أن يمكن أيضًا إنشاء المراجعة"
 
-#: admin/options.php:282
+#: admin/options.php:291
 msgid "Enable classic metaboxes in editor"
 msgstr "تمكين صناديق الميتا الكلاسيكية في المحرر"
 
-#: admin/options.php:287
+#: admin/options.php:296
 #, php-format
 msgid "Email designated Publishers when a %s is submitted"
 msgstr "إرسال بريد إلكتروني للناشرين المعينين عند تقديم %s"
 
-#: admin/options.php:288
+#: admin/options.php:297
 #, php-format
 msgid "Email designated Publishers when a %s is published"
 msgstr "إرسال بريد إلكتروني للناشرين المعينين عند نشر %s"
 
-#: admin/options.php:289
+#: admin/options.php:298
 #, php-format
 msgid "Email designated Publishers when a %s is approved"
 msgstr "إرسال بريد إلكتروني للناشرين المعينين عند الموافقة على %s"
 
-#: admin/options.php:291
+#: admin/options.php:300
 #, php-format
 msgid "Email Editors and Administrators when a %s is submitted"
 msgstr "إرسال بريد إلكتروني للمحررين والمديرين عند تقديم %s"
 
-#: admin/options.php:292
+#: admin/options.php:301
 #, php-format
 msgid "Email Editors and Administrators when a %s is published"
 msgstr "إرسال بريد إلكتروني للمحررين والمديرين عند نشر %s"
 
-#: admin/options.php:293
+#: admin/options.php:302
 #, php-format
 msgid "Email Editors and Administrators when a %s is approved"
 msgstr "إرسال بريد إلكتروني للمحررين والمديرين عند الموافقة على %s"
 
-#: admin/options.php:375
+#: admin/options.php:388
+msgid "All settings on this tab are assigned network-wide."
+msgstr "جميع الإعدادات في هذه الواجهة مخصصة على مستوى الشبكة."
+
+#: admin/options.php:418
+msgid "Setting Scope"
+msgstr "نطاق الإعدادات"
+
+#: admin/options.php:422
+msgid "Features"
+msgstr "الميزات"
+
+#: admin/options.php:425
+msgid "Scheduling"
+msgstr "جدولة"
+
+#: admin/options.php:426
+msgid "Options"
+msgstr "الخيارات"
+
+#: admin/options.php:427
+msgid "Integrations"
+msgstr "التكاملات"
+
+#: admin/options.php:428
+msgid "Statuses"
+msgstr "الحالات"
+
+#: admin/options.php:429
+#: admin/options.php:1366
+msgid "Notifications"
+msgstr "الإشعارات"
+
+#: admin/options.php:508
 msgid "PublishPress Revisions Site Settings"
 msgstr "إعدادات موقع PublishPress Revisions"
 
-#: admin/options.php:405
+#: admin/options.php:538
 msgid "These are the default settings for options which can be adjusted per-site."
 msgstr "هذه هي الإعدادات الافتراضية للخيارات التي يمكن تعديلها لكل موقع."
 
-#: admin/options.php:443
+#: admin/options.php:576
 #, php-format
 msgid ""
 "Use this tab to make NETWORK-WIDE changes to PublishPress Revisions "
@@ -1663,12 +1791,12 @@ msgstr ""
 "استخدم هذه الصفحة لإجراء تغييرات على مستوى الشبكة على إعدادات PublishPress "
 "Revisions. %s"
 
-#: admin/options.php:446
+#: admin/options.php:579
 #, php-format
 msgid "You can also specify %1$sdefaults for site-specific settings%2$s."
 msgstr "يمكنك أيضًا تحديد %1$s القيم الافتراضية لإعدادات محددة لكل موقع %2$s."
 
-#: admin/options.php:449
+#: admin/options.php:582
 msgid ""
 "Here you can change the default value for settings which are controlled "
 "separately on each site."
@@ -1676,168 +1804,110 @@ msgstr ""
 "هنا يمكنك تغيير القيمة الافتراضية للإعدادات التي يتم التحكم بها بشكل منفصل "
 "في كل موقع."
 
-#: admin/options.php:459
-#: admin/options.php:461
+#: admin/options.php:592
+#: admin/options.php:594
 #, php-format
 msgid "Note that %1$s network-wide settings%2$s may also be available."
 msgstr "لاحظ أن إعدادات %1$s على مستوى الشبكة %2$s قد تكون متاحة أيضًا."
 
-#: admin/options.php:538
+#: admin/options.php:689
 msgid "License settings"
 msgstr "إعدادات الترخيص"
 
-#: admin/options.php:539
+#: admin/options.php:690
 msgid "License"
 msgstr "ترخيص"
 
-#: admin/options.php:584
+#: admin/options.php:735
 msgid "Past Revisions are earlier versions of a post."
 msgstr "الإصدارات السابقة هي نسخ سابقة من المشاركة."
 
-#: admin/options.php:634
+#: admin/options.php:785
 msgid "Past revisions post type fallback"
 msgstr "نسخة احتياطية من نوع المشاركة للإصدارات السابقة"
 
-#: admin/options.php:641
+#: admin/options.php:792
 msgid "This post type does not support Past Revisions."
 msgstr "هذا النوع من المشاركات لا يدعم الإصدارات السابقة."
 
-#: admin/options.php:662
+#: admin/options.php:813
 msgid "PRO: Revisions Pro is required for this post type (opens in a new tab)"
 msgstr "PRO: مطلوب Revisions Pro لهذا النوع من المشاركات (يفتح في علامة تبويب جديدة)"
 
-#: admin/options.php:663, fuzzy
+#: admin/options.php:814, fuzzy
 msgid "PRO"
 msgstr "PRO"
 
-#: admin/options.php:683
+#: admin/options.php:834
 msgid "New Revisions are changes which are not yet published."
 msgstr "الإصدارات الجديدة هي تغييرات لم تُنشر بعد."
 
-#: admin/options.php:732
+#: admin/options.php:883
 msgid "Navigation menu revision setting"
 msgstr "إعدادات مراجعة قائمة التنقل"
 
-#: admin/options.php:736
+#: admin/options.php:887
 msgid "Hidden post type revision setting"
 msgstr "إعدادات مراجعة نوع المشاركة المخفية"
 
-#: admin/options.php:742
+#: admin/options.php:893
 msgid "New revisions post type fallback"
 msgstr "نسخة احتياطية من نوع المشاركة للإصدارات الجديدة"
 
-#: admin/options.php:762
+#: admin/options.php:913
 #, php-format
 msgid "%s capabilities"
 msgstr "%s القدرات"
 
-#: admin/options.php:782
+#: admin/options.php:933
 msgid "Revision Fields"
 msgstr "حقول المراجعة"
 
-#: admin/options.php:786
+#: admin/options.php:937
 msgid "Specify fields which can be modified by New Revisions."
 msgstr "حدد الحقول التي يمكن تعديلها بواسطة الإصدارات الجديدة."
 
-#: admin/options.php:796
-#: admin/options.php:959
-#: admin/restrict-editor-features.php:114
-msgid "Date"
-msgstr "التاريخ"
-
-#: admin/options.php:798
-#: admin/options.php:961
-#: admin/restrict-editor-features.php:143
-msgid "Parent"
-msgstr "الأب"
-
-#: admin/options.php:799
-#: admin/options.php:962
-msgid "Slug"
-msgstr "الاسم المستعار"
-
-#: admin/options.php:801
-#: admin/options.php:964
-#: admin/post-edit-block-ui_rvy.php:212
-#: admin/post-edit_rvy.php:379
-#: admin/restrict-editor-features.php:149
-#: admin/revision-ui_rvy.php:388
-msgid "Author"
-msgstr "المؤلف"
-
-#: admin/options.php:802
-msgid "Thumbnail"
-msgstr "الصورة المصغرة"
-
-#: admin/options.php:803
-#: admin/options.php:966
-#: admin/restrict-editor-features.php:122
-msgid "Template"
-msgstr "القالب"
-
-#: admin/options.php:804
-#: admin/options.php:967
-#: admin/restrict-editor-features.php:129
-msgid "Categories"
-msgstr "الفئات"
-
-#: admin/options.php:805
-#: admin/options.php:968
-#: admin/restrict-editor-features.php:136
-msgid "Tags"
-msgstr "العلامات"
-
-#: admin/options.php:806
-#: admin/options.php:969
-#: admin/restrict-editor-features.php:168
-msgid "Taxonomies"
-msgstr "taxonomies"
-
-#: admin/options.php:818
+#: admin/options.php:955
 msgid "Hidden revision field setting"
 msgstr "إعدادات حقل المراجعة المخفية"
 
-#: admin/options.php:824
+#: admin/options.php:961
 msgid "Revision field fallback"
 msgstr "نسخة احتياطية من حقل المراجعة"
 
-#: admin/options.php:854
+#: admin/options.php:991
 msgid "Copy post directly without using the revision process."
 msgstr "نسخ المشاركة مباشرة دون استخدام عملية المراجعة."
 
-#: admin/options.php:903
+#: admin/options.php:1040
 msgid "Navigation menu copy setting"
 msgstr "إعدادات النسخ في قائمة التنقل"
 
-#: admin/options.php:906
+#: admin/options.php:1043
 msgid "Hidden copied post type setting"
 msgstr "إعدادات نوع المشاركة المنسوخة المخفية"
 
-#: admin/options.php:912
+#: admin/options.php:1049
 msgid "Copied post type fallback"
 msgstr "نسخة احتياطية من نوع المشاركة المنسوخة"
 
-#: admin/options.php:945
+#: admin/options.php:1082
 msgid "Duplicate Fields"
 msgstr "حقول مكررة"
 
-#: admin/options.php:949
+#: admin/options.php:1086
 msgid "Specify fields to include when Posts are duplicated."
 msgstr "حدد الحقول التي يجب تضمينها عند تكرار المشاركات."
 
-#: admin/options.php:965
-msgid "Thumnbnail"
-msgstr "الصورة المصغرة"
-
-#: admin/options.php:981
+#: admin/options.php:1104
 msgid "Hidden copied field setting"
 msgstr "إعدادات الحقل المنسوخ المخفية"
 
-#: admin/options.php:987
+#: admin/options.php:1110
 msgid "Copied field fallback"
 msgstr "نسخة احتياطية من الحقل المنسوخ"
 
-#: admin/options.php:1011
+#: admin/options.php:1134
 msgid ""
 "Note: Third party code may cause some post types to be incompatible with "
 "PublishPress Revisions."
@@ -1845,7 +1915,7 @@ msgstr ""
 "ملاحظة: قد يتسبب كود الطرف الثالث في عدم توافق بعض أنواع المشاركات مع "
 "PublishPress Revisions."
 
-#: admin/options.php:1021
+#: admin/options.php:1144
 #, php-format
 msgid ""
 "For Revisions integration on the Content Calendar, Overview and Content "
@@ -1854,11 +1924,11 @@ msgstr ""
 "لدمج الإصدارات في تقويم المحتوى، والملخص، ولوحة المحتوى، يرجى تحديث "
 "%sPublishPress Planner Pro%s."
 
-#: admin/options.php:1042
+#: admin/options.php:1165
 msgid "Ready to enhance your revision workflow?"
 msgstr "هل أنت مستعد لتعزيز سير عمل المراجعة الخاص بك؟"
 
-#: admin/options.php:1045
+#: admin/options.php:1168
 msgid ""
 "Get PublishPress Statuses Pro and optimize your revision process with "
 "custom revision statuses."
@@ -1866,173 +1936,165 @@ msgstr ""
 "احصل على PublishPress Statuses Pro وقم بتحسين عملية المراجعة الخاصة بك مع "
 "حالات مراجعة مخصصة."
 
-#: admin/options.php:1051
+#: admin/options.php:1174
 msgid "Define your own statuses before or after Revision Submitted"
 msgstr "حدد حالاتك الخاصة قبل أو بعد تقديم المراجعة"
 
-#: admin/options.php:1054
+#: admin/options.php:1177
 msgid "New predefined statuses: Deferred, Needs Work, Rejected"
 msgstr "حالات معرفة مسبقًا جديدة: مؤجلة، تحتاج إلى عمل، مرفوضة"
 
-#: admin/options.php:1057
+#: admin/options.php:1180
 msgid "Statuses can be specific to a post type"
 msgstr "يمكن أن تكون الحالات محددة لنوع المنشور"
 
-#: admin/options.php:1060
+#: admin/options.php:1183
 msgid "Control access to statuses per-role"
 msgstr "تحكم في الوصول إلى الحالات حسب الدور"
 
-#: admin/options.php:1063
+#: admin/options.php:1186
 msgid "Status workflow can be nested with sub-statuses"
 msgstr "يمكن أن يتم تضمين سير العمل للحالة مع حالات فرعية"
 
-#: admin/options.php:1070
-#: admin/options.php:1073
+#: admin/options.php:1193
+#: admin/options.php:1196
 msgid "Get PublishPress Statuses Pro"
 msgstr "احصل على PublishPress Statuses Pro"
 
-#: admin/options.php:1076
-#: admin/options.php:1096
+#: admin/options.php:1199
+#: admin/options.php:1219
 msgid "Learn more about revision statuses"
 msgstr "تعرف على المزيد حول حالات المراجعة"
 
-#: admin/options.php:1079
-#: admin/options.php:1097
-#: admin/options.php:2140
-#: admin/options.php:2158
-#: admin/options.php:2786
-#: admin/options.php:2799
-#: admin/options.php:2816
-#: admin/options.php:2830
-#: admin/options.php:2840
-#: admin/options.php:2850
+#: admin/options.php:1202
+#: admin/options.php:1220
+#: admin/options.php:1955
+#: admin/options.php:1972
+#: admin/options.php:2893
+#: admin/options.php:2906
+#: admin/options.php:2923
+#: admin/options.php:2937
+#: admin/options.php:2947
+#: admin/options.php:2957
 msgid "Learn More"
 msgstr "تعرف على المزيد"
 
-#: admin/options.php:1088
+#: admin/options.php:1211
 msgid "Revision statuses settings preview"
 msgstr "معاينة إعدادات حالات المراجعة"
 
-#: admin/options.php:1092
+#: admin/options.php:1215
 msgid "Pro Plugin"
 msgstr "الإضافة المحترفة"
 
-#: admin/options.php:1093
+#: admin/options.php:1216
 msgid "Install Statuses Pro to unlock custom revision statuses."
 msgstr "قم بتثبيت Statuses Pro لفتح حالات المراجعة المخصصة."
 
-#: admin/options.php:1094
+#: admin/options.php:1217
 msgid "Configure for any post type and role to match your editing workflow."
 msgstr "قم بتكوين أي نوع منشور ودور ليتناسب مع سير عمل التحرير الخاص بك."
 
-#: admin/options.php:1100
-#: admin/options.php:1101
+#: admin/options.php:1223
+#: admin/options.php:1224
 msgid "Get Statuses Pro"
 msgstr "احصل على Statuses Pro"
 
-#: admin/options.php:1128
+#: admin/options.php:1251
 msgid "Maximum revisions per post:"
 msgstr "الحد الأقصى للمراجعات لكل منشور:"
 
-#: admin/options.php:1130
+#: admin/options.php:1253
 msgid "(unlimited)"
 msgstr "(غير محدود)"
 
-#: admin/options.php:1138
+#: admin/options.php:1261
 #, php-format
 msgid "Note that archiving can also be disabled by %1$sPost Type%2$s."
 msgstr "لاحظ أنه يمكن أيضًا تعطيل الأرشفة بواسطة %1$sنوع المنشور%2$s."
 
-#: admin/options.php:1179
-#: admin/options.php:1375
-#: admin/options.php:2308
+#: admin/options.php:1302
+#: admin/options.php:1493
+#: admin/options.php:2415
 #, php-format
 msgid "%s capability"
 msgstr "%s القدرة"
 
-#: admin/options.php:1184
-#: admin/options.php:1380
-#: admin/options.php:2313
+#: admin/options.php:1307
+#: admin/options.php:1498
+#: admin/options.php:2420
 msgid "Assign capability to roles"
 msgstr "تعيين القدرة للأدوار"
 
-#: admin/options.php:1191
+#: admin/options.php:1314
 #, php-format
 msgid "Prevent non-Administrators from restoring a revision without the %s."
 msgstr "منع غير المسؤولين من استعادة مراجعة بدون %s."
 
-#: admin/options.php:1197
+#: admin/options.php:1320
 msgid ""
 "Prevent non-Administrators from restoring a revision without the "
 "restore_revisions capability"
 msgstr "منع غير المسؤولين من استعادة مراجعة بدون قدرة restore_revisions"
 
-#: admin/options.php:1211
-msgid "Modification Date"
-msgstr "تاريخ التعديل"
-
-#: admin/options.php:1239
+#: admin/options.php:1362
 msgid "Revision Creation"
 msgstr "إنشاء المراجعة"
 
-#: admin/options.php:1240
+#: admin/options.php:1363
 msgid "Submission"
 msgstr "تقديم"
 
-#: admin/options.php:1241
-msgid "Scheduling"
-msgstr "جدولة"
-
-#: admin/options.php:1243
+#: admin/options.php:1365
 msgid "Management"
 msgstr "إدارة"
 
-#: admin/options.php:1306, fuzzy
+#: admin/options.php:1424, fuzzy
 msgid "Duplicate Post capabilities"
 msgstr "Duplicate Post capabilities"
 
-#: admin/options.php:1310
+#: admin/options.php:1428
 #, php-format
 msgid "If the user can't edit the published post, require %s"
 msgstr "إذا لم يتمكن المستخدم من تعديل المنشور المنشور، يتطلب %s"
 
-#: admin/options.php:1313
+#: admin/options.php:1431
 #, php-format
 msgid "If enabled, Post Duplication access can be controlled per-role using %s"
 msgstr "إذا تم التفعيل، يمكن التحكم في وصول تكرار المنشورات حسب الدور باستخدام %s"
 
-#: admin/options.php:1323
+#: admin/options.php:1441
 msgid "Create Revision capabilities"
 msgstr "إنشاء قدرات المراجعة"
 
-#: admin/options.php:1328
-#: admin/options.php:1354
-#: admin/options.php:1520
-#: admin/options.php:1673
+#: admin/options.php:1446
+#: admin/options.php:1472
+#: admin/options.php:1633
+#: admin/options.php:1753
 msgid "Assign capabilities to roles"
 msgstr "تعيين القدرات للأدوار"
 
-#: admin/options.php:1335
-#: admin/options.php:1527
+#: admin/options.php:1453
+#: admin/options.php:1640
 #, php-format
 msgid "If the user can't edit the published post, require %s."
 msgstr "إذا لم يتمكن المستخدم من تحرير المنشور المنشور، فاطلب %s."
 
-#: admin/options.php:1341
+#: admin/options.php:1459
 #, php-format
 msgid "If enabled, Revision Creation access can be controlled per-role using %s"
 msgstr "إذا تم التفعيل، يمكن التحكم في وصول إنشاء المراجعة حسب الدور باستخدام %s"
 
-#: admin/options.php:1350
+#: admin/options.php:1468
 #, php-format
 msgid "To expand the Pages list, assign %s."
 msgstr "لتوسيع قائمة الصفحات، قم بتعيين %s."
 
-#: admin/options.php:1353
+#: admin/options.php:1471
 msgid "Listing capabilities"
 msgstr "قدرات الإدراج"
 
-#: admin/options.php:1360
+#: admin/options.php:1478
 msgid ""
 "To expand the Pages list, assign Listing capabilities (list_others_pages, "
 "list_published_posts, etc.)"
@@ -2040,18 +2102,18 @@ msgstr ""
 "لتوسيع قائمة الصفحات، قم بتعيين قدرات الإدراج (list_others_pages، "
 "list_published_posts، إلخ.)"
 
-#: admin/options.php:1367
+#: admin/options.php:1485
 msgid "This plugin introduces a new user role, \"Revisor.\""
 msgstr "تقدم هذه الإضافة دور مستخدم جديد، \"المراجع\"."
 
-#: admin/options.php:1387
+#: admin/options.php:1505
 #, php-format
 msgid ""
 "Revision by a user who does not have the %s will cause all custom html tags "
 "to be stripped out."
 msgstr "ستؤدي المراجعة من قبل مستخدم لا يمتلك %s إلى إزالة جميع علامات HTML المخصصة."
 
-#: admin/options.php:1393
+#: admin/options.php:1511
 msgid ""
 "Revision by a user who does not have the unfiltered_html capability will "
 "cause all custom html tags to be stripped out."
@@ -2059,15 +2121,15 @@ msgstr ""
 "ستؤدي المراجعة من قبل مستخدم لا يمتلك قدرة unfiltered_html إلى إزالة جميع "
 "علامات HTML المخصصة."
 
-#: admin/options.php:1409
+#: admin/options.php:1527
 msgid "Standard storage schema for broadest 3rd party compat"
 msgstr "مخطط التخزين القياسي لأوسع توافق مع الطرف الثالث"
 
-#: admin/options.php:1410
+#: admin/options.php:1528
 msgid "Enhanced Revision access control with PublishPress plugins"
 msgstr "تحكم معزز في الوصول إلى المراجعة مع إضافات PublishPress"
 
-#: admin/options.php:1426
+#: admin/options.php:1544
 msgid ""
 "In enhanced mode, a Revision's status is stored by standard WordPress "
 "schema. Some plugins are incompatible."
@@ -2075,19 +2137,7 @@ msgstr ""
 "في الوضع المعزز، يتم تخزين حالة المراجعة بواسطة مخطط WordPress القياسي. بعض "
 "الإضافات غير متوافقة."
 
-#: admin/options.php:1442
-msgid "Allow any number of Revisions per post."
-msgstr "السماح بعدد غير محدود من المراجعات لكل منشور."
-
-#: admin/options.php:1443
-msgid "Prevent Revision creation if another was already created."
-msgstr "منع إنشاء مراجعة إذا تم إنشاء أخرى بالفعل."
-
-#: admin/options.php:1444
-msgid "Prevent Revision creation if another was already submitted."
-msgstr "منع إنشاء مراجعة إذا تم تقديم أخرى بالفعل."
-
-#: admin/options.php:1461
+#: admin/options.php:1575
 msgid ""
 "Work around cache plugin conflicts by requerying for revisions before "
 "suppressing the New Revision link."
@@ -2095,7 +2145,7 @@ msgstr ""
 "تجاوز تعارضات إضافات التخزين المؤقت من خلال إعادة الاستعلام عن المراجعات "
 "قبل كتم رابط المراجعة الجديدة."
 
-#: admin/options.php:1480
+#: admin/options.php:1593
 #, php-format
 msgid ""
 "If the user does not have a regular Edit link, recaption the %s link as "
@@ -2104,7 +2154,7 @@ msgstr ""
 "إذا لم يكن لدى المستخدم رابط تعديل عادي، قم بتغيير تسمية الرابط %s إلى "
 "\"تعديل\"."
 
-#: admin/options.php:1483
+#: admin/options.php:1596
 msgid ""
 "Default labels are \"Not Submitted for Approval\", \"Submitted for "
 "Approval\", \"Scheduled Revision\""
@@ -2112,7 +2162,7 @@ msgstr ""
 "تسميات افتراضية هي \"لم يتم تقديمها للموافقة\"، \"تم تقديمها للموافقة\"، "
 "\"مراجعة مجدولة\""
 
-#: admin/options.php:1501
+#: admin/options.php:1614
 #, php-format
 msgid ""
 "Enable published content to be copied, edited, submitted for approval and "
@@ -2121,36 +2171,36 @@ msgstr ""
 "قم بتمكين المحتوى المنشور ليتم نسخه، وتعديله، وتقديمه للموافقة وإدارته على "
 "شاشة %sالمراجعات الجديدة%s."
 
-#: admin/options.php:1515
+#: admin/options.php:1628
 msgid "Submit Revision capabilities"
 msgstr "قدرات تقديم المراجعة"
 
-#: admin/options.php:1533
+#: admin/options.php:1646
 #, php-format
 msgid "If enabled, Revision Submission access can be controlled per-role using %s"
 msgstr "إذا تم التفعيل، يمكن التحكم في وصول تقديم المراجعة حسب الدور باستخدام %s"
 
-#: admin/options.php:1544
+#: admin/options.php:1658
 msgid "Revision editor background color"
 msgstr "لون خلفية محرر المراجعة"
 
-#: admin/options.php:1555
+#: admin/options.php:1669
 msgid "Select a custom background color to show that a Revision is being edited."
 msgstr "اختر لون خلفية مخصص لعرض أن مراجعة يتم تعديلها."
 
-#: admin/options.php:1594
-#: admin/options.php:1628
+#: admin/options.php:1709
+#: admin/options.php:2254
 #, php-format
 msgid "When a %s is published, update post publish date to current time."
 msgstr "عندما يتم نشر %s، قم بتحديث تاريخ نشر المنشور إلى الوقت الحالي."
 
-#: admin/options.php:1597
-#: admin/options.php:1631
+#: admin/options.php:1712
+#: admin/options.php:2257
 #, php-format
 msgid "When a %s is published, update post modified date to current time."
 msgstr "عندما يتم نشر %s، قم بتحديث تاريخ تعديل المنشور إلى الوقت الحالي."
 
-#: admin/options.php:1600
+#: admin/options.php:1715
 msgid ""
 "When a new revision is created by any user who is allowed to submit "
 "revisions, automatically submit it."
@@ -2158,13 +2208,13 @@ msgstr ""
 "عندما يتم إنشاء مراجعة جديدة من قبل أي مستخدم يُسمح له بتقديم المراجعات، قم "
 "بتقديمها تلقائيًا."
 
-#: admin/options.php:1603
+#: admin/options.php:1718
 msgid "Auto-submit revisions if the user can directly edit the main post."
 msgstr ""
 "تقديم المراجعات تلقائيًا إذا كان بإمكان المستخدم تعديل المنشور الرئيسي "
 "مباشرة."
 
-#: admin/options.php:1606
+#: admin/options.php:1721
 msgid ""
 "This allows immediate approval within the Compare screen. If disabled, a "
 "Preview link is provided instead."
@@ -2172,34 +2222,7 @@ msgstr ""
 "هذا يسمح بالموافقة الفورية ضمن شاشة المقارنة. إذا تم تعطيله، سيتم توفير "
 "رابط المعاينة بدلاً من ذلك."
 
-#: admin/options.php:1622
-msgid ""
-"If a currently published post or page is edited and a future date set, the "
-"change will not be applied until the selected date."
-msgstr ""
-"إذا تم تعديل منشور أو صفحة منشورة حاليًا وتم تعيين تاريخ مستقبلي، فلن يتم "
-"تطبيق التغيير حتى التاريخ المحدد."
-
-#: admin/options.php:1634
-msgid "Leave this setting disabled to use Action Scheduler (recommended)."
-msgstr "اترك هذا الإعداد معطلاً لاستخدام مجدول الإجراءات (موصى به)."
-
-#: admin/options.php:1639
-msgid ""
-"Support publication of existing scheduled revisions asynchronously, via a "
-"secondary http request from the server.  This is usually best since it "
-"eliminates delay, but some servers may not support it."
-msgstr ""
-"دعم نشر المراجعات المجدولة الحالية بشكل غير متزامن، عبر طلب http ثانوي من "
-"الخادم. هذا عادةً هو الأفضل لأنه يلغي التأخير، ولكن بعض الخوادم قد لا تدعمه."
-
-#: admin/options.php:1644
-msgid ""
-"The WP-Cron trigger is disabled, but scheduled tasks are still excecuted "
-"using a custom trigger."
-msgstr "تم تعطيل مشغل WP-Cron، لكن المهام المجدولة لا تزال تُنفذ باستخدام مشغل مخصص."
-
-#: admin/options.php:1662
+#: admin/options.php:1742
 msgid ""
 "Currently, users who can edit the published post can also approve Revisions "
 "to it."
@@ -2207,31 +2230,31 @@ msgstr ""
 "حاليًا، يمكن للمستخدمين الذين يمكنهم تعديل المنشور المنشور أيضًا الموافقة "
 "على المراجعات الخاصة به."
 
-#: admin/options.php:1668
+#: admin/options.php:1748
 msgid "Approve Revision capabilities"
 msgstr "قدرات موافقة المراجعة"
 
-#: admin/options.php:1677
+#: admin/options.php:1757
 #, php-format
 msgid "Control access with %s."
 msgstr "تحكم في الوصول باستخدام %s."
 
-#: admin/options.php:1685
+#: admin/options.php:1765
 #, php-format
 msgid "If enabled, Revision Approval access can be controlled per-role using %s"
 msgstr "إذا تم التفعيل، يمكن التحكم في وصول موافقة المراجعة حسب الدور باستخدام %s"
 
-#: admin/options.php:1691
+#: admin/options.php:1771
 msgid ""
 "Caption the button as either \"Approve and Publish\" or \"Approve and "
 "Schedule.\""
 msgstr "قم بتسمية الزر إما \"الموافقة والنشر\" أو \"الموافقة والجدولة\"."
 
-#: admin/options.php:1700
+#: admin/options.php:1780
 msgid "This may improve compatibility with some plugins."
 msgstr "قد يحسن ذلك التوافق مع بعض الإضافات."
 
-#: admin/options.php:1722
+#: admin/options.php:1802
 #. translators: %s: PublishPress Capabilities plugin name or link.
 #, php-format
 msgid "If enabled, New Revisions screen access can be configured per-role using %s."
@@ -2239,7 +2262,7 @@ msgstr ""
 "إذا تم تمكينه، يمكن تكوين الوصول إلى شاشة المراجعات الجديدة حسب الدور "
 "باستخدام %s."
 
-#: admin/options.php:1729
+#: admin/options.php:1809
 #. translators: %s: PublishPress Capabilities plugin name or link.
 #, php-format
 msgid ""
@@ -2249,7 +2272,7 @@ msgstr ""
 "إذا تم تمكينه، يمكن تكوين الوصول إلى المراجعات غير المقدمة حسب الدور "
 "باستخدام %s."
 
-#: admin/options.php:1736
+#: admin/options.php:1816
 #. translators: %s: PublishPress Capabilities plugin name or link.
 #, php-format
 msgid ""
@@ -2259,7 +2282,7 @@ msgstr ""
 "إذا لم يتمكن المستخدم من تعديل المنشور المنشور، تحكم في وصوله إلى مراجعات "
 "الآخرين باستخدام %s."
 
-#: admin/options.php:1743
+#: admin/options.php:1823
 #. translators: %s: PublishPress Capabilities plugin name or link.
 #, php-format
 msgid ""
@@ -2269,13 +2292,13 @@ msgstr ""
 "إذا لم يتمكن المستخدم من تعديل المنشور المنشور، تحكم في قدرته على إدراج "
 "مراجعات الآخرين باستخدام %s."
 
-#: admin/options.php:1748
+#: admin/options.php:1828
 msgid ""
 "Bypass the above restrictions for others' revisions to logged in user's own "
 "posts."
 msgstr "تجاوز القيود المذكورة أعلاه لمراجعات الآخرين على منشورات المستخدم المسجل."
 
-#: admin/options.php:1759
+#: admin/options.php:1839
 msgid ""
 "If revisions were created for an editable page, include a floating "
 "Revisions button in front end views."
@@ -2283,11 +2306,11 @@ msgstr ""
 "إذا تم إنشاء مراجعات لصفحة قابلة للتعديل، قم بتضمين زر مراجعات عائم في عرض "
 "الواجهة الأمامية."
 
-#: admin/options.php:1767
+#: admin/options.php:1847
 msgid "Regenerate \"post has revision\" flags"
 msgstr "إعادة توليد علامات \"المنشور به مراجعة\""
 
-#: admin/options.php:1770
+#: admin/options.php:1850
 msgid ""
 "Apply this maintenance operation if Has Revision labels on Posts / Pages "
 "screens mismatch the New Revisions listing."
@@ -2295,17 +2318,17 @@ msgstr ""
 "قم بتطبيق هذه العملية الصيانة إذا كانت تسميات \"لديها مراجعة\" على شاشات "
 "المنشورات / الصفحات لا تتطابق مع قائمة المراجعات الجديدة."
 
-#: admin/options.php:1794
+#: admin/options.php:1874
 #, php-format
 msgid "For enhanced notifications, install %sPublishPress Planner%s."
 msgstr "للحصول على إشعارات معززة، قم بتثبيت %sPublishPress Planner%s."
 
-#: admin/options.php:1807
+#: admin/options.php:1886
 #, php-format
 msgid "For enhanced notifications, update %sPublishPress Planner%s."
 msgstr "للحصول على إشعارات معززة، قم بتحديث %sPublishPress Planner%s."
 
-#: admin/options.php:1829
+#: admin/options.php:1907
 #, php-format
 msgid ""
 "Send revision action notifications using the customizable %1$sPublishPress "
@@ -2314,7 +2337,7 @@ msgstr ""
 "أرسل إشعارات إجراء المراجعة باستخدام نظام %1$sإشعارات PublishPress Planner "
 "القابل للتخصيص%2$s."
 
-#: admin/options.php:1830
+#: admin/options.php:1908
 #, php-format
 msgid ""
 "Upgrade to Revisions Pro to send revision action notifications using the "
@@ -2323,7 +2346,55 @@ msgstr ""
 "ترقية إلى Revisions Pro لإرسال إشعارات إجراء المراجعة باستخدام نظام "
 "%1$sإشعارات PublishPress Planner القابل للتخصيص%2$s."
 
-#: admin/options.php:1844
+#: admin/options.php:1924
+msgid ""
+"Upgrade to Revisions Pro for integration with our PublishPress Planner "
+"Notifications framework."
+msgstr "ترقية إلى Revisions Pro للتكامل مع إطار عمل إشعارات PublishPress Planner."
+
+#: admin/options.php:1930
+msgid "Customize notification message and subject"
+msgstr "تخصيص محتوى الرسالة وموضوع الإشعار"
+
+#: admin/options.php:1933
+msgid "Notify for a specific post type, category or term"
+msgstr "إخطار لنوع معين من المنشورات أو الفئة أو المصطلح"
+
+#: admin/options.php:1936
+msgid "Target specific roles, users, or user groups"
+msgstr "استهداف أدوار معينة أو مستخدمين أو مجموعات مستخدمين"
+
+#: admin/options.php:1939
+msgid "With PublishPress Planner Pro, send notifications to a Slack channel"
+msgstr "مع PublishPress Planner Pro، أرسل إشعارات إلى قناة Slack"
+
+#: admin/options.php:1946
+#: admin/options.php:1975
+#: includes/CoreAdmin.php:192
+msgid "Upgrade to Revisions Pro"
+msgstr "ترقية إلى Revisions Pro"
+
+#: admin/options.php:1952
+msgid "Learn more about advanced revision notifications"
+msgstr "تعرف على المزيد حول إشعارات المراجعة المتقدمة"
+
+#: admin/options.php:1964
+msgid "Revision notifications settings preview"
+msgstr "معاينة إعدادات إشعارات المراجعة"
+
+#: admin/options.php:1968
+msgid "Upgrade to Revisions Pro to unlock Planner Notifications integration."
+msgstr "ترقية إلى Revisions Pro لفتح تكامل إشعارات Planner."
+
+#: admin/options.php:1969
+msgid "Customize notification content and recipients for each notification type."
+msgstr "تخصيص محتوى الإشعار والمستلمين لكل نوع من أنواع الإشعارات."
+
+#: admin/options.php:1971
+msgid "Learn more about custom email notifications"
+msgstr "تعرف على المزيد حول إشعارات البريد الإلكتروني المخصصة"
+
+#: admin/options.php:1987
 msgid ""
 "Users matching Planner > Notifications configuration get revision "
 "notifications only if they can edit the published post."
@@ -2331,31 +2402,16 @@ msgstr ""
 "يتم الحصول على إشعارات المراجعة فقط للمستخدمين الذين يتطابقون مع تكوين "
 "Planner > Notifications إذا كان بإمكانهم تعديل المنشور المنشور."
 
-#: admin/options.php:1854
+#: admin/options.php:1997
 msgid "Legacy Email Notifications:"
 msgstr "إشعارات البريد الإلكتروني القديمة:"
 
-#: admin/options.php:1887
-#: admin/options.php:1910
-msgid "Never"
-msgstr "أبدًا"
-
-#: admin/options.php:1887
-#: admin/options.php:1910
-msgid "By default"
-msgstr "بشكل افتراضي"
-
-#: admin/options.php:1887
-#: admin/options.php:1910
-msgid "Always"
-msgstr "دائمًا"
-
-#: admin/options.php:1898
-#: admin/options.php:1946
+#: admin/options.php:2041
+#: admin/options.php:2089
 msgid "select recipients"
 msgstr "حدد المستلمين"
 
-#: admin/options.php:1960
+#: admin/options.php:2103
 msgid ""
 "To avoid notification failures, buffer emails for delayed sending once "
 "minute, hour or day limits are exceeded"
@@ -2363,109 +2419,78 @@ msgstr ""
 "لتجنب فشل الإشعارات، قم بتخزين رسائل البريد الإلكتروني للإرسال المؤجل بمجرد "
 "تجاوز حدود الدقيقة أو الساعة أو اليوم"
 
-#: admin/options.php:1983
+#: admin/options.php:2126
 msgid "Notification Buffer"
 msgstr "Buffer الإشعارات"
 
-#: admin/options.php:2011
+#: admin/options.php:2154
 msgid "Notification Log"
 msgstr "سجل الإشعارات"
 
-#: admin/options.php:2045
+#: admin/options.php:2188
 msgid "Purge Notification Buffer"
 msgstr "مسح Buffer الإشعارات"
 
-#: admin/options.php:2056
+#: admin/options.php:2199
 msgid "Truncate Notification Log"
 msgstr "تقصير سجل الإشعارات"
 
-#: admin/options.php:2062
+#: admin/options.php:2205
 #, php-format
 msgid "Sent in last minute: %d / %d"
 msgstr "تم الإرسال في الدقيقة الأخيرة: %d / %d"
 
-#: admin/options.php:2063
+#: admin/options.php:2206
 #, php-format
 msgid "Sent in last hour: %d / %d"
 msgstr "تم الإرسال في الساعة الأخيرة: %d / %d"
 
-#: admin/options.php:2064
+#: admin/options.php:2207
 #, php-format
 msgid "Sent in last day: %d / %d"
 msgstr "تم الإرسال في اليوم الأخير: %d / %d"
 
-#: admin/options.php:2071
+#: admin/options.php:2214
 #, php-format
 msgid "Seconds until next buffer processing time: %d"
 msgstr "ثوانٍ حتى وقت معالجة Buffer التالي: %d"
 
-#: admin/options.php:2082
+#: admin/options.php:2225
 msgid "Show Notification Log / Buffer"
 msgstr "عرض سجل الإشعارات / Buffer"
 
-#: admin/options.php:2084
+#: admin/options.php:2227
 msgid "Show with message content"
 msgstr "عرض مع محتوى الرسالة"
 
-#: admin/options.php:2106
-msgid "Ready to enhance your revision notifications?"
-msgstr "هل أنت مستعد لتعزيز إشعارات المراجعة الخاصة بك؟"
-
-#: admin/options.php:2109
+#: admin/options.php:2248
 msgid ""
-"Upgrade to Revisions Pro for integration with our PublishPress Planner "
-"Notifications framework."
-msgstr "ترقية إلى Revisions Pro للتكامل مع إطار عمل إشعارات PublishPress Planner."
+"If a currently published post or page is edited and a future date set, the "
+"change will not be applied until the selected date."
+msgstr ""
+"إذا تم تعديل منشور أو صفحة منشورة حاليًا وتم تعيين تاريخ مستقبلي، فلن يتم "
+"تطبيق التغيير حتى التاريخ المحدد."
 
-#: admin/options.php:2115
-msgid "Customize notification message and subject"
-msgstr "تخصيص محتوى الرسالة وموضوع الإشعار"
+#: admin/options.php:2260
+msgid "Leave this setting disabled to use Action Scheduler (recommended)."
+msgstr "اترك هذا الإعداد معطلاً لاستخدام مجدول الإجراءات (موصى به)."
 
-#: admin/options.php:2118
-msgid "Notify for a specific post type, category or term"
-msgstr "إخطار لنوع معين من المنشورات أو الفئة أو المصطلح"
+#: admin/options.php:2265
+msgid ""
+"Support publication of existing scheduled revisions asynchronously, via a "
+"secondary http request from the server.  This is usually best since it "
+"eliminates delay, but some servers may not support it."
+msgstr ""
+"دعم نشر المراجعات المجدولة الحالية بشكل غير متزامن، عبر طلب http ثانوي من "
+"الخادم. هذا عادةً هو الأفضل لأنه يلغي التأخير، ولكن بعض الخوادم قد لا تدعمه."
 
-#: admin/options.php:2121
-msgid "Target specific roles, users, or user groups"
-msgstr "استهداف أدوار معينة أو مستخدمين أو مجموعات مستخدمين"
+#: admin/options.php:2270
+msgid ""
+"The WP-Cron trigger is disabled, but scheduled tasks are still excecuted "
+"using a custom trigger."
+msgstr "تم تعطيل مشغل WP-Cron، لكن المهام المجدولة لا تزال تُنفذ باستخدام مشغل مخصص."
 
-#: admin/options.php:2124
-msgid "With PublishPress Planner Pro, send notifications to a Slack channel"
-msgstr "مع PublishPress Planner Pro، أرسل إشعارات إلى قناة Slack"
-
-#: admin/options.php:2131
-#: admin/options.php:2161
-#: includes/CoreAdmin.php:192
-msgid "Upgrade to Revisions Pro"
-msgstr "ترقية إلى Revisions Pro"
-
-#: admin/options.php:2137
-msgid "Learn more about advanced revision notifications"
-msgstr "تعرف على المزيد حول إشعارات المراجعة المتقدمة"
-
-#: admin/options.php:2149
-msgid "Revision notifications settings preview"
-msgstr "معاينة إعدادات إشعارات المراجعة"
-
-#: admin/options.php:2153
-#: admin/options.php:2794
-#: admin/options.php:2810
-msgid "Pro Feature"
-msgstr "ميزة Pro"
-
-#: admin/options.php:2154
-msgid "Upgrade to Revisions Pro to unlock Planner Notifications integration."
-msgstr "ترقية إلى Revisions Pro لفتح تكامل إشعارات Planner."
-
-#: admin/options.php:2155
-msgid "Customize notification content and recipients for each notification type."
-msgstr "تخصيص محتوى الإشعار والمستلمين لكل نوع من أنواع الإشعارات."
-
-#: admin/options.php:2157
-msgid "Learn more about custom email notifications"
-msgstr "تعرف على المزيد حول إشعارات البريد الإلكتروني المخصصة"
-
-#: admin/options.php:2180
+#: admin/options.php:2288
 msgid ""
 "Disable this setting if visual comparison shows your changes incorrectly. "
 "Some page-builders and themes don't support the new style of WordPress "
@@ -2474,23 +2499,23 @@ msgstr ""
 "قم بتعطيل هذا الإعداد إذا كانت المقارنة المرئية تظهر تغييراتك بشكل غير "
 "صحيح. بعض منشئي الصفحات والثيمات لا تدعم نمط مراجعات WordPress الجديد."
 
-#: admin/options.php:2185
+#: admin/options.php:2293
 msgid "This feature is incompatible with page builder plugins."
 msgstr "هذه الميزة غير متوافقة مع إضافات منشئ الصفحات."
 
-#: admin/options.php:2193
+#: admin/options.php:2301
 #. translators: %s: page builder plugin name.
 #, php-format
 msgid "Upgrade to Pro for visual comparison with %s."
 msgstr "ترقية إلى Pro للمقارنة المرئية مع %s."
 
-#: admin/options.php:2204
+#: admin/options.php:2312
 msgid ""
 "This supports the page's normal javascript behavior inside the compare "
 "window."
 msgstr "هذا يدعم سلوك الجافا سكريبت العادي للصفحة داخل نافذة المقارنة."
 
-#: admin/options.php:2207
+#: admin/options.php:2315
 msgid ""
 "If enabled, Editors and Administrators can see unidentified internal fields "
 "keys in comparisons. An attempt is still made to suppress sensitive and "
@@ -2499,23 +2524,11 @@ msgstr ""
 "إذا تم تمكينه، يمكن للمحررين والمديرين رؤية مفاتيح الحقول الداخلية غير "
 "المحددة في المقارنات. لا يزال يتم محاولة إخفاء الحقول الحساسة والعابرة."
 
-#: admin/options.php:2223
+#: admin/options.php:2334
 msgid "Some themes may block revision preview."
 msgstr "بعض الثيمات قد تمنع معاينة المراجعة."
 
-#: admin/options.php:2240
-msgid "Published Post Slug"
-msgstr "Slug المنشور المنشور"
-
-#: admin/options.php:2241
-msgid "Revision Slug"
-msgstr "Slug المراجعة"
-
-#: admin/options.php:2242
-msgid "Revision ID only"
-msgstr "معرف المراجعة فقط"
-
-#: admin/options.php:2257
+#: admin/options.php:2364
 msgid ""
 "Some themes or plugins may require Revision Slug or Revision ID link type "
 "for proper template loading and field display."
@@ -2523,12 +2536,12 @@ msgstr ""
 "بعض الثيمات أو الإضافات قد تتطلب نوع رابط Slug المراجعة أو معرف المراجعة "
 "لتحميل القالب بشكل صحيح وعرض الحقول."
 
-#: admin/options.php:2266
+#: admin/options.php:2373
 #, php-format
 msgid "The revision preview argument is configured by constant definition: %s"
 msgstr "تم تكوين حجة معاينة المراجعة بواسطة تعريف ثابت: %s"
 
-#: admin/options.php:2273
+#: admin/options.php:2380
 msgid ""
 "Adjust preview links to use \"rv_preview\" argument instead of \"preview\". "
 "Experiment to see which works best with your theme."
@@ -2536,11 +2549,11 @@ msgstr ""
 "قم بضبط روابط المعاينة لاستخدام حجة \"rv_preview\" بدلاً من \"preview\". "
 "جرب لترى أيها يعمل بشكل أفضل مع ثيمتك."
 
-#: admin/options.php:2277
+#: admin/options.php:2384
 msgid "Some themes may require this setting for correct revision preview display."
 msgstr "بعض الثيمات قد تتطلب هذا الإعداد لعرض معاينة المراجعة بشكل صحيح."
 
-#: admin/options.php:2296
+#: admin/options.php:2403
 msgid ""
 "This should usually be enabled, except to work around conflicts with other "
 "another plugin's postmeta data."
@@ -2548,12 +2561,12 @@ msgstr ""
 "يجب عادةً تمكين ذلك، باستثناء العمل حول تعارضات مع بيانات postmeta لإضافة "
 "أخرى."
 
-#: admin/options.php:2320
+#: admin/options.php:2427
 #, php-format
 msgid "If the user can't publish, require the %s to edit others' unpublished Posts."
 msgstr "إذا لم يتمكن المستخدم من النشر، تطلب %s لتحرير منشورات الآخرين غير المنشورة."
 
-#: admin/options.php:2326
+#: admin/options.php:2433
 msgid ""
 "If the user can't publish, require the edit_others_drafts capability to "
 "edit others' unpublished Posts."
@@ -2561,28 +2574,28 @@ msgstr ""
 "إذا لم يتمكن المستخدم من النشر، تطلب قدرة edit_others_drafts لتحرير منشورات "
 "الآخرين غير المنشورة."
 
-#: admin/options.php:2332
+#: admin/options.php:2439
 msgid ""
-"If post-specific permissions restrict or expand access to a post, apply "
-"those permissions to its revisions also."
+"If editing limitations or blockages apply to a post, apply the same "
+"Permissions to each of its revisions."
 msgstr ""
-"إذا كانت أذونات محددة للمنشور تقيد أو توسع الوصول إلى المنشور، يجب تطبيق "
-"تلك الأذونات على مراجعاته أيضًا."
+"إذا كانت هناك قيود أو حواجز على تحرير منشور، قم بتطبيق نفس الأذونات على كل "
+"من مراجعاته."
 
-#: admin/options.php:2344
+#: admin/options.php:2451
 msgid "Rank Math SEO may prevent Revision update on some sites."
 msgstr "قد يمنع Rank Math SEO تحديث المراجعة في بعض المواقع."
 
-#: admin/options.php:2351
+#: admin/options.php:2458
 #: includes/CoreAdmin.php:207
 msgid "WPML Translation Management"
 msgstr "WPML إدارة الترجمة"
 
-#: admin/options.php:2356
+#: admin/options.php:2463
 msgid "Sync \"Needs Update\" flags"
 msgstr "مزامنة علامات \"تحتاج إلى تحديث\""
 
-#: admin/options.php:2360
+#: admin/options.php:2467
 msgid ""
 "Set \"Needs Update\" for any post with translations which was updated "
 "(possibly by revision approval) more recently than its translations."
@@ -2590,11 +2603,11 @@ msgstr ""
 "تعيين \"تحتاج إلى تحديث\" لأي منشور يحتوي على ترجمات تم تحديثها (ربما من "
 "خلال الموافقة على المراجعة) مؤخرًا أكثر من ترجماته."
 
-#: admin/options.php:2378
+#: admin/options.php:2485
 msgid "Show descriptive captions for PublishPress Revisions settings."
 msgstr "عرض تسميات وصفية لإعدادات PublishPress Revisions."
 
-#: admin/options.php:2396
+#: admin/options.php:2503
 msgid ""
 "Plugin settings, New Revisions contents and related data will be deleted, "
 "but only after the last copy of Revisions / Revisions Pro is deleted."
@@ -2602,64 +2615,64 @@ msgstr ""
 "سيتم حذف إعدادات المكون الإضافي ومحتويات المراجعات الجديدة والبيانات ذات "
 "الصلة، ولكن فقط بعد حذف النسخة الأخيرة من Revisions / Revisions Pro."
 
-#: admin/options.php:2418
+#: admin/options.php:2525
 msgid "Unlock Pro Integrations"
 msgstr "فتح تكامل Pro"
 
-#: admin/options.php:2419
+#: admin/options.php:2526
 msgid ""
 "Upgrade to the Pro version for optimal compatibility and prompt, "
 "professional support."
 msgstr "ترقية إلى الإصدار Pro للحصول على أفضل توافق ودعم سريع واحترافي."
 
-#: admin/options.php:2432
+#: admin/options.php:2539
 msgid "Filter integrations by category"
 msgstr "تصفية التكاملات حسب الفئة"
 
-#: admin/options.php:2437
-#: admin/options.php:2718
+#: admin/options.php:2544
+#: admin/options.php:2825
 msgid "Builder"
 msgstr "الباني"
 
-#: admin/options.php:2440
-#: admin/options.php:2719
+#: admin/options.php:2547
+#: admin/options.php:2826
 msgid "Blocks"
 msgstr "الكتل"
 
-#: admin/options.php:2443
-#: admin/options.php:2720
+#: admin/options.php:2550
+#: admin/options.php:2827
 msgid "Cache"
 msgstr "ذاكرة التخزين المؤقت"
 
-#: admin/options.php:2446
+#: admin/options.php:2553
 msgid "E-Commerce"
 msgstr "التجارة الإلكترونية"
 
-#: admin/options.php:2449
-#: admin/options.php:2722
+#: admin/options.php:2556
+#: admin/options.php:2829
 msgid "Fields"
 msgstr "الحقول"
 
-#: admin/options.php:2452
-#: admin/options.php:2727
+#: admin/options.php:2559
+#: admin/options.php:2834
 msgid "Themes"
 msgstr "القوالب"
 
-#: admin/options.php:2456
+#: admin/options.php:2563
 msgid "Multilingual"
 msgstr "متعدد اللغات"
 
-#: admin/options.php:2460
-#: admin/options.php:2725
+#: admin/options.php:2567
+#: admin/options.php:2832
 msgid "SEO"
 msgstr "تحسين محركات البحث"
 
-#: admin/options.php:2463
-#: admin/options.php:2728
+#: admin/options.php:2570
+#: admin/options.php:2835
 msgid "Workflow"
 msgstr "سير العمل"
 
-#: admin/options.php:2565
+#: admin/options.php:2672
 msgid ""
 "Specify which PublishPress Revisions Settings to control network-wide. "
 "Unselected settings are controlled separately on each site."
@@ -2667,20 +2680,20 @@ msgstr ""
 "حدد أي إعدادات PublishPress Revisions للتحكم فيها على مستوى الشبكة. يتم "
 "التحكم في الإعدادات غير المحددة بشكل منفصل على كل موقع."
 
-#: admin/options.php:2611
+#: admin/options.php:2718
 #, php-format
 msgid "network-wide control of \"%s\""
 msgstr "التحكم على مستوى الشبكة في \"%s\""
 
-#: admin/options.php:2638
+#: admin/options.php:2745
 msgid "Save Changes"
 msgstr "حفظ التغييرات"
 
-#: admin/options.php:2639
+#: admin/options.php:2746
 msgid "Revert to Defaults"
 msgstr "العودة إلى الإعدادات الافتراضية"
 
-#: admin/options.php:2641
+#: admin/options.php:2748
 msgid ""
 "All settings in this form (including those on unselected tabs) will be "
 "reset to DEFAULTS.  Are you sure?"
@@ -2688,101 +2701,106 @@ msgstr ""
 "سيتم إعادة تعيين جميع الإعدادات في هذا النموذج (بما في ذلك تلك الموجودة في "
 "علامات التبويب غير المحددة) إلى الإعدادات الافتراضية. هل أنت متأكد؟"
 
-#: admin/options.php:2721
+#: admin/options.php:2828
 msgid "Commerce"
 msgstr "التجارة"
 
-#: admin/options.php:2723
+#: admin/options.php:2830
 msgid "Form"
 msgstr "النموذج"
 
-#: admin/options.php:2724
+#: admin/options.php:2831
 msgid "Multilang"
 msgstr "متعدد اللغات"
 
-#: admin/options.php:2726
+#: admin/options.php:2833
 msgid "Slider"
 msgstr "شريط التمرير"
 
-#: admin/options.php:2743, fuzzy
+#: admin/options.php:2850, fuzzy
 msgid "Pro"
 msgstr "Pro"
 
-#: admin/options.php:2747
+#: admin/options.php:2854
 msgid "Active"
 msgstr "نشط"
 
-#: admin/options.php:2759
+#: admin/options.php:2866
 msgid "Supported by PublishPress Revisions"
 msgstr "مدعوم بواسطة PublishPress Revisions"
 
-#: admin/options.php:2761
+#: admin/options.php:2868
 msgid "Supported by Revisions Pro"
 msgstr "مدعوم بواسطة Revisions Pro"
 
-#: admin/options.php:2774
+#: admin/options.php:2881
 msgid "Integration Config Issue"
 msgstr "مشكلة تكوين التكامل"
 
-#: admin/options.php:2774
+#: admin/options.php:2881
 msgid "Integration Active"
 msgstr "تكامل نشط"
 
-#: admin/options.php:2782
-#: admin/options.php:2837
+#: admin/options.php:2889
+#: admin/options.php:2944
 msgid "Supported plugin integration"
 msgstr "تكامل المكون الإضافي المدعوم"
 
-#: admin/options.php:2795
+#: admin/options.php:2901
+#: admin/options.php:2917
+msgid "Pro Feature"
+msgstr "ميزة Pro"
+
+#: admin/options.php:2902
 msgid ""
 "Unlock PublishPress Statuses Pro integration to enhance your revisions "
 "solution."
 msgstr "فتح تكامل PublishPress Statuses Pro لتعزيز حل المراجعات الخاص بك."
 
-#: admin/options.php:2803
+#: admin/options.php:2910
 msgid "Upgrade to Statuses Pro"
 msgstr "ترقية إلى Statuses Pro"
 
-#: admin/options.php:2811
+#: admin/options.php:2918
 #, php-format
 msgid "Unlock %s integration to enhance your revisions solution."
 msgstr "فتح تكامل %s لتعزيز حل المراجعات الخاص بك."
 
-#: admin/options.php:2827
+#: admin/options.php:2934
 msgid "Active Plugin"
 msgstr "المكون الإضافي النشط"
 
-#: admin/options.php:2827
+#: admin/options.php:2934
 msgid "Active Plugin Integration"
 msgstr "تكامل المكون الإضافي النشط"
 
-#: admin/options.php:2847
+#: admin/options.php:2954
 msgid "Supported Plugin"
 msgstr "مدعوم مكون إضافي"
 
-#: admin/options.php:2898
+#: admin/options.php:3005
 msgid "Color setting"
 msgstr "إعداد اللون"
 
-#: admin/post-edit-block-ui_rvy.php:164
+#: admin/post-edit-block-ui_rvy.php:170
 msgid "Now"
 msgstr "الآن"
 
-#: admin/post-edit-block-ui_rvy.php:238
-#: admin/post-edit_rvy.php:404
+#: admin/post-edit-block-ui_rvy.php:247
+#: admin/post-edit_rvy.php:407
 msgid "Author saved."
 msgstr "تم حفظ المؤلف."
 
-#: admin/post-edit-block-ui_rvy.php:243
-#: admin/post-edit_rvy.php:409
+#: admin/post-edit-block-ui_rvy.php:252
+#: admin/post-edit_rvy.php:412
 msgid "The author could not be saved."
 msgstr "لم يتمكن من حفظ المؤلف."
 
-#: admin/post-editor-workflow-ui_rvy.php:36
+#: admin/post-editor-workflow-ui_rvy.php:39
 msgid "(on approval)"
 msgstr "(بانتظار الموافقة)"
 
-#: admin/post-editor-workflow-ui_rvy.php:38
+#: admin/post-editor-workflow-ui_rvy.php:41
 msgid ""
 "The revision could not be updated. Resolve any save or validation errors "
 "and try again."
@@ -2790,35 +2808,35 @@ msgstr ""
 "لم يكن بالإمكان تحديث المراجعة. قم بحل أي أخطاء في الحفظ أو التحقق وحاول "
 "مرة أخرى."
 
-#: admin/post-editor-workflow-ui_rvy.php:73
+#: admin/post-editor-workflow-ui_rvy.php:76
 msgid "View / Publish"
 msgstr "عرض / نشر"
 
-#: admin/post-editor-workflow-ui_rvy.php:73
+#: admin/post-editor-workflow-ui_rvy.php:76
 msgid "View / Approve"
 msgstr "عرض / موافقة"
 
-#: admin/post-editor-workflow-ui_rvy.php:76
+#: admin/post-editor-workflow-ui_rvy.php:79
 msgid "View / Moderate saved revision"
 msgstr "عرض / إدارة المراجعة المحفوظة"
 
-#: admin/post-editor-workflow-ui_rvy.php:78
+#: admin/post-editor-workflow-ui_rvy.php:81
 msgid "Preview / Submit"
 msgstr "معاينة / إرسال"
 
-#: admin/post-editor-workflow-ui_rvy.php:78
+#: admin/post-editor-workflow-ui_rvy.php:81
 msgid "View / Submit"
 msgstr "عرض / إرسال"
 
-#: admin/post-editor-workflow-ui_rvy.php:79
+#: admin/post-editor-workflow-ui_rvy.php:82
 msgid "View / Submit saved revision"
 msgstr "عرض / إرسال المراجعة المحفوظة"
 
-#: admin/post-editor-workflow-ui_rvy.php:88
+#: admin/post-editor-workflow-ui_rvy.php:91
 msgid "View unsaved changes"
 msgstr "عرض التغييرات غير المحفوظة"
 
-#: admin/post-editor-workflow-ui_rvy.php:92
+#: admin/post-editor-workflow-ui_rvy.php:95
 #, php-format
 msgid "%s%s Revision Edit"
 msgid_plural "%s%s Revision Edits"
@@ -2829,65 +2847,65 @@ msgstr[3] ""
 msgstr[4] ""
 msgstr[5] ""
 
-#: admin/post-editor-workflow-ui_rvy.php:103
+#: admin/post-editor-workflow-ui_rvy.php:106
 msgid "Revision Submission Error"
 msgstr "خطأ في تقديم المراجعة"
 
-#: admin/post-editor-workflow-ui_rvy.php:112
+#: admin/post-editor-workflow-ui_rvy.php:115
 msgid "Preview this Revision"
 msgstr "معاينة هذه المراجعة"
 
-#: admin/post-editor-workflow-ui_rvy.php:126
+#: admin/post-editor-workflow-ui_rvy.php:129
 msgid "Approve and Publish"
 msgstr "موافقة ونشر"
 
-#: admin/post-editor-workflow-ui_rvy.php:131
-#: rvy_init-functions.php:290
-#: rvy_init-functions.php:309
-#: rvy_init-functions.php:346
-#: rvy_init-functions.php:363
+#: admin/post-editor-workflow-ui_rvy.php:134
+#: rvy_init-functions.php:302
+#: rvy_init-functions.php:321
+#: rvy_init-functions.php:358
+#: rvy_init-functions.php:375
 msgid "Update in progress..."
 msgstr "التحديث جارٍ..."
 
-#: admin/post-editor-workflow-ui_rvy.php:135
+#: admin/post-editor-workflow-ui_rvy.php:138
 msgid "Approve and Schedule"
 msgstr "موافقة وجدولة"
 
-#: admin/post-editor-workflow-ui_rvy.php:167
+#: admin/post-editor-workflow-ui_rvy.php:170
 msgid "Decline Revision"
 msgstr "رفض المراجعة"
 
-#: admin/post-editor-workflow-ui_rvy.php:171
-#: rvy_init-functions.php:279
-#: rvy_init-functions.php:297
-#: rvy_init-functions.php:315
-#: rvy_init-functions.php:335
-#: rvy_init-functions.php:352
-#: rvy_init-functions.php:369
-#: rvy_init-functions.php:482
+#: admin/post-editor-workflow-ui_rvy.php:174
+#: rvy_init-functions.php:291
+#: rvy_init-functions.php:309
+#: rvy_init-functions.php:327
+#: rvy_init-functions.php:347
+#: rvy_init-functions.php:364
+#: rvy_init-functions.php:381
+#: rvy_init-functions.php:494
 msgid "Update Revision"
 msgstr "تحديث المراجعة"
 
-#: admin/post-editor-workflow-ui_rvy.php:237
+#: admin/post-editor-workflow-ui_rvy.php:240
 #, php-format
 msgid "Update post before creating %s."
 msgstr "قم بتحديث المنشور قبل إنشاء %s."
 
-#: admin/post-editor-workflow-ui_rvy.php:244
+#: admin/post-editor-workflow-ui_rvy.php:247
 msgid "Error Creating Revision"
 msgstr "خطأ في إنشاء المراجعة"
 
-#: admin/post-editor-workflow-ui_rvy.php:246
-#: admin/post-editor-workflow-ui_rvy.php:266
+#: admin/post-editor-workflow-ui_rvy.php:249
+#: admin/post-editor-workflow-ui_rvy.php:269
 msgid "Update"
 msgstr "تحديث"
 
-#: admin/post-editor-workflow-ui_rvy.php:260
+#: admin/post-editor-workflow-ui_rvy.php:263
 #, php-format
 msgid "For custom field changes, edit a scheduled %s."
 msgstr "لإجراء تغييرات على الحقل المخصص، قم بتحرير %s المجدول."
 
-#: admin/post-editor-workflow-ui_rvy.php:298
+#: admin/post-editor-workflow-ui_rvy.php:301
 msgid "The revision could not be verified as saved."
 msgstr "لم تكن المراجعة قابلة للتحقق كالمحفوظة."
 
@@ -2945,85 +2963,92 @@ msgstr "رابط دائم"
 msgid "Featured image"
 msgstr "صورة مميزة"
 
-#: admin/revision-action_rvy.php:570
-#: admin/revision-action_rvy.php:656
+#: admin/revision-action_rvy.php:455
+#: admin/revision-action_rvy.php:775
+#: admin/revision-action_rvy.php:917
+#: functions.php:251
+msgid "Revision metadata contains unsupported objects."
+msgstr "تحتوي بيانات التعريف الخاصة بالتعديل على كائنات غير مدعومة."
+
+#: admin/revision-action_rvy.php:576
+#: admin/revision-action_rvy.php:662
 #, php-format
 msgid "[%s] Revision Approval Notice"
 msgstr "[%s] إشعار موافقة المراجعة"
 
-#: admin/revision-action_rvy.php:571
+#: admin/revision-action_rvy.php:577
 #, php-format
 msgid "A revision to the %1$s \"%2$s\" has been approved."
 msgstr "تمت الموافقة على مراجعة لـ %1$s \"%2$s\"."
 
-#: admin/revision-action_rvy.php:575
+#: admin/revision-action_rvy.php:581
 #, php-format
 msgid "The submitter was %1$s."
 msgstr "كان المرسل %1$s."
 
-#: admin/revision-action_rvy.php:579
-#: admin/revision-action_rvy.php:665
+#: admin/revision-action_rvy.php:585
+#: admin/revision-action_rvy.php:671
 #, php-format
 msgid "It will be published on %s"
 msgstr "سيتم نشره في %s"
 
-#: admin/revision-action_rvy.php:583
-#: admin/revision-action_rvy.php:669
+#: admin/revision-action_rvy.php:589
+#: admin/revision-action_rvy.php:675
 msgid "Preview it here: "
 msgstr "عرضه هنا: "
 
-#: admin/revision-action_rvy.php:586
-#: admin/revision-action_rvy.php:672
+#: admin/revision-action_rvy.php:592
+#: admin/revision-action_rvy.php:678
 msgid "Editor: "
 msgstr "المحرر: "
 
-#: admin/revision-action_rvy.php:588
-#: admin/revision-action_rvy.php:674
-#: admin/revision-action_rvy.php:1720
-#: admin/revision-action_rvy.php:1751
-#: admin/revision-action_rvy.php:1817
+#: admin/revision-action_rvy.php:594
+#: admin/revision-action_rvy.php:680
+#: admin/revision-action_rvy.php:1779
+#: admin/revision-action_rvy.php:1810
+#: admin/revision-action_rvy.php:1876
 msgid "View it online: "
 msgstr "عرضه على الإنترنت: "
 
-#: admin/revision-action_rvy.php:657
+#: admin/revision-action_rvy.php:663
 #, php-format
 msgid "The revision you submitted for the %1$s \"%2$s\" has been approved."
 msgstr "تمت الموافقة على المراجعة التي قدمتها لـ %1$s \"%2$s\"."
 
-#: admin/revision-action_rvy.php:1056
+#: admin/revision-action_rvy.php:1108
 msgid "The revision could not be published."
 msgstr "لم يمكن نشر المراجعة."
 
-#: admin/revision-action_rvy.php:1712
-#: admin/revision-action_rvy.php:1740
+#: admin/revision-action_rvy.php:1771
+#: admin/revision-action_rvy.php:1799
 #, php-format
 msgid "[%s] %s Publication Notice"
 msgstr "[%s] إشعار نشر %s"
 
-#: admin/revision-action_rvy.php:1713
+#: admin/revision-action_rvy.php:1772
 #, php-format
 msgid ""
 "The scheduled revision you submitted for the %1$s \"%2$s\" has been "
 "published."
 msgstr "تم نشر المراجعة المجدولة التي قدمتها لـ %1$s \"%2$s\"."
 
-#: admin/revision-action_rvy.php:1741
+#: admin/revision-action_rvy.php:1800
 #, php-format
 msgid "A scheduled revision to your %1$s \"%2$s\" has been published."
 msgstr "تم نشر مراجعة مجدولة لـ %1$s \"%2$s\"."
 
-#: admin/revision-action_rvy.php:1748
-#: admin/revision-action_rvy.php:1814
+#: admin/revision-action_rvy.php:1807
+#: admin/revision-action_rvy.php:1873
 #, php-format
 msgid "It was submitted by %1$s."
 msgstr "تم تقديمها بواسطة %1$s."
 
-#: admin/revision-action_rvy.php:1805
+#: admin/revision-action_rvy.php:1864
 #, php-format
 msgid "[%s] %s Publication"
 msgstr "[%s] نشر %s"
 
-#: admin/revision-action_rvy.php:1807
+#: admin/revision-action_rvy.php:1866
 #, php-format
 msgid "A scheduled revision to the %1$s \"%2$s\" has been published."
 msgstr "تم نشر مراجعة مجدولة لـ %1$s \"%2$s\"."
@@ -3344,8 +3369,21 @@ msgstr "%1$s %2$s (%3$s)%4$s"
 msgid "no %s revisions available."
 msgstr "لا توجد مراجعات %s متاحة."
 
+#: admin/StatusesRestSubmission.php:48
+msgid "You are not allowed to submit this revision."
+msgstr "ليس لديك إذن لتقديم هذه المراجعة."
+
+#: admin/StatusesRestSubmission.php:110
+msgid "The revision save could not be verified. Please save it before submitting."
+msgstr "لم يتم التحقق من حفظ المراجعة. يرجى حفظها قبل التقديم."
+
+#: admin/StatusesRestSubmission.php:119
+#: admin/StatusesRestSubmission.php:131
+msgid "The revision was saved, but could not be submitted."
+msgstr "تم حفظ المراجعة، ولكن لم تتمكن من تقديمها."
+
 #: builder-schema_rvy.php:7
-#: revision-creation_rvy.php:269
+#: revision-creation_rvy.php:292
 #: rvy_init-functions.php:786
 msgid ""
 "Page Builder integration requires Revisions Pro to be set to standard "
@@ -3360,6 +3398,28 @@ msgstr "يتطلب تكامل منشئ الصفحة أن يتم تعيين Revis
 #: builder-schema_rvy.php:12
 msgid "standard storage schema"
 msgstr "مخطط تخزين قياسي"
+
+#: builder-schema_rvy.php:159
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1532
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1553
+#. Translators: %1$s is a builder title or comma-separated list; %2$s is the last builder title.
+#, php-format,js-format
+msgid "%1$s and %2$s"
+msgstr "%1$s و %2$s"
+
+#: builder-schema_rvy.php:161
+msgid "activate Revisions Pro"
+msgstr "تفعيل Revisions Pro"
+
+#: builder-schema_rvy.php:161
+msgid "upgrade to Revisions Pro"
+msgstr "ترقية إلى Revisions Pro"
+
+#: builder-schema_rvy.php:165
+#. Translators: %1$s is the active page builder title(s); %2$s is the upgrade or activation link.
+#, php-format
+msgid "For %1$s revision editing and visual compare, %2$s."
+msgstr "لتحرير ومقارنة المراجعة لـ %1$s، %2$s."
 
 #: classes/PublishPress/IntegrationCards.php:60
 #: classes/PublishPress/IntegrationCards.php:63
@@ -3737,7 +3797,7 @@ msgstr "التوافق لـ Yoast SEO + Elementor"
 msgid "Compare revisions to Yoast SEO fields"
 msgstr "مقارنة التعديلات مع حقول Yoast SEO"
 
-#: classes/PublishPress/Revisions/ActionSchedulerFallbackInitializer.php:165
+#: classes/PublishPress/Revisions/ActionSchedulerFallbackInitializer.php:149
 msgid ""
 "PublishPress Revisions could not create the required Action Scheduler "
 "database tables. Check the database error log and the database user's "
@@ -3760,140 +3820,159 @@ msgstr "هذا %s لديه تعديلات جديدة. انقر على الزر �
 msgid "Dismiss notice"
 msgstr "رفض الإشعار"
 
-#: front_rvy.php:535
+#: front_rvy.php:511
+#: front_rvy.php:547
+msgid "You are not allowed to view this revision."
+msgstr "لا يُسمح لك بعرض هذا التعديل."
+
+#: front_rvy.php:624
 #, php-format
 msgid "%sManage%s"
 msgstr "%sإدارة%s"
 
-#: front_rvy.php:546
+#: front_rvy.php:635
 #, php-format
 msgid "%sCompare%s%sView Published Post%s"
 msgstr "%sمقارنة%s%sعرض المنشور المنشور%s"
 
-#: front_rvy.php:558
-#: front_rvy.php:573
+#: front_rvy.php:647
+#: front_rvy.php:662
 #, php-format
 msgid "%sView Published Post%s"
 msgstr "%sعرض المنشور المنشور%s"
 
-#: front_rvy.php:669
-#: front_rvy.php:675
-#: front_rvy.php:731
-#: front_rvy.php:737
+#: front_rvy.php:758
+#: front_rvy.php:764
+#: front_rvy.php:820
+#: front_rvy.php:826
 #, php-format
 msgid "This Revision is Submitted for Approval. %s %s %s"
 msgstr "تم تقديم هذه المراجعة للموافقة. %s %s %s"
 
-#: front_rvy.php:671
-#: front_rvy.php:677
-#: front_rvy.php:733
-#: front_rvy.php:739
+#: front_rvy.php:760
+#: front_rvy.php:766
+#: front_rvy.php:822
+#: front_rvy.php:828
 #, php-format
 msgid "This is a %s. %s %s %s"
 msgstr "هذا هو %s. %s %s %s"
 
-#: front_rvy.php:680
-#: front_rvy.php:742
+#: front_rvy.php:769
+#: front_rvy.php:831
 #, fuzzy, php-format
 msgid "%s."
 msgstr "%s."
 
-#: front_rvy.php:709
-#: front_rvy.php:711
-#: front_rvy.php:764
-#: front_rvy.php:766
+#: front_rvy.php:798
+#: front_rvy.php:800
+#: front_rvy.php:853
+#: front_rvy.php:855
 #, php-format
 msgid "This is a %s (for %s). %s %s %s"
 msgstr "هذا هو %s (لـ %s). %s %s %s"
 
-#: front_rvy.php:713
-#: front_rvy.php:768
+#: front_rvy.php:802
+#: front_rvy.php:857
 #, php-format
 msgid "%1$s (for %2$s)."
 msgstr "%1$s (لـ %2$s)."
 
-#: front_rvy.php:716
-#: front_rvy.php:718
+#: front_rvy.php:805
+#: front_rvy.php:807
 #, php-format
 msgid "Revision status: %s (for %s) %s %s %s"
 msgstr "حالة المراجعة: %s (لـ %s) %s %s %s"
 
-#: front_rvy.php:720
+#: front_rvy.php:809
 #, php-format
 msgid "Revision status: %1$s (for %2$s)"
 msgstr "حالة المراجعة: %1$s (لـ %2$s)"
 
-#: front_rvy.php:745
-#: front_rvy.php:747
+#: front_rvy.php:834
+#: front_rvy.php:836
 #, php-format
 msgid "Revision status: %s %s %s %s"
 msgstr "حالة المراجعة: %s %s %s %s"
 
-#: front_rvy.php:749
+#: front_rvy.php:838
 #, php-format
 msgid "Revision status: %s"
 msgstr "حالة المراجعة: %s"
 
-#: front_rvy.php:761
-#: rvy_init-functions.php:452
+#: front_rvy.php:850
+#: rvy_init-functions.php:464
 msgid "Publish Now"
 msgstr "انشر الآن"
 
-#: front_rvy.php:785
+#: front_rvy.php:874
 #, php-format
 msgid "The revision was approved and is now live on the site. %s"
 msgstr "تمت الموافقة على المراجعة وهي الآن حية على الموقع. %s"
 
-#: front_rvy.php:786
+#: front_rvy.php:875
 #, php-format
 msgid "This is the Current Revision. %s"
 msgstr "هذه هي المراجعة الحالية. %s"
 
-#: front_rvy.php:794
+#: front_rvy.php:883
 msgid "Revision approved and live."
 msgstr "تمت الموافقة على المراجعة وهي حية."
 
-#: front_rvy.php:795
+#: front_rvy.php:884
 msgid "Current Revision."
 msgstr "المراجعة الحالية."
 
-#: front_rvy.php:806
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:346
+#: front_rvy.php:895
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:349
 #: visual-compare_rvy.php:102
 msgid "Restore"
 msgstr "استعادة"
 
-#: front_rvy.php:810
-#: front_rvy.php:812
+#: front_rvy.php:899
+#: front_rvy.php:901
 #, php-format
 msgid "This is a Past Revision (from %s). %s %s"
 msgstr "هذه هي مراجعة سابقة (من %s). %s %s"
 
-#: front_rvy.php:814
+#: front_rvy.php:903
 #, php-format
 msgid "Past Revision (from %s)."
 msgstr "مراجعة سابقة (من %s)."
 
-#: front_rvy.php:826
+#: front_rvy.php:915
 msgid "More revision actions"
 msgstr "المزيد من إجراءات المراجعة"
 
-#: functions.php:567
+#: functions.php:169
+msgid "The source post could not be found."
+msgstr "لم يتم العثور على المنشور المصدر."
+
+#: functions.php:679
 msgid "Scheduled Rev."
 msgstr "مراجعة مجدولة."
 
-#: functions.php:572
-#: functions.php:577
+#: functions.php:684
+#: functions.php:689
 msgid "Submitted Rev."
 msgstr "مراجعة مقدمة."
 
-#: functions.php:957
+#: functions.php:1069
 msgid "A workflow revision cannot be published through a post creation request."
 msgstr "لا يمكن نشر مراجعة سير العمل من خلال طلب إنشاء منشور."
 
-#: functions.php:964
+#: functions.php:1077
+#: functions.php:1080
+msgid "Use the Revisions workflow controls to change revision status."
+msgstr "استخدم عناصر التحكم في سير العمل الخاصة بالتعديلات لتغيير حالة التعديل."
+
+#: functions.php:1085
 msgid "You are not allowed to publish this post type."
 msgstr "لا يُسمح لك بنشر هذا النوع من المنشورات."
+
+#: functions.php:1335
+#: rvy_init-functions.php:492
+msgid "Post Author"
+msgstr "مؤلف المنشور"
 
 #: includes/CoreAdmin.php:15
 #, php-format
@@ -3952,108 +4031,383 @@ msgstr "عرض قاعدة المعرفة لـ PublishPress Revisions"
 msgid "View Knowledge Base"
 msgstr "عرض قاعدة المعرفة"
 
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:204
+#: includes/Mcp/bootstrap.php:16
+msgid "Actions provided by PublishPress plugins."
+msgstr "الإجراءات المقدمة بواسطة إضافات PublishPress."
+
+#: includes/Mcp/Registry.php:47
+msgid "Use the exact fields, types and choices returned by discovery."
+msgstr "استخدم الحقول والأنواع والخيارات الدقيقة التي تم إرجاعها بواسطة الاكتشاف."
+
+#: includes/Mcp/Registry.php:52
+msgid "You do not have permission to use this Revisions operation."
+msgstr "ليس لديك إذن لاستخدام هذه العملية الخاصة بالمراجعات."
+
+#: includes/Mcp/Registry.php:75
+#, php-format
+msgid "Invalid JSON type at %s."
+msgstr "نوع JSON غير صالح في %s."
+
+#: includes/Mcp/Registry.php:144
+msgid ""
+"Revisions could not complete this operation. Inspect the current state "
+"before retrying; some changes may have been saved."
+msgstr ""
+"لم تتمكن المراجعات من إكمال هذه العملية. تحقق من الحالة الحالية قبل إعادة "
+"المحاولة؛ قد تم حفظ بعض التغييرات."
+
+#: includes/Mcp/Registry.php:164
+msgid "This object changed. Read it again before saving."
+msgstr "لقد تغير هذا الكائن. اقرأه مرة أخرى قبل الحفظ."
+
+#: includes/Mcp/Registry.php:169
+msgid ""
+"The operation could not be fully confirmed. Read the object before "
+"retrying; some changes may have been saved."
+msgstr ""
+"لم يكن بالإمكان تأكيد العملية بالكامل. اقرأ الكائن قبل إعادة المحاولة؛ قد "
+"تم حفظ بعض التغييرات."
+
+#: includes/Mcp/Revisions.php:15
+msgid "Discover Revisions features and choices"
+msgstr "اكتشف ميزات المراجعات والخيارات"
+
+#: includes/Mcp/Revisions.php:15
+msgid ""
+"Discover separate native revision, archive and duplication post types and "
+"fields, revision statuses and active Pro/integration state. Supply post_id "
+"for source permissions, available templates and taxonomy assignment "
+"choices. Revisions are separate from the published source post. Native "
+"capabilities and source read access are enforced."
+msgstr ""
+"اكتشف أنواع الحقول والتدوينات الأصلية المنفصلة، والمراجعات والأرشفة، وحالات "
+"المراجعات وحالة الدمج/الاحتراف النشطة. قدم post_id للحصول على أذونات "
+"المصدر، والقوالب المتاحة، وخيارات تعيين التصنيف. المراجعات منفصلة عن "
+"المنشور المصدر المنشور. يتم فرض القدرات الأصلية والوصول إلى قراءة المصدر."
+
+#: includes/Mcp/Revisions.php:16
+msgid "Find revisions and past revisions"
+msgstr "ابحث عن المراجعات والمراجعات السابقة"
+
+#: includes/Mcp/Revisions.php:16
+msgid ""
+"Browse a bounded native revision queue or WordPress archive. Filter by "
+"source post, status, author or title. Every returned revision and source "
+"requires native read access. Other users’ restricted revisions are excluded."
+msgstr ""
+"تصفح قائمة مراجعات أصلية محدودة أو أرشيف WordPress. فلتر حسب المنشور "
+"المصدر، الحالة، المؤلف أو العنوان. كل مراجعة و مصدر تم إرجاعهما يتطلبان "
+"وصولاً أصليًا للقراءة. يتم استبعاد مراجعات المستخدمين الآخرين المقيدة."
+
+#: includes/Mcp/Revisions.php:17
+msgid "Read a revision source post"
+msgstr "اقرأ منشور مصدر المراجعة"
+
+#: includes/Mcp/Revisions.php:17
+msgid ""
+"Read one supported revision, archive or duplication source and its revision "
+"token before creating a new copy. Requires source read access and native "
+"copy_post or edit_post. Does not expose passwords, authentication metadata "
+"or signed preview links."
+msgstr ""
+"اقرأ مراجعة واحدة مدعومة، أو أرشيف أو مصدر تكرار ورمز المراجعة الخاص بها "
+"قبل إنشاء نسخة جديدة. يتطلب وصول قراءة المصدر وإذن copy_post أو edit_post "
+"الأصلي. لا يكشف عن كلمات المرور أو بيانات الاعتماد أو روابط المعاينة "
+"الموقعة."
+
+#: includes/Mcp/Revisions.php:18
+msgid "Read a revision"
+msgstr "اقرأ مراجعة"
+
+#: includes/Mcp/Revisions.php:18
+msgid ""
+"Read revision content, its native scheduling dates and terms, plus "
+"revisions for both the copy and source. Authentication metadata, passwords "
+"and signed preview links are excluded."
+msgstr ""
+"اقرأ محتوى المراجعة، تواريخ وجدولها الأصلي، بالإضافة إلى المراجعات لكل من "
+"النسخة والمصدر. يتم استبعاد بيانات الاعتماد وكلمات المرور وروابط المعاينة "
+"الموقعة."
+
+#: includes/Mcp/Revisions.php:20
+msgid "Create a new revision"
+msgstr "إنشاء مراجعة جديدة"
+
+#: includes/Mcp/Revisions.php:20
+msgid ""
+"Create a native unsubmitted revision of one supported readable source using "
+"copy_post permission and the source expected_hash. Native metadata/taxonomy "
+"cloning, revision limits, builder gates and hooks apply. Omit changes to "
+"copy content unchanged. dry_run never creates a copy."
+msgstr ""
+"أنشئ مراجعة أصلية غير مقدمة من مصدر قابل للقراءة باستخدام إذن copy_post و "
+"expected_hash المصدر. تنطبق نسخ البيانات الوصفية/التصنيف الأصلية، وحدود "
+"المراجعة، و بوابات البناء والربط. تجاهل التغييرات على محتوى النسخة غير "
+"المتغيرة. dry_run لا ينشئ نسخة أبدًا."
+
+#: includes/Mcp/Revisions.php:21
+msgid "Duplicate a source post"
+msgstr "تكرار منشور المصدر"
+
+#: includes/Mcp/Revisions.php:21
+msgid ""
+"Create a native draft duplicate of an enabled readable source post. "
+"Requires duplicate_post permission, the source expected_hash and native "
+"duplication settings. Copies the native configured fields, taxonomy and "
+"metadata through RevisionCreation. dry_run creates nothing."
+msgstr ""
+"أنشئ نسخة مسودة أصلية من منشور مصدر قابل للقراءة مفعل. يتطلب إذن "
+"duplicate_post و expected_hash المصدر وإعدادات التكرار الأصلية. ينسخ الحقول "
+"والتصنيف والبيانات الوصفية المُعدة محليًا عبر RevisionCreation. dry_run لا "
+"ينشئ شيئًا."
+
+#: includes/Mcp/Revisions.php:22
+msgid "Update revision content"
+msgstr "تحديث محتوى المراجعة"
+
+#: includes/Mcp/Revisions.php:22
+msgid ""
+"Patch only supplied editable revision fields using expected_hash. Native "
+"allowed fields, locks, term/author permissions and sanitizers apply. The "
+"published source is unchanged. Submitted or scheduled copies require their "
+"native edit permission; all edits to scheduled revisions require approval "
+"permission. dry_run validates without saving."
+msgstr ""
+"قم بتحديث فقط الحقول القابلة للتحرير للمراجعة المقدمة باستخدام "
+"expected_hash. تنطبق الحقول الأصلية المسموح بها، والقفل، وأذونات "
+"المصطلحات/المؤلف، والتنظيف. المنشور المصدر غير متغير. تتطلب النسخ المقدمة "
+"أو المجدولة أذونات التحرير الأصلية الخاصة بها؛ جميع التعديلات على المراجعات "
+"المجدولة تتطلب إذن الموافقة. dry_run يتحقق دون حفظ."
+
+#: includes/Mcp/Revisions.php:24
+msgid "Submit, approve or manage revisions"
+msgstr "قدم أو وافق أو أدير المراجعات"
+
+#: includes/Mcp/Revisions.php:24
+msgid ""
+"Apply one native action to up to 50 explicit revision IDs: submit, decline, "
+"approve, publish a scheduled revision now, unschedule, trash, restore "
+"archive or delete an archived revision. Publishing/restoring requires "
+"parent_hash and native source edit and approval permissions. All targets "
+"are validated before writes; partial failures report confirmed IDs. "
+"Approval honors the saved date, scheduling future changes. dry_run never "
+"publishes or sends notifications."
+msgstr ""
+"طبق إجراء أصلي واحد على ما يصل إلى 50 معرف مراجعة صريح: قدم، ارفض، وافق، "
+"انشر مراجعة مجدولة الآن، ألغِ الجدولة، احذف، استعد الأرشيف أو احذف مراجعة "
+"مؤرشفة. يتطلب النشر/الاستعادة parent_hash وأذونات تعديل المصدر الأصلية "
+"والموافقة. يتم التحقق من جميع الأهداف قبل الكتابة؛ الفشل الجزئي يبلغ عن "
+"المعرفات المؤكدة. تحترم الموافقة التاريخ المحفوظ، وتجدول التغييرات "
+"المستقبلية. dry_run لا ينشر أو يرسل إشعارات أبدًا."
+
+#: includes/Mcp/Revisions.php:25
+msgid "Compare revision content"
+msgstr "قارن محتوى المراجعة"
+
+#: includes/Mcp/Revisions.php:25
+msgid ""
+"Compare standard fields and taxonomy assignments with the readable source, "
+"or supply compare_to to compare two authorized revisions of the same "
+"source. Missing historical fields are omitted, not treated as cleared. "
+"Returns plain source/revision values, not executable previews or signed "
+"URLs. Pro metadata providers are discovered separately; credentials are "
+"never exported."
+msgstr ""
+"قارن الحقول القياسية وتعيينات التصنيف مع المصدر القابل للقراءة، أو قدم "
+"compare_to لمقارنة مراجعتين مصرح بهما من نفس المصدر. يتم استبعاد الحقول "
+"التاريخية المفقودة، ولا تعتبر واضحة. تعيد قيم المصدر/المراجعة العادية، وليس "
+"معاينات قابلة للتنفيذ أو روابط موقعة. يتم اكتشاف مزودي البيانات الوصفية "
+"المحترفة بشكل منفصل؛ لا يتم تصدير بيانات الاعتماد أبدًا."
+
+#: includes/Mcp/Revisions.php:54
+msgid "Default template"
+msgstr "القالب الافتراضي"
+
+#: includes/Mcp/Revisions.php:132
+#: includes/Mcp/Revisions.php:326
+msgid "Revision workflows are disabled."
+msgstr "تم تعطيل سير العمل الخاص بالمراجعات."
+
+#: includes/Mcp/Revisions.php:169
+msgid ""
+"Narrow the filters or use native administration for more than 1,000 "
+"matching revisions."
+msgstr "قم بتضييق المرشحات أو استخدم الإدارة الأصلية لأكثر من 1,000 مراجعة متطابقة."
+
+#: includes/Mcp/Revisions.php:358
+msgid ""
+"The revision was created but its edits were not confirmed. Read this "
+"revision before retrying."
+msgstr ""
+"تم إنشاء المراجعة ولكن لم يتم تأكيد تحريراتها. اقرأ هذه المراجعة قبل إعادة "
+"المحاولة."
+
+#: includes/Mcp/Revisions.php:395
+msgid ""
+"Some revision assignments could not be confirmed. Inspect the revision "
+"before retrying."
+msgstr ""
+"لم يكن بالإمكان تأكيد بعض تعيينات المراجعة. تحقق من المراجعة قبل إعادة "
+"المحاولة."
+
+#: includes/Mcp/Revisions.php:412
+msgid "This revision is locked by another editor."
+msgstr "هذه المراجعة مقفلة بواسطة محرر آخر."
+
+#: includes/Mcp/Revisions.php:490
+msgid "Read the source and supply its parent_hash before applying content."
+msgstr "اقرأ المصدر وقدم parent_hash الخاص به قبل تطبيق المحتوى."
+
+#: includes/Mcp/Revisions.php:493
+msgid ""
+"The source changed. Read the revision and source again before applying "
+"content."
+msgstr "تغير المصدر. اقرأ المراجعة والمصدر مرة أخرى قبل تطبيق المحتوى."
+
+#: includes/Mcp/Revisions.php:639
+msgid "Both revisions must belong to the same source."
+msgstr "يجب أن تنتمي كلا المراجعتين إلى نفس المصدر."
+
+#: includes/Mcp/Settings.php:14
+msgid "Read Revisions settings"
+msgstr "اقرأ إعدادات المراجعات"
+
+#: includes/Mcp/Settings.php:14
+msgid ""
+"Read native setting identifiers, exact JSON types, defaults, choices, "
+"storage and revision. Network-controlled settings require actual network "
+"permission to change. Credentials and database maintenance are excluded."
+msgstr ""
+"اقرأ معرّفات الإعدادات الأصلية، وأنواع JSON الدقيقة، والقيم الافتراضية، "
+"والخيارات، والتخزين والمراجعة. تتطلب الإعدادات التي يتحكم بها الشبكة إذن "
+"الشبكة الفعلي للتغيير. يتم استبعاد بيانات الاعتماد وصيانة قاعدة البيانات."
+
+#: includes/Mcp/Settings.php:15
+msgid "Update Revisions settings"
+msgstr "تحديث إعدادات التعديلات"
+
+#: includes/Mcp/Settings.php:15
+msgid ""
+"Patch discovered settings only, using expected_hash. JSON booleans are not "
+"strings. Native sanitizers, network scope and edition/dependency gates "
+"apply. Omitted values remain. dry_run validates without saving or "
+"converting revision storage."
+msgstr ""
+"تصحيح الإعدادات المكتشفة فقط، باستخدام expected_hash. القيم البوليانية في "
+"JSON ليست سلاسل نصية. يتم تطبيق أدوات التطهير الأصلية، ونطاق الشبكة، و "
+"بوابات الإصدار/الاعتماد. تبقى القيم المحذوفة. يقوم dry_run بالتحقق دون حفظ "
+"أو تحويل تخزين التعديلات."
+
+#: includes/Mcp/Settings.php:155
+msgid "Settings changed. Read them again."
+msgstr "تم تغيير الإعدادات. اقرأها مرة أخرى."
+
+#: includes/Mcp/Settings.php:226
+msgid "Settings changed during validation."
+msgstr "تم تغيير الإعدادات أثناء التحقق."
+
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:206
 msgid "Modified: "
 msgstr "تم التعديل: "
 
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:206
-#: includes/visual-post-compare/visual-post-compare.php:133
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:208
+#: includes/visual-post-compare/visual-post-compare.php:202
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3135
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3135
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3156
 msgid "Post Date: "
 msgstr "تاريخ المنشور: "
 
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:208
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:210
 #, php-format
 msgid "Author: %s"
 msgstr "المؤلف: %s"
 
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:209
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:211
 #, php-format
 msgid "Status: %s"
 msgstr "الحالة: %s"
 
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:210
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:212
 #, php-format
 msgid "Action: %s"
 msgstr "الإجراء: %s"
 
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:211
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:213
 msgid "Current"
 msgstr "الحالية"
 
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:213
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:215
 #. translators: %s: revision approver display name.
 #, php-format
 msgid "(approved by %s)"
 msgstr "(تمت الموافقة من قبل %s)"
 
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:215
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:217
 #. translators: %s: direct editor display name.
 #, fuzzy, php-format
 msgid "(%s)"
 msgstr "(%s)"
 
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:216
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:218
 msgid "Comparison legend"
 msgstr "أسطورة المقارنة"
 
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:217
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:219
 msgid "Added"
 msgstr "تمت الإضافة"
 
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:218
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:220
 msgid "Removed"
 msgstr "تمت الإزالة"
 
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:219
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:221
 msgid "Modified"
 msgstr "تم التعديل"
 
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:220
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:222
 msgid "Loading comparison..."
 msgstr "جارٍ تحميل المقارنة..."
 
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:221
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:223
 msgid "The target post content has been replaced with the approved content."
 msgstr "تم استبدال محتوى المنشور المستهدف بالمحتوى المعتمد."
 
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:222
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:224
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3473
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3473
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3494
 msgid "Classic compare screen"
 msgstr "شاشة المقارنة الكلاسيكية"
 
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:224
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:226
 msgid "Visual comparison settings"
 msgstr "إعدادات المقارنة المرئية"
 
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:312
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:313
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:315
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:316
 msgid "Past Revision"
 msgstr "الإصدار السابق"
 
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:347
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:350
 msgid "Restoring"
 msgstr "جارٍ الاستعادة"
 
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:379
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:382
 msgid "Published by Scheduled Revision"
 msgstr "تم النشر بواسطة الإصدار المجدول"
 
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:381
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:384
 msgid "Published by Revision"
 msgstr "تم النشر بواسطة الإصدار"
 
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:407
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:410
 msgid "Published by Direct Edit"
 msgstr "تم النشر بواسطة التحرير المباشر"
 
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:423
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:426
 msgid "Publishing"
 msgstr "جارٍ النشر"
 
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:426
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:429
 msgid "Approving"
 msgstr "جارٍ الموافقة"
 
@@ -4063,7 +4417,7 @@ msgstr "لا يُسمح لك بمشاهدة الإصدارات."
 
 #: includes/visual-post-compare/includes/class-dedicated-rest-handler.php:86
 #: includes/visual-post-compare/visual-post-compare.php:61
-#: includes/visual-post-compare/visual-post-compare.php:256
+#: includes/visual-post-compare/visual-post-compare.php:325
 msgid "You are not allowed to view the revision."
 msgstr "لا يُسمح لك بمشاهدة الإصدار."
 
@@ -4071,7 +4425,7 @@ msgstr "لا يُسمح لك بمشاهدة الإصدار."
 #: includes/visual-post-compare/includes/class-dedicated-rest-handler.php:112
 #: includes/visual-post-compare/includes/class-dedicated-rest-handler.php:179
 #: includes/visual-post-compare/visual-post-compare.php:51
-#: includes/visual-post-compare/visual-post-compare.php:237
+#: includes/visual-post-compare/visual-post-compare.php:306
 msgid "Invalid revision ID."
 msgstr "معرف الإصدار غير صالح."
 
@@ -4088,39 +4442,39 @@ msgstr "لم يكن بالإمكان الموافقة على الإصدار."
 msgid "The revision has been approved and scheduled for publication."
 msgstr "تمت الموافقة على الإصدار وتم جدولته للنشر."
 
-#: includes/visual-post-compare/visual-post-compare.php:250
-#: includes/visual-post-compare/visual-post-compare.php:256
-#: includes/visual-post-compare/visual-post-compare.php:261
-#: includes/visual-post-compare/visual-post-compare.php:269
-#: includes/visual-post-compare/visual-post-compare.php:314
-#: includes/visual-post-compare/visual-post-compare.php:413
+#: includes/visual-post-compare/visual-post-compare.php:319
+#: includes/visual-post-compare/visual-post-compare.php:325
+#: includes/visual-post-compare/visual-post-compare.php:330
+#: includes/visual-post-compare/visual-post-compare.php:338
+#: includes/visual-post-compare/visual-post-compare.php:383
+#: includes/visual-post-compare/visual-post-compare.php:482
 #: visual-compare_rvy.php:13
 #: visual-compare_rvy.php:14
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3606
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3606
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3627
 msgid "Compare Revisions"
 msgstr "قارن الإصدارات"
 
-#: includes/visual-post-compare/visual-post-compare.php:261
+#: includes/visual-post-compare/visual-post-compare.php:330
 msgid "You are not allowed to view this comparison."
 msgstr "لا يُسمح لك بمشاهدة هذه المقارنة."
 
-#: includes/visual-post-compare/visual-post-compare.php:414
+#: includes/visual-post-compare/visual-post-compare.php:483
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3532
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3532
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3553
 msgid "Loading comparison…"
 msgstr "جارٍ تحميل المقارنة…"
 
-#: lib/debug.php:97
+#: lib/debug.php:96
 #, php-format
 msgid "%1$s queries in %2$s seconds. %3$s MB used."
 msgstr "%1$s استعلامات في %2$s ثواني. %3$s ميغابايت مستخدمة."
 
-#: revision-creation_rvy.php:190
+#: revision-creation_rvy.php:214
 msgid "Could not insert post into the database"
 msgstr "لم يكن بالإمكان إدراج المنشور في قاعدة البيانات"
 
-#: revision-creation_rvy.php:450
+#: revision-creation_rvy.php:496
 msgid "Could not insert revision into the database"
 msgstr "لم يكن بالإمكان إدراج الإصدار في قاعدة البيانات"
 
@@ -4163,253 +4517,257 @@ msgstr "تحرير %s: "
 msgid "<strong>This plugin can be deleted.</strong>"
 msgstr "<strong>يمكن حذف هذه الإضافة.</strong>"
 
-#: revisionary_main.php:206
+#: revisionary_main.php:229
 msgid "Visual compare is not enabled."
 msgstr "المقارنة المرئية غير مفعلة."
 
-#: rvy_init-functions.php:81
+#: rvy_init-functions.php:89
 msgid "Every 2 Minutes"
 msgstr "كل دقيقتين"
 
-#: rvy_init-functions.php:143
-#: rvy_init-functions.php:172
+#: rvy_init-functions.php:151
+#: rvy_init-functions.php:180
 msgid "You are not allowed to revise this post."
 msgstr "لا يُسمح لك بمراجعة هذا المنشور."
 
-#: rvy_init-functions.php:269
+#: rvy_init-functions.php:200
+msgid "You are not allowed to change the author of this revision."
+msgstr "لا يُسمح لك بتغيير مؤلف هذا التعديل."
+
 #: rvy_init-functions.php:281
+#: rvy_init-functions.php:293
 msgid "Working Copy"
 msgstr "نسخة العمل"
 
-#: rvy_init-functions.php:270
+#: rvy_init-functions.php:282
 msgid "Create Working Copy"
 msgstr "إنشاء نسخة العمل"
 
-#: rvy_init-functions.php:272
+#: rvy_init-functions.php:284
 msgid "Creating Working Copy..."
 msgstr "إنشاء نسخة العمل..."
 
-#: rvy_init-functions.php:273
+#: rvy_init-functions.php:285
 msgid "Working Copy ready"
 msgstr "نسخة العمل جاهزة"
 
-#: rvy_init-functions.php:274
-#: rvy_init-functions.php:292
+#: rvy_init-functions.php:286
+#: rvy_init-functions.php:304
 msgid "Approve Changes"
 msgstr "الموافقة على التغييرات"
 
-#: rvy_init-functions.php:276
-#: rvy_init-functions.php:294
+#: rvy_init-functions.php:288
+#: rvy_init-functions.php:306
 msgid "Approving Changes..."
 msgstr "يتم الموافقة على التغييرات..."
 
-#: rvy_init-functions.php:277
-#: rvy_init-functions.php:295
-#: rvy_init-functions.php:313
+#: rvy_init-functions.php:289
+#: rvy_init-functions.php:307
+#: rvy_init-functions.php:325
 msgid "Publish Changes"
 msgstr "نشر التغييرات"
 
-#: rvy_init-functions.php:278
-#: rvy_init-functions.php:296
-#: rvy_init-functions.php:314
-#: rvy_init-functions.php:334
-#: rvy_init-functions.php:351
-#: rvy_init-functions.php:368
+#: rvy_init-functions.php:290
+#: rvy_init-functions.php:308
+#: rvy_init-functions.php:326
+#: rvy_init-functions.php:346
+#: rvy_init-functions.php:363
+#: rvy_init-functions.php:380
 msgid "Save Revision"
 msgstr "حفظ المراجعة"
 
-#: rvy_init-functions.php:280
+#: rvy_init-functions.php:292
 msgid "Working Copies"
 msgstr "نسخ العمل"
 
-#: rvy_init-functions.php:282
+#: rvy_init-functions.php:294
 #, php-format
 msgid "Working Copies <span class=\"count\">(%d)</span>"
 msgid_plural "Working Copies <span class=\"count\">(%d)</span>"
-msgstr[0] "نسخ العمل <span class=\\\"count\\\">(%d)</span>"
-msgstr[1] "نسخ العمل <span class=\\\"count\\\">(%d)</span>"
+msgstr[0] "نسخ العمل <span class=\"count\">(%d)</span>"
+msgstr[1] "نسخ العمل <span class=\"count\">(%d)</span>"
 msgstr[2] ""
 msgstr[3] ""
 msgstr[4] ""
 msgstr[5] ""
 
-#: rvy_init-functions.php:287
 #: rvy_init-functions.php:299
+#: rvy_init-functions.php:311
 msgid "Change Request"
 msgstr "طلب تغيير"
 
-#: rvy_init-functions.php:288
+#: rvy_init-functions.php:300
 msgid "Submit Change Request"
 msgstr "تقديم طلب تغيير"
 
-#: rvy_init-functions.php:291
+#: rvy_init-functions.php:303
 msgid "Changes Submitted"
 msgstr "تم تقديم التغييرات"
 
-#: rvy_init-functions.php:298
+#: rvy_init-functions.php:310
 msgid "Change Requests"
 msgstr "طلبات التغيير"
 
-#: rvy_init-functions.php:300
+#: rvy_init-functions.php:312
 #, php-format
 msgid "Change Requests <span class=\"count\">(%d)</span>"
 msgid_plural "Change Requests <span class=\"count\">(%d)</span>"
-msgstr[0] "طلبات التغيير <span class=\\\"count\\\">(%d)</span>"
-msgstr[1] "طلبات التغيير <span class=\\\"count\\\">(%d)</span>"
+msgstr[0] "طلبات التغيير <span class=\"count\">(%d)</span>"
+msgstr[1] "طلبات التغيير <span class=\"count\">(%d)</span>"
 msgstr[2] ""
 msgstr[3] ""
 msgstr[4] ""
 msgstr[5] ""
 
-#: rvy_init-functions.php:301
+#: rvy_init-functions.php:313
 msgid "Enable Change Requests"
 msgstr "تمكين طلبات التغيير"
 
-#: rvy_init-functions.php:306
-#: rvy_init-functions.php:317
+#: rvy_init-functions.php:318
+#: rvy_init-functions.php:329
 msgid "Scheduled Change"
 msgstr "تغيير مجدول"
 
-#: rvy_init-functions.php:307
-#: rvy_init-functions.php:308
-#: rvy_init-functions.php:311
-#: rvy_init-functions.php:312
+#: rvy_init-functions.php:319
+#: rvy_init-functions.php:320
+#: rvy_init-functions.php:323
+#: rvy_init-functions.php:324
 msgid "Schedule Changes"
 msgstr "جدولة التغييرات"
 
-#: rvy_init-functions.php:310
+#: rvy_init-functions.php:322
 msgid "Changes are Scheduled."
 msgstr "تم جدولة التغييرات."
 
-#: rvy_init-functions.php:316
+#: rvy_init-functions.php:328
 msgid "Scheduled Changes"
 msgstr "التغييرات المجدولة"
 
-#: rvy_init-functions.php:318
+#: rvy_init-functions.php:330
 #, php-format
 msgid "Scheduled <span class=\"count\">(%d)</span>"
 msgid_plural "Scheduled <span class=\"count\">(%d)</span>"
-msgstr[0] "مجدول <span class=\\\"count\\\">(%d)</span>"
-msgstr[1] "مجدول <span class=\\\"count\\\">(%d)</span>"
+msgstr[0] "مجدول <span class=\"count\">(%d)</span>"
+msgstr[1] "مجدول <span class=\"count\">(%d)</span>"
 msgstr[2] ""
 msgstr[3] ""
 msgstr[4] ""
 msgstr[5] ""
 
-#: rvy_init-functions.php:326
+#: rvy_init-functions.php:338
 msgid "Unsubmitted Revision"
 msgstr "مراجعة غير مقدمة"
 
-#: rvy_init-functions.php:327
-#: rvy_init-functions.php:328
+#: rvy_init-functions.php:339
+#: rvy_init-functions.php:340
 msgid "Create Revision"
 msgstr "إنشاء مراجعة"
 
-#: rvy_init-functions.php:329
+#: rvy_init-functions.php:341
 msgid "Creating Revision..."
 msgstr "إنشاء مراجعة..."
 
-#: rvy_init-functions.php:330
+#: rvy_init-functions.php:342
 msgid "The Revision is ready to edit."
 msgstr "المراجعة جاهزة للتعديل."
 
-#: rvy_init-functions.php:330
+#: rvy_init-functions.php:342
 msgid "Revision ready to edit."
 msgstr "المراجعة جاهزة للتعديل."
 
-#: rvy_init-functions.php:331
-#: rvy_init-functions.php:333
-#: rvy_init-functions.php:348
-#: rvy_init-functions.php:350
-#: rvy_init-functions.php:365
-#: rvy_init-functions.php:367
+#: rvy_init-functions.php:343
+#: rvy_init-functions.php:345
+#: rvy_init-functions.php:360
+#: rvy_init-functions.php:362
+#: rvy_init-functions.php:377
+#: rvy_init-functions.php:379
 msgid "Publish Revision"
 msgstr "نشر المراجعة"
 
-#: rvy_init-functions.php:336
+#: rvy_init-functions.php:348
 msgid "Unsubmitted Revisions"
 msgstr "مراجعات غير مقدمة"
 
-#: rvy_init-functions.php:337
+#: rvy_init-functions.php:349
 msgid "Not Submitted"
 msgstr "لم يتم تقديمها"
 
-#: rvy_init-functions.php:338
+#: rvy_init-functions.php:350
 #, php-format
 msgid "Not Submitted <span class=\"count\">(%s)</span>"
 msgid_plural "Not Submitted <span class=\"count\">(%s)</span>"
-msgstr[0] "لم يتم تقديمها <span class=\\\"count\\\">(%s)</span>"
-msgstr[1] "لم يتم تقديمها <span class=\\\"count\\\">(%s)</span>"
+msgstr[0] "لم يتم تقديمها <span class=\"count\">(%s)</span>"
+msgstr[1] "لم يتم تقديمها <span class=\"count\">(%s)</span>"
 msgstr[2] ""
 msgstr[3] ""
 msgstr[4] ""
 msgstr[5] ""
 
-#: rvy_init-functions.php:343
+#: rvy_init-functions.php:355
 msgid "Submitted Revision"
 msgstr "مراجعة مقدمة"
 
-#: rvy_init-functions.php:344
-#: rvy_init-functions.php:485
+#: rvy_init-functions.php:356
+#: rvy_init-functions.php:497
 msgid "Submit Revision"
 msgstr "تقديم مراجعة"
 
-#: rvy_init-functions.php:347
+#: rvy_init-functions.php:359
 msgid "The Revision is Submitted"
 msgstr "تم تقديم المراجعة"
 
-#: rvy_init-functions.php:347
+#: rvy_init-functions.php:359
 msgid "Revision Submitted"
 msgstr "تم تقديم المراجعة"
 
-#: rvy_init-functions.php:353
+#: rvy_init-functions.php:365
 #: visual-compare_rvy.php:161
 msgid "Submitted Revisions"
 msgstr "تم تقديم المراجعات"
 
-#: rvy_init-functions.php:354
+#: rvy_init-functions.php:366
 msgid "Submitted"
 msgstr "تم تقديمها"
 
-#: rvy_init-functions.php:355
+#: rvy_init-functions.php:367
 #, php-format
 msgid "Submitted <span class=\"count\">(%s)</span>"
 msgid_plural "Submitted <span class=\"count\">(%s)</span>"
-msgstr[0] "تم تقديمها <span class=\\\"count\\\">(%s)</span>"
-msgstr[1] "تم تقديمها <span class=\\\"count\\\">(%s)</span>"
+msgstr[0] "تم تقديمها <span class=\"count\">(%s)</span>"
+msgstr[1] "تم تقديمها <span class=\"count\">(%s)</span>"
 msgstr[2] ""
 msgstr[3] ""
 msgstr[4] ""
 msgstr[5] ""
 
-#: rvy_init-functions.php:360
+#: rvy_init-functions.php:372
 msgid "Scheduled Revision"
 msgstr "مراجعة مجدولة"
 
-#: rvy_init-functions.php:361
+#: rvy_init-functions.php:373
 msgid "Schedule Revision"
 msgstr "جدولة مراجعة"
 
-#: rvy_init-functions.php:364
+#: rvy_init-functions.php:376
 msgid "The Revision is Scheduled"
 msgstr "تم جدولة المراجعة"
 
-#: rvy_init-functions.php:364
+#: rvy_init-functions.php:376
 msgid "Revision Scheduled"
 msgstr "تم جدولة المراجعة"
 
-#: rvy_init-functions.php:372
+#: rvy_init-functions.php:384
 #, php-format
 msgid "Scheduled <span class=\"count\">(%s)</span>"
 msgid_plural "Scheduled <span class=\"count\">(%s)</span>"
-msgstr[0] "مجدول <span class=\\\"count\\\">(%s)</span>"
-msgstr[1] "مجدول <span class=\\\"count\\\">(%s)</span>"
+msgstr[0] "مجدول <span class=\"count\">(%s)</span>"
+msgstr[1] "مجدول <span class=\"count\">(%s)</span>"
 msgstr[2] ""
 msgstr[3] ""
 msgstr[4] ""
 msgstr[5] ""
 
-#: rvy_init-functions.php:472
+#: rvy_init-functions.php:484
 #, php-format
 msgid "%sMy Copies & Changes%s(%s)"
 msgid_plural "%sMy Copies & Changes%s(%s)"
@@ -4420,7 +4778,7 @@ msgstr[3] ""
 msgstr[4] ""
 msgstr[5] ""
 
-#: rvy_init-functions.php:473
+#: rvy_init-functions.php:485
 #, php-format
 msgid "%sMy Revisions%s(%s)"
 msgid_plural "%sMy Revisions%s(%s)"
@@ -4431,7 +4789,7 @@ msgstr[3] ""
 msgstr[4] ""
 msgstr[5] ""
 
-#: rvy_init-functions.php:475
+#: rvy_init-functions.php:487
 #, php-format
 msgid "%sRevisions to My Posts%s(%s)</span>"
 msgid_plural "%sRevisions to My Posts%s(%s)"
@@ -4442,15 +4800,11 @@ msgstr[3] ""
 msgstr[4] ""
 msgstr[5] ""
 
-#: rvy_init-functions.php:480
-msgid "Post Author"
-msgstr "مؤلف المنشور"
-
-#: rvy_init-functions.php:481
+#: rvy_init-functions.php:493
 msgid "Published Post"
 msgstr "المنشور المنشور"
 
-#: rvy_init-functions.php:486
+#: rvy_init-functions.php:498
 msgid "Submit Changes"
 msgstr "إرسال التغييرات"
 
@@ -4464,7 +4818,7 @@ msgid ""
 "post."
 msgstr "يتطلب الأمر القدرة على unfiltered_html لإنشاء مراجعة لهذا المنشور."
 
-#: rvy_init-functions.php:1293
+#: rvy_init-functions.php:1315
 msgid "Revision Workflow"
 msgstr "سير عمل المراجعة"
 
@@ -4522,11 +4876,11 @@ msgstr "تعديل التنسيق"
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2013
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2037
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2042
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1490
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1491
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2013
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2037
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2042
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1511
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1512
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2034
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2058
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2063
 msgid "bolding"
 msgstr "خط عريض"
 
@@ -4539,11 +4893,11 @@ msgstr "خط عريض"
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2014
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2038
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2043
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1492
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1493
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2014
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2038
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2043
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1513
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1514
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2035
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2059
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2064
 msgid "italics"
 msgstr "خط مائل"
 
@@ -4556,11 +4910,11 @@ msgstr "خط مائل"
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2015
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2039
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2044
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1494
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1495
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2015
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2039
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2044
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1515
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1516
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2036
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2060
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2065
 msgid "underscore"
 msgstr "خط تحت"
 
@@ -4569,9 +4923,9 @@ msgstr "خط تحت"
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1496
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1497
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2016
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1496
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1497
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2016
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1517
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1518
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2037
 msgid "strikethrough"
 msgstr "خط مشطوب"
 
@@ -4581,9 +4935,9 @@ msgstr "خط مشطوب"
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1501
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2029
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2059
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1501
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2029
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2059
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1522
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2050
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2080
 msgid "Change font size"
 msgstr "تغيير حجم الخط"
 
@@ -4591,8 +4945,8 @@ msgstr "تغيير حجم الخط"
 #: includes/visual-post-compare/visual-post-compare-classic.js:101
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1491
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2037
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1491
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2037
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1512
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2058
 msgid "Remove bolding"
 msgstr "إزالة الخط العريض"
 
@@ -4600,8 +4954,8 @@ msgstr "إزالة الخط العريض"
 #: includes/visual-post-compare/visual-post-compare-classic.js:101
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1493
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2038
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1493
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2038
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1514
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2059
 msgid "Remove italics"
 msgstr "إزالة الخط المائل"
 
@@ -4609,8 +4963,8 @@ msgstr "إزالة الخط المائل"
 #: includes/visual-post-compare/visual-post-compare-classic.js:101
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1495
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2039
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1495
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2039
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1516
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2060
 msgid "Remove underscore"
 msgstr "إزالة الخط تحت"
 
@@ -4618,8 +4972,8 @@ msgstr "إزالة الخط تحت"
 #: includes/visual-post-compare/visual-post-compare-classic.js:101
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1497
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2040
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1497
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2040
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1518
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2061
 msgid "Remove strikethrough"
 msgstr "إزالة الخط المشطوب"
 
@@ -4627,8 +4981,8 @@ msgstr "إزالة الخط المشطوب"
 #: includes/visual-post-compare/visual-post-compare-classic.js:101
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1490
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2042
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1490
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2042
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1511
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2063
 msgid "Add bolding"
 msgstr "إضافة خط عريض"
 
@@ -4636,8 +4990,8 @@ msgstr "إضافة خط عريض"
 #: includes/visual-post-compare/visual-post-compare-classic.js:101
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1492
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2043
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1492
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2043
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1513
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2064
 msgid "Add italics"
 msgstr "إضافة خط مائل"
 
@@ -4645,8 +4999,8 @@ msgstr "إضافة خط مائل"
 #: includes/visual-post-compare/visual-post-compare-classic.js:101
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1494
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2044
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1494
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2044
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1515
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2065
 msgid "Add underscore"
 msgstr "إضافة خط تحت"
 
@@ -4654,8 +5008,8 @@ msgstr "إضافة خط تحت"
 #: includes/visual-post-compare/visual-post-compare-classic.js:101
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1496
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2045
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1496
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2045
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1517
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2066
 msgid "Add strikethrough"
 msgstr "إضافة خط مشطوب"
 
@@ -4666,10 +5020,10 @@ msgstr "إضافة خط مشطوب"
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2306
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2321
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2355
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2295
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2306
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2321
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2355
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2316
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2327
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2342
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2376
 #, js-format
 msgid "Modified HTML tag: %s"
 msgstr "تم تعديل علامة HTML: %s"
@@ -4677,7 +5031,7 @@ msgstr "تم تعديل علامة HTML: %s"
 #: includes/visual-post-compare/visual-post-compare-classic.dev.js:290
 #: includes/visual-post-compare/visual-post-compare-classic.js:101
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2333
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2333
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2354
 #, js-format
 msgid "Modified HTML tag: %1$s, %2$s"
 msgstr "تم تعديل علامة HTML: %1$s، %2$s"
@@ -4771,7 +5125,7 @@ msgstr "واجهات برمجة تحويل محتوى محرر WordPress الك�
 #: includes/visual-post-compare/visual-post-compare-classic.dev.js:1453
 #: includes/visual-post-compare/visual-post-compare-classic.js:101
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1897
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1897
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1918
 #, js-format
 msgid "Show previous image: %s"
 msgstr "عرض الصورة السابقة: %s"
@@ -4779,7 +5133,7 @@ msgstr "عرض الصورة السابقة: %s"
 #: includes/visual-post-compare/visual-post-compare-classic.dev.js:1454
 #: includes/visual-post-compare/visual-post-compare-classic.js:101
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1898
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1898
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1919
 msgid "Show previous image"
 msgstr "عرض الصورة السابقة"
 
@@ -4824,11 +5178,11 @@ msgstr "حدد منشور المقارنة"
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1782
 #: includes/visual-post-compare/visual-post-compare-standalone.js:1281
 #: includes/visual-post-compare/visual-post-compare-standalone.js:1284
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1490
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1492
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1494
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1496
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1782
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1511
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1513
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1515
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1517
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1803
 msgid "add"
 msgstr "إضافة"
 
@@ -4839,7 +5193,7 @@ msgstr "إضافة"
 #: includes/visual-post-compare/visual-post-compare-standalone.js:1281
 #: includes/visual-post-compare/visual-post-compare-standalone.js:1282
 #: includes/visual-post-compare/visual-post-compare-standalone.js:1283
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1397
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1418
 msgid "image"
 msgstr "صورة"
 
@@ -4852,11 +5206,11 @@ msgstr "صورة"
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1788
 #: includes/visual-post-compare/visual-post-compare-standalone.js:1282
 #: includes/visual-post-compare/visual-post-compare-standalone.js:1285
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1491
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1493
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1495
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1497
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1788
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1512
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1514
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1516
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1518
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1809
 msgid "remove"
 msgstr "إزالة"
 
@@ -4866,8 +5220,8 @@ msgstr "إزالة"
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1629
 #: includes/visual-post-compare/visual-post-compare-standalone.js:1283
 #: includes/visual-post-compare/visual-post-compare-standalone.js:1286
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1394
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1629
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1415
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1650
 msgid "modify"
 msgstr "تعديل"
 
@@ -4887,8 +5241,8 @@ msgstr "تنسيق"
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1502
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1515
 #: includes/visual-post-compare/visual-post-compare-standalone.js:1287
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1502
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1515
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1523
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1536
 msgid "change"
 msgstr "تغيير"
 
@@ -4898,114 +5252,108 @@ msgid "link"
 msgstr "رابط"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1396
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1396
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1417
 msgid "image's attributes"
 msgstr "سمات الصورة"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1420
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1420
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1441
 msgid "Table"
 msgstr "جدول"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1427
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1427
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1448
 msgid "Gallery"
 msgstr "معرض"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1430
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1430
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1451
 msgid "Paragraph"
 msgstr "فقرة"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1431
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1431
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1452
 msgid "Section"
 msgstr "قسم"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1448
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1448
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1469
 msgid "Revision Restore"
 msgstr "استعادة المراجعة"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1456
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1456
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1477
 msgid "added"
 msgstr "تمت الإضافة"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1457
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1457
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1478
 msgid "removed"
 msgstr "تمت الإزالة"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1458
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1458
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1479
 msgid "modified"
 msgstr "تم التعديل"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1459
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1461
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1459
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1461
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1480
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1482
 msgid "changed"
 msgstr "تم التغيير"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1463
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1463
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1484
 #, js-format
 msgid "This %1$s was <b>%2$s</b>%3$s"
 msgstr "هذا %1$s كان <b>%2$s</b>%3$s"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1475
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1475
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1496
 #, js-format
 msgid "%1$s will <b>%2$s</b> this %3$s%4$s"
 msgstr "%1$s سوف <b>%2$s</b> هذا %3$s%4$s"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1502
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1502
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1523
 msgid "font size"
 msgstr "حجم الخط"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1516
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1516
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1537
 msgid "formatting"
 msgstr "التنسيق"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1523
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1523
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1544
 msgid "Revision restore"
 msgstr "استعادة المراجعة"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1524
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1524
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1545
 msgid "Revision publication"
 msgstr "نشر المراجعة"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1526
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1526
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1547
 #, fuzzy, js-format
 msgid "<b>%1$s</b> %2$s"
 msgstr "<b>%1$s</b> %2$s"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1532
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1532
-#, js-format
-msgid "%1$s and %2$s"
-msgstr "%1$s و %2$s"
-
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1533
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1533
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1554
 #, js-format
 msgid "%1$s will %2$s."
 msgstr "%1$s سوف %2$s."
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1540
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1540
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1561
 msgid "line break"
 msgstr "فاصل سطر"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1561
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1561
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1582
 #, js-format
 msgid "Add %d Image"
 msgid_plural "Add %d Images"
@@ -5017,7 +5365,7 @@ msgstr[4] "إضافة %d صورة"
 msgstr[5] "إضافة %d صور"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1564
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1564
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1585
 #, js-format
 msgid "Remove %d Image"
 msgid_plural "Remove %d Images"
@@ -5029,7 +5377,7 @@ msgstr[4] "إزالة %d صورة"
 msgstr[5] "إزالة %d صور"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1566
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1566
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1587
 #, js-format
 msgid "Modify %d Image"
 msgid_plural "Modify %d Images"
@@ -5041,7 +5389,7 @@ msgstr[4] "تعديل %d صورة"
 msgstr[5] "تعديل %d صور"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1587
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1587
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1608
 #, js-format
 msgid "%d Text Addition"
 msgid_plural "%d Text Additions"
@@ -5053,7 +5401,7 @@ msgstr[4] "%d إضافة نص"
 msgstr[5] "%d إضافات نصية"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1589
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1589
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1610
 #, js-format
 msgid "%d Text Deletion"
 msgid_plural "%d Text Deletions"
@@ -5065,7 +5413,7 @@ msgstr[4] ""
 msgstr[5] ""
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1593
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1593
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1614
 #, js-format
 msgid "%d Link Change"
 msgid_plural "%d Link Changes"
@@ -5077,7 +5425,7 @@ msgstr[4] ""
 msgstr[5] ""
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1598
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1598
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1619
 #, js-format
 msgid "Add %d Line Break"
 msgid_plural "Add %d Line Breaks"
@@ -5089,11 +5437,11 @@ msgstr[4] ""
 msgstr[5] ""
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1599
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1599
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1620
 #, js-format
 msgid "Remove %d Line Break"
 msgid_plural "Remove %d Line Breaks"
-msgstr[0] "تعديل html"
+msgstr[0] "إزالة %d فاصل أسطر"
 msgstr[1] ""
 msgstr[2] ""
 msgstr[3] ""
@@ -5101,11 +5449,11 @@ msgstr[4] ""
 msgstr[5] ""
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1606
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1606
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1627
 #, js-format
 msgid "%d formatting change"
 msgid_plural "%d formatting changes"
-msgstr[0] "%1$s تم إضافة الفئة: %2$s"
+msgstr[0] "%d تغيير في التنسيق"
 msgstr[1] ""
 msgstr[2] ""
 msgstr[3] ""
@@ -5113,278 +5461,278 @@ msgstr[4] ""
 msgstr[5] ""
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1623
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1623
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1644
 #, js-format
 msgid "Modified attributes: %s"
-msgstr "%1$s تم إزالة الفئة: %2$s"
+msgstr "السمات المعدلة: %s"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1625
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1625
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1646
 msgid "Modified html markup"
-msgstr "%s تم تعديل النمط"
+msgstr "تم تعديل ترميز HTML"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2065
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2065
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2086
 #, js-format
 msgid "%1$s class added: %2$s"
 msgstr "%1$s تم تعديل السمة: %2$s"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2066
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2066
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2087
 #, js-format
 msgid "%1$s class removed: %2$s"
-msgstr "علامة html المعدلة:"
+msgstr "تمت إزالة الفئة %2$s من %1$s"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2072
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2072
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2093
 #, js-format
 msgid "%s style modified"
-msgstr "اختر كتلة متغيرة لعرض تفاصيلها."
+msgstr "تم تعديل نمط %s"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2085
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2085
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2106
 #, js-format
 msgid "%1$s attribute modified: %2$s"
-msgstr "لا توجد تغييرات في السمات"
+msgstr "تم تعديل السمة %2$s في %1$s"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2182
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2182
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2203
 msgid "Modified html tag:"
-msgstr "السمات المتغيرة"
+msgstr "علامة HTML المعدلة:"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2405
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2405
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2426
 msgid "Select a changed block to view its details."
-msgstr "تم الكشف عن تغييرات."
+msgstr "حدد كتلة تم تغييرها لعرض تفاصيلها."
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2420
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2631
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2420
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2631
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2441
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2652
 msgid "No attribute changes"
-msgstr "علامة html"
+msgstr "لا تغييرات في السمات"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2433
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2625
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2639
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2433
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2625
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2639
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2454
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2646
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2660
 msgid "Changed attributes"
-msgstr "صورة"
+msgstr "السمات التي تم تغييرها"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2448
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2448
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2469
 msgid "Changes detected."
-msgstr "رابط"
+msgstr "تم اكتشاف تغييرات."
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2507
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2507
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2528
 msgid "html tag"
-msgstr "معلومات"
+msgstr "علامة HTML"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2602
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2602
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2623
 msgid "Image"
-msgstr "سمات"
+msgstr "صورة"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2602
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2602
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2623
 msgid "Link"
-msgstr "اختر المحتوى لعرض تفاصيله."
+msgstr "رابط"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2618
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3463
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2618
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3463
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2639
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3484
 msgid "Info"
-msgstr "مقارنة الحقول المخصصة"
+msgstr "معلومات"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2624
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2624
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2645
 msgid "Attributes"
-msgstr "Revisions Pro تعرض تغييرات الحقول المنسقة بشكل نظيف لـ:"
+msgstr "سمات"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2630
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2630
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2651
 msgid "Select content to view its details."
-msgstr "الحقول الأساسية لـ WordPress"
+msgstr "حدد المحتوى لعرض تفاصيله."
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2658
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2658
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2679
 msgid "Compare Custom Fields"
-msgstr "العديد من الإضافات الشائعة الأخرى"
+msgstr "مقارنة الحقول المخصصة"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2661
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2661
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2682
 msgid "Revisions Pro displays cleanly formatted field changes for:"
-msgstr "العديد من السمات الشائعة"
+msgstr "يظهر Revisions Pro تغييرات الحقول بتنسيق نظيف لـ:"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2665
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2665
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2686
 msgid "Core WordPress fields"
-msgstr "تحرير الحالي"
+msgstr "حقول WordPress الأساسية"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2671
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2671
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2692
 msgid "Many other popular plugins"
-msgstr "عرض الحالي"
+msgstr "العديد من الإضافات الشائعة الأخرى"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2672
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2672
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2693
 msgid "Many popular themes"
-msgstr "إخفاء تفاصيل المشاركة الحالية"
+msgstr "العديد من القوالب الشائعة"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3113
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3113
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3134
 msgid "Edit Current"
-msgstr "عرض تفاصيل المشاركة الحالية"
+msgstr "تحرير الحالي"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3149
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3149
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3170
 msgid "View Current"
-msgstr "المشاركة %d"
+msgstr "عرض الحالي"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3156
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3157
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3156
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3157
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3177
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3178
 msgid "Hide current post details"
-msgstr "عرض النسخة"
+msgstr "إخفاء تفاصيل المنشور الحالي"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3156
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3157
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3156
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3157
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3177
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3178
 msgid "Show current post details"
-msgstr "النسخة السابقة"
+msgstr "عرض تفاصيل المنشور الحالي"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3162
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3162
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3183
 #, js-format
 msgid "Post %d"
-msgstr "إخفاء تفاصيل النسخة السابقة"
+msgstr "المنشور %d"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3175
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3202
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3175
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3202
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3196
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3223
 msgid "View Revision"
-msgstr "عرض تفاصيل النسخة السابقة"
+msgstr "عرض التعديل"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3177
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3177
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3198
 msgid "Previous Revision"
-msgstr "النسخة %d"
+msgstr "المراجعة السابقة"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3182
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3183
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3182
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3183
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3203
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3204
 msgid "Hide previous revision details"
-msgstr "انقر لعرض التغييرات"
+msgstr "إخفاء تفاصيل التعديل السابق"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3182
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3183
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3182
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3183
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3203
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3204
 msgid "Show previous revision details"
-msgstr "تغييرات الحقول المخصصة"
+msgstr "عرض تفاصيل التعديل السابق"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3188
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3206
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3188
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3206
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3209
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3227
 #, js-format
 msgid "Revision %d"
-msgstr "%s: %d"
+msgstr "المراجعة %d"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3234
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3234
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3255
 msgid "Click to view changes"
-msgstr "انقر لرؤية التغييرات"
+msgstr "انقر لعرض التغييرات"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3260
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3260, fuzzy
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3281, fuzzy
 msgid "Custom Field Changes"
 msgstr "Custom Field Changes"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3268
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3268
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3289
 #, fuzzy, js-format
 msgid "%s: %d"
 msgstr "%s: %d"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3375
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3375
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3396
 msgid "Preview content"
 msgstr "معاينة المحتوى"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3382
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3382
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3403
 msgid "Field Changes"
 msgstr "تغييرات الحقل"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3384
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3386
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3388
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3384
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3386
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3388
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3405
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3407
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3409
 msgid "Show sidebar"
 msgstr "عرض الشريط الجانبي"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3384
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3386
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3388
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3384
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3386
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3388
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3405
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3407
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3409
 msgid "Collapse sidebar"
 msgstr "طي الشريط الجانبي"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3395
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3395
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3416
 msgid "Comparison preview"
 msgstr "معاينة المقارنة"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3423
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3423
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3444
 msgid "This title was changed"
 msgstr "تم تغيير هذا العنوان"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3423
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3423
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3444
 msgid "Change Title"
 msgstr "تغيير العنوان"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3451
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3451
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3472
 msgid "Sidebar view"
 msgstr "عرض الشريط الجانبي"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3463
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3463
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3484
 msgid "Block"
 msgstr "كتلة"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3527
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3527
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3548
 msgid "Unable to load this comparison."
 msgstr "تعذر تحميل هذه المقارنة."
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3555
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3555
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3576
 msgid "Unable to reload this comparison."
 msgstr "تعذر إعادة تحميل هذه المقارنة."
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3595
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3595
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3616
 msgid "Unable to approve this comparison."
 msgstr "تعذر الموافقة على هذه المقارنة."
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3622
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3622
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3643
 msgid "Compare to current post"
 msgstr "قارن بالمنشور الحالي"
 
@@ -5393,8 +5741,8 @@ msgctxt "groups per page (screen options)"
 msgid "Revisions"
 msgstr "المراجعات"
 
-#: admin/class-list-table-archive.php:1200
-#: admin/class-list-table_rvy.php:2372
+#: admin/class-list-table-archive.php:1108
+#: admin/class-list-table_rvy.php:2400
 #: admin/post-edit_rvy.php:226
 #: admin/post-edit_rvy.php:290
 #: admin/post-edit_rvy.php:304
@@ -5402,30 +5750,30 @@ msgctxt "revisions"
 msgid "Compare"
 msgstr "قارن"
 
-#: admin/class-list-table-archive.php:1222
+#: admin/class-list-table-archive.php:1130
 msgctxt "revisions"
 msgid "Diff"
 msgstr "فرق"
 
-#: admin/class-list-table_rvy.php:2384
+#: admin/class-list-table_rvy.php:2412
 msgctxt "revisions"
 msgid "Approve"
 msgstr "الموافقة"
 
-#: admin/class-list-table_rvy.php:2391
+#: admin/class-list-table_rvy.php:2419
 msgctxt "revisions"
 msgid "Publish"
 msgstr "نشر"
 
-#: admin/class-list-table_rvy.php:2400
+#: admin/class-list-table_rvy.php:2428
 msgctxt "revisions"
 msgid "Decline"
 msgstr "رفض"
 
-#: admin/class-list-table-archive.php:1238
-#: admin/class-list-table_rvy.php:1088
-#: admin/class-list-table_rvy.php:2358
-#: admin/history_rvy.php:1528
+#: admin/class-list-table-archive.php:1146
+#: admin/class-list-table_rvy.php:1095
+#: admin/class-list-table_rvy.php:2386
+#: admin/history_rvy.php:1532
 #: admin/post-edit_rvy.php:191
 #: admin/revision-ui_rvy.php:276
 #: admin/revision-ui_rvy.php:318
@@ -5433,12 +5781,12 @@ msgctxt "verb"
 msgid "Preview"
 msgstr "معاينة"
 
-#: admin/history_rvy.php:1335
+#: admin/history_rvy.php:1339
 msgctxt "revision date short format"
 msgid "j M @ H:i"
 msgstr "ج م @ ح:د"
 
-#: admin/options.php:2575
+#: admin/options.php:2682
 #, fuzzy, php-format
 msgctxt "opentag option_tabname closetag (explanatory note)"
 msgid "%1$s%2$s%3$s (%4$s)"

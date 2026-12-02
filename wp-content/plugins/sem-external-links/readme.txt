@@ -1,9 +1,9 @@
 === External Links ===
-Contributors: Denis-de-Bernardy, Mike_Koepke
-Donate link: https://www.semiologic.com/donate/
+Contributors: Denis-de-Bernardy, Mike_Koepke, aaron13100
 Tags: external-links, nofollow, link-target, link-icon, semiologic
 Requires at least: 2.8
-Tested up to: 4.7.4
+Tested up to: 7.1
+Stable tag: 6.8.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,6 +43,8 @@ After:
 
 The [Plugin's Forum](https://wordpress.org/support/plugin/sem-external-links) is the best place to report issues.
 
+Maintained by aaron13100 from version 6.8.2, with the agreement of the original authors Denis de Bernardy and Mike Koepke.
+
 
 == Installation ==
 
@@ -58,6 +60,17 @@ The plugin supports a non-started rel="follow" attribute on links to override th
 
 
 == Change Log ==
+
+= 6.8.3 =
+
+- Fix: apply external link settings to outbound URLs that contain an embedded URL.
+
+= 6.8.2 =
+
+- Security: fixed stored cross-site scripting through link attributes in comments and content, and through automatic links inside HTML attributes.
+- Security: escaped the settings screen output and sanitized the excluded domains field.
+- Fix: corrected a text domain on the settings screen.
+- Tested up to WordPress 7.1.
 
 = 6.8.1 =
 

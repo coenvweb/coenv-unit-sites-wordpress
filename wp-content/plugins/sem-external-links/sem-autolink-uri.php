@@ -15,6 +15,10 @@ Terms of use
 This software is copyright Denis de Bernardy & Mike Koepke, and is distributed under the terms of the MIT and GPLv2 licenses.
 **/
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 
 /**
  * autolink_uri
@@ -100,16 +104,63 @@ class sem_autolink_uri {
 
 	function filter($text) {
 
-		if ( empty( $text ) )
+		if ( empty( $text ) || !is_string( $text ) )
 			return $text;
 
-		global $escape_autolink_uri;
-		
-		$escape_autolink_uri = array();
-		
-		$text = sem_autolink_uri::escape($text);
-		
-		$text = preg_replace_callback("/
+		// Urls are looked for only in text between tags, never inside a tag or an
+		// attribute value, and not in text inside a, script, style, object, code, pre or
+		// textarea, before </head>, or inside [smart link] brackets.
+		$segments = sem_external_links_html::scan( $text );
+		$count = count( $segments );
+		$skip = array( 'a' => true, 'script' => true, 'style' => true, 'object' => true,
+			'code' => true, 'pre' => true, 'textarea' => true );
+
+		$first = 0;
+		for ( $i = 0; $i < $count; $i++ ) {
+			if ( 'end' === $segments[$i]['type'] && 'head' === $segments[$i]['name'] ) {
+				$first = $i + 1;
+				break;
+			}
+		}
+
+		$out = '';
+		$depth = 0;
+		for ( $i = 0; $i < $count; $i++ ) {
+			$segment = $segments[$i];
+			$html = substr( $text, $segment['offset'], $segment['length'] );
+
+			if ( ( 'start' === $segment['type'] || 'end' === $segment['type'] ) && isset( $skip[$segment['name']] ) ) {
+				if ( 'start' === $segment['type'] )
+					$depth++;
+				elseif ( $depth > 0 )
+					$depth--;
+			} elseif ( 'text' === $segment['type'] && 0 === $depth && $i >= $first ) {
+				$html = $this->link_urls( $html );
+			}
+
+			$out .= $html;
+		}
+
+		return $out;
+	} # filter()
+
+
+	/**
+	 * link_urls()
+	 *
+	 * Wraps the urls in one text segment with anchors, leaving [smart link] brackets alone.
+	 *
+	 * @param string $text
+	 * @return string $text
+	 **/
+
+	function link_urls($text) {
+		$parts = preg_split( '/(\[.+?\])/', $text, -1, PREG_SPLIT_DELIM_CAPTURE );
+		if ( false === $parts )
+			return $text;
+
+		for ( $k = 0; $k < count( $parts ); $k += 2 ) {
+			$linked = preg_replace_callback("/
 			((?<![\"'])                                     # don't look inside quotes
             (\b
             (						    # protocol or www.
@@ -131,12 +182,13 @@ class sem_autolink_uri {
 			)?
             )
             (?![\"']))
-			/ix", array($this, 'url_callback'), $text);
+			/ix", array($this, 'url_callback'), $parts[$k]);
+			if ( null !== $linked )
+				$parts[$k] = $linked;
+		}
 
-		$text = sem_autolink_uri::unescape($text);
-		
-		return $text;
-	} # filter()
+		return implode( '', $parts );
+	} # link_urls()
 	
 	
 	/**
@@ -155,88 +207,9 @@ class sem_autolink_uri {
 		
 		$href = esc_url($href);
 		
-		return '<a href="' . $href . '">' . $url . '</a>';
+		return '<a href="' . $href . '">' . esc_html($url) . '</a>';
 	} # url_callback()
 
-	/**
-	 * escape()
-	 *
-	 * @param string $text
-	 * @return string $text
-	 **/
-
-	function escape($text) {
-		global $escape_autolink_uri;
-		
-		if ( !isset($escape_autolink_uri) )
-			$escape_autolink_uri = array();
-		
-		foreach ( array(
-			'head' => "/
-				.*?
-				<\s*\/\s*head\s*>
-				/isx",
-			'blocks' => "/
-				<\s*(script|style|object|code|pre|textarea)(?:\s.*?)?>
-				.*?
-				<\s*\/\s*\\1\s*>
-				/isx",
-			'smart_links' => "/
-				\[.+?\]
-				/x",
-			'meta' => "/
-				<meta .*?>
-				/isx",
-			'anchors' => "/
-				<a .*?>.*?<\/a>
-				/isx",
-			'tags' => "/
-				<[^<>]+?(?:src|href|codebase|archive|usemap|data|data-.*|itemtype|xmlns|value|action|cite|background|placeholder|onclick)=[^<>]+?>
-				/ix",
-			) as $regex ) {
-			$t = preg_replace_callback($regex, array($this, 'escape_callback'), $text);
-			if ( $t !== NULL )
-				$text = $t;
-		}
-
-		return $text;
-	} # escape()
-
-
-	/**
-	 * escape_callback()
-	 *
-	 * @param array $match
-	 * @return string $tag_id
-	 **/
-
-	function escape_callback($match) {
-		global $escape_autolink_uri;
-		
-		$tag_id = "----escape_sem_autolink_uri:" . md5($match[0]) . "----";
-		$escape_autolink_uri[$tag_id] = $match[0];
-		
-		return $tag_id;
-	} # escape_callback()
-	
-	
-	/**
-	 * unescape()
-	 *
-	 * @param string $text
-	 * @return string $text
-	 **/
-
-	function unescape($text) {
-		global $escape_autolink_uri;
-		
-		if ( !$escape_autolink_uri )
-			return $text;
-		
-		$unescape = array_reverse($escape_autolink_uri);
-		
-		return str_replace(array_keys($unescape), array_values($unescape), $text);
-	} # unescape()
 } # sem_autolink_uri
 
 $sem_autolink_uri = sem_autolink_uri::get_instance();

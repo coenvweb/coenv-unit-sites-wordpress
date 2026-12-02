@@ -7,6 +7,10 @@
  * Forked from Anchor-Utils
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 if ( @ini_get('pcre.backtrack_limit') <= 1000000 )
 	@ini_set('pcre.backtrack_limit', 1000000);
 if ( @ini_get('pcre.recursion_limit') <= 250000 )

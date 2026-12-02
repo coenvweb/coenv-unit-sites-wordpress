@@ -330,9 +330,42 @@
             plugin.addAnimatingClass($item);
         };
 
+        // Look up elements by a CSS selector read from a data attribute. Never pass these values to $() directly:
+        // $() treats a string starting with "<" as HTML and creates live elements (e.g. <img onerror=...>), which
+        // turns any injected .max-mega-menu element into an XSS sink. $(document).find() only ever runs a selector
+        // query, and an invalid selector throws, which we treat as "no match".
+        const safeSelect = function(selector) {
+            if (typeof selector !== "string" || selector === "" || selector === "false") {
+                return $();
+            }
+
+            try {
+                return $(document).find(selector);
+            } catch (e) {
+                return $();
+            }
+        };
+
         // Resolve a panel width setting ('$menu', '$wrap' or a CSS selector) to elements.
         const resolveWidthEl = function(val) {
-            return val === '$menu' ? $menu : val === '$wrap' ? $wrap : $(val);
+            return val === '$menu' ? $menu : val === '$wrap' ? $wrap : safeSelect(val);
+        };
+
+        // Left edge (document coordinates) that a sub menu's "left" value is measured from: the padding edge of its
+        // nearest positioned ancestor. Usually that lines up with $menu, but not always: a stuck sticky menu with
+        // "Expand Background" makes the wrap position: fixed and full width, while $menu stays centred inside it.
+        const getSubmenuOriginLeft = function($submenu) {
+            let $container = $submenu.parent();
+
+            while ($container.length && !$container.is("html") && $container.css("position") === "static") {
+                $container = $container.parent();
+            }
+
+            if (!$container.length || $container.is("html")) {
+                return 0;
+            }
+
+            return $container.offset().left + (parseFloat($container.css("borderLeftWidth")) || 0);
         };
 
         plugin.calculateDynamicSubmenuWidths = function(anchor) {
@@ -344,13 +377,13 @@
             // apply dynamic width and sub menu position (only to top level mega menus)
             if (isTopLevelMegamenu && plugin.settings.panel_width) {
                 if (isDesktop) {
-                    const submenu_offset = $menu.offset();
+                    const origin_left = getSubmenuOriginLeft($submenu);
 
                     if ( plugin.settings.panel_width === '100vw' ) {
                         const target_offset = $('body').offset();
 
                         $submenu.css({
-                            left: (target_offset.left - submenu_offset.left) + "px"
+                            left: (target_offset.left - origin_left) + "px"
                         });
                     } else {
                         const $panel_width_el = resolveWidthEl(plugin.settings.panel_width);
@@ -358,7 +391,7 @@
                         if ( $panel_width_el.length > 0 ) {
                             $submenu.css({
                                 width: $panel_width_el.outerWidth(),
-                                left: ($panel_width_el.offset().left - submenu_offset.left) + "px"
+                                left: ($panel_width_el.offset().left - origin_left) + "px"
                             });
                         }
                     }
@@ -895,6 +928,7 @@
             $menu.removeAttr('role');
             $menu.removeAttr('aria-modal');
             $menu.removeAttr('aria-hidden');
+            $menu.removeAttr('aria-label');
             $menu.trigger("mmm:switchToDesktop");
         };
 
@@ -905,6 +939,11 @@
                 $menu.attr('role', 'dialog');
                 $menu.attr('aria-modal', 'true');
                 $menu.attr('aria-hidden', 'true');
+
+                // dialogs must have an accessible name (WCAG 4.1.2).
+                if ($menu.attr('data-mobile-label')) {
+                    $menu.attr('aria-label', $menu.attr('data-mobile-label'));
+                }
             }
 
             plugin.bindMegaMenuEvents();
@@ -1023,7 +1062,7 @@
         };
 
         plugin.toggleBarForceWidth = function() {
-            const $force_width_el = $(plugin.settings.mobile_force_width);
+            const $force_width_el = safeSelect(plugin.settings.mobile_force_width);
 
             if ($force_width_el.length && ( plugin.settings.effect_mobile === "slide" || plugin.settings.effect_mobile === "disabled" ) ) {
                 const submenu_offset = $toggle_bar.offset();
@@ -1037,7 +1076,7 @@
         };
 
         plugin.doConsoleChecks = function() {
-            if (plugin.settings.mobile_force_width !== "false" && ! $(plugin.settings.mobile_force_width).length && ( plugin.settings.effect_mobile === "slide" || plugin.settings.effect_mobile === "disabled" ) ) {
+            if (plugin.settings.mobile_force_width !== "false" && ! safeSelect(plugin.settings.mobile_force_width).length && ( plugin.settings.effect_mobile === "slide" || plugin.settings.effect_mobile === "disabled" ) ) {
                 console.warn('Max Mega Menu #' + $wrap.attr('id') + ': Mobile Force Width element (' + plugin.settings.mobile_force_width + ') not found');
             }
 

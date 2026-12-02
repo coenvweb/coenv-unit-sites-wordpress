@@ -202,6 +202,27 @@ settings_fields( 'nestedpages-posttypes' );
 					</div><!-- .row -->
 				</li>
 				<?php endif; ?>
+				
+				<li>
+					<div class="row">
+						<div class="description">
+							<p><strong><?php _e('Hide Post Information', 'wp-nested-pages'); ?></strong><br>
+							<?php _e('By default, the author, date, and Yoast status (if active) are displayed.', 'wp-nested-pages'); ?><br><br>
+							</p>
+						</div>
+						<div class="field">
+							<div class="nestedpages-checklist-field">
+								<label><input type="checkbox" name="nestedpages_posttypes[<?php echo esc_attr($type->name); ?>][hide_information][author]" value="true" <?php if ( array_key_exists('author', $type->hide_information) ) echo 'checked'; ?> /><?php _e('Author', 'wp-nested-pages'); ?></label>
+
+								<label><input type="checkbox" name="nestedpages_posttypes[<?php echo esc_attr($type->name); ?>][hide_information][date]" value="true" <?php if ( array_key_exists('date', $type->hide_information) ) echo 'checked'; ?> /><?php _e('Date', 'wp-nested-pages'); ?></label>
+
+								<?php if ( $this->integrations->plugins->yoast->installed ) : ?>
+								<label><input type="checkbox" name="nestedpages_posttypes[<?php echo esc_attr($type->name); ?>][hide_information][yoast]" value="true" <?php if ( array_key_exists('yoast', $type->hide_information) ) echo 'checked'; ?> /><?php _e('Yoast Status', 'wp-nested-pages'); ?></label>
+								<?php endif; ?>
+							</div>
+						</div>
+					</div><!-- .row -->
+				</li>
 
 				<li>
 					<div class="row">
@@ -317,10 +338,10 @@ settings_fields( 'nestedpages-posttypes' );
 								<label><?php _e('Initial Order By:', 'wp-nested-pages'); ?></label>
 								<select name="nestedpages_posttypes[<?php echo esc_attr($type->name); ?>][sort_options][orderby][initial]">
 									<?php
-										$options = array(
+										$options = [
 											'date' => __('Date', 'wp-nested-pages'),
 											'title' => __('Title', 'wp-nested-pages')
-										);
+										];
 										$out = '<option value="">' . __('Default (Menu Order)', 'wp-nested-pages') . '</option>';
 										foreach ( $options as $key => $option ){
 											$out .= '<option value="' . $key . '"';
@@ -340,14 +361,14 @@ settings_fields( 'nestedpages-posttypes' );
 								<label><?php _e('Initial Order:', 'wp-nested-pages'); ?></label>
 								<select name="nestedpages_posttypes[<?php echo esc_attr($type->name); ?>][sort_options][order][initial]">
 									<?php
-										$options = array(
+										$options = [
 											'ASC' => __('Ascending', 'wp-nested-pages'),
 											'DESC' => __('Descending', 'wp-nested-pages')
-										);
+										];
 										$out = '';
 										foreach ( $options as $key => $option ){
 											$out .= '<option value="' . $key . '"';
-											if ( $this->post_type_repo->defaultSortOption($type->name, 'initial_order') == $key) $out .= ' selected';
+											if ( $this->post_type_repo->defaultSortOption($type->name, 'order') == $key) $out .= ' selected';
 											$out .= '>' . esc_html($option) . '</option>';
 										}
 										echo $out;
@@ -374,6 +395,7 @@ settings_fields( 'nestedpages-posttypes' );
 					</div>
 					<div class="field">
 						<div class="nestedpages-sort-options-selection">
+							<input type="hidden" name="nestedpages_posttypes[<?php echo esc_attr($type->name); ?>][bulk_edit_roles][]" value="" />
 							<?php foreach ( $this->user_repo->allRoles([]) as $role ) : ?>
 							<label>
 								<input type="checkbox" name="nestedpages_posttypes[<?php echo esc_attr($type->name); ?>][bulk_edit_roles][]" value="<?php echo $role['name']; ?>" <?php if ( $this->post_type_repo->roleCanBulkEdit($type->name, $role['name']) ) echo 'checked'; ?> />

@@ -22,6 +22,10 @@ Hat tips
 	* Thomas Parisot <http://oncle-tom.net>
 **/
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 
 class sem_follow_comment {
 	/**

@@ -47,7 +47,8 @@ class URE_Ajax_Processor {
             'grant_roles',
             'get_grant_roles',
             'add_role_to_user',
-            'revoke_role_from_user'
+            'revoke_role_from_user',
+	    'get_users_without_role'
         );
         if ( in_array( $this->action, $promote_users_actions ) ) {
             $cap = 'promote_users';
@@ -220,14 +221,18 @@ class URE_Ajax_Processor {
             return $answer;
         }
                 
-        $users = $assign_role->get_users_without_role();        
+        $users = $assign_role->get_users_without_role();
         $answer = array(
-            'result'=>'success', 
-            'users'=>$users, 
-            'new_role'=>$new_role, 
+            'result'=>'success',
+            'users'=>$users,
+            'new_role'=>$new_role,
             'message'=>'success'
             );
-        
+        // A Pro add-on (User Role Auto-Expire) may attach its part to this dialog submission:
+        // validate the posted expiration block and save the per-user rules. A callback may
+        // replace the whole $answer with array('result'=>'error', 'message'=>...) to abort.
+        $answer = apply_filters( 'ure_no_role_users_answer', $answer );
+
         return $answer;
     }
     // end of get_users_without_role()
@@ -277,8 +282,20 @@ class URE_Ajax_Processor {
 	}
 	// phpcs:enable
 
+        // The Role Auto-Expire Pro add-on validates the posted expiration data here and can
+        // abort the operation BEFORE any role is granted.
+        $pre_check = apply_filters( 'ure_grant_roles_pre_check', null, $users, $primary_role, $other_roles );
+        if ( is_array( $pre_check ) && isset( $pre_check['result'] ) && $pre_check['result']==='error' ) {
+            return $pre_check;
+        }
+
         $answer = URE_Grant_Roles::grant_roles( $users, $primary_role, $other_roles );
-        
+
+        if ( is_array( $answer ) && isset( $answer['result'] ) && $answer['result']!=='error' ) {
+            // The add-on saves the per-user expiration rules for the just granted roles.
+            $answer = apply_filters( 'ure_grant_roles_answer', $answer, $users, $primary_role, $other_roles );
+        }
+
         return $answer;
         
     }

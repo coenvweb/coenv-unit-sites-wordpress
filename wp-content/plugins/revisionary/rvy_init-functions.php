@@ -28,6 +28,14 @@ function _rvy_rest_prepare($response, $post, $request) {
 		return $response;
 	}
 
+	// Gutenberg's post-save notice uses REST link directly, without adding preview=true.
+	// Restrict this editor URL adjustment to authenticated edit-context responses.
+	if (is_user_logged_in() && ('edit' === $request->get_param('context'))
+	    && isset($response->data['link'])
+	) {
+		$response->data['link'] = rvy_preview_url($post);
+	}
+
 	if ($type_obj = get_post_type_object($post->post_type)) {
 		$rest_base = ! empty( $type_obj->rest_base ) ? $type_obj->rest_base : $type_obj->name;
 		$namespace = ! empty( $type_obj->rest_namespace ) ? $type_obj->rest_namespace : 'wp/v2';
@@ -93,7 +101,7 @@ function _revisionary_publish_scheduled_cron($revision_id) {
 
 function _revisionary_action_scheduler_publish_scheduled($revision_id = 0) {
 	if (rvy_get_option('scheduled_revisions')) {
-		revisionary_publish_scheduled(['revision_id' => (int) $revision_id]);
+		revisionary_publish_scheduled(['revision_id' => (int) $revision_id, 'throw_on_error' => true]);
 	}
 }
 
@@ -185,10 +193,14 @@ function rvy_ajax_handler() {
 
 				case 'author_select':
 					if (!empty($_REQUEST['rvy_selection'])) {							// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.NonceVerification.Missing
-						check_ajax_referer('author_select', '_rvynonce');
+						check_ajax_referer('author_select_' . $post_id, '_rvynonce');
 						
 						if (current_user_can('edit_post', $post_id)) {
-							update_post_meta($post_id, '_rvy_author_selection', (int) $_REQUEST['rvy_selection']);  // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.NonceVerification.Missing
+              if (!rvy_can_select_revision_author($post_id, (int) $_REQUEST['rvy_selection'])) {
+                   wp_die(esc_html__('You are not allowed to change the author of this revision.', 'revisionary'), '', ['response' => 403]);
+              } else {
+							    rvy_set_revision_author($post_id, (int) $_REQUEST['rvy_selection']);  // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.NonceVerification.Missing
+              }
 						}
 					}
 
@@ -533,6 +545,16 @@ function rvy_configuration_late_init() {
 }
 
 // auto-define the Revisor role to include custom post type capabilities equivalent to those added for post, page in rvy_add_revisor_role()
+/** Native custom-type role additions, shared with callers that must review proposed grants. */
+function rvy_custom_type_rolecaps($post_type, $type_obj, $listing_only = false) {
+    $cap = $type_obj->cap;
+    $caps = $listing_only ? [] : array_fill_keys([$cap->read_private_posts, $cap->edit_posts, $cap->edit_others_posts, "delete_{$post_type}s"], true);
+    foreach (['edit_published_posts', 'edit_private_posts'] as $property) {
+        if (!empty($cap->$property)) { $caps[str_replace('edit_', 'list_', $cap->$property)] = true; }
+    }
+    return $caps;
+}
+
 function rvy_add_revisor_custom_caps() {
 	if ( ! rvy_get_option( 'revisor_role_add_custom_rolecaps' ) )
 		return;
@@ -551,18 +573,7 @@ function rvy_add_revisor_custom_caps() {
 	if ( isset( $wp_roles->roles['revisor'] ) ) {
 		if ($custom_types) {
 			foreach( $custom_types as $post_type => $type_obj ) {
-				$cap = $type_obj->cap;	
-				$custom_caps = array_fill_keys( array( $cap->read_private_posts, $cap->edit_posts, $cap->edit_others_posts, "delete_{$post_type}s" ), true );
-
-				if (!empty($type_obj->cap->edit_published_posts)) {
-					$list_published_cap = str_replace('edit_', 'list_', $type_obj->cap->edit_published_posts);
-					$custom_caps[$list_published_cap] = true;
-				}
-
-				if (!empty($type_obj->cap->edit_private_posts)) {
-					$list_private_cap = str_replace('edit_', 'list_', $type_obj->cap->edit_private_posts);
-					$custom_caps[$list_private_cap] = true;
-				}
+				$custom_caps = rvy_custom_type_rolecaps($post_type, $type_obj);
 
 				$wp_roles->roles['revisor']['capabilities'] = array_merge( $wp_roles->roles['revisor']['capabilities'], $custom_caps );
 				$wp_roles->role_objects['revisor']->capabilities = array_merge( $wp_roles->role_objects['revisor']->capabilities, $custom_caps );
@@ -573,18 +584,7 @@ function rvy_add_revisor_custom_caps() {
 	if ( isset( $wp_roles->roles['contributor'] ) ) {
 		if ($custom_types) {
 			foreach( $custom_types as $post_type => $type_obj ) {
-				$cap = $type_obj->cap;	
-				$custom_caps = [];
-				
-				if (!empty($type_obj->cap->edit_published_posts)) {
-					$list_published_cap = str_replace('edit_', 'list_', $type_obj->cap->edit_published_posts);
-					$custom_caps[$list_published_cap] = true;
-				}
-
-				if (!empty($type_obj->cap->edit_private_posts)) {
-					$list_private_cap = str_replace('edit_', 'list_', $type_obj->cap->edit_private_posts);
-					$custom_caps[$list_private_cap] = true;
-				}
+				$custom_caps = rvy_custom_type_rolecaps($post_type, $type_obj, true);
 
 				$wp_roles->roles['contributor']['capabilities'] = array_merge( $wp_roles->roles['contributor']['capabilities'], $custom_caps );
 				$wp_roles->role_objects['contributor']->capabilities = array_merge( $wp_roles->role_objects['contributor']->capabilities, $custom_caps );
@@ -1193,6 +1193,22 @@ function rvy_check_duplicate_mail($new_msg, $sent_mail, $buffer) {
  * 		notification_class : notification class
  */
 function rvy_mail( $address, $title, $message, $args ) {
+    if (!rvy_get_option('use_notification_buffer')) {
+        return rvy_deliver_mail($address, $title, $message, $args);
+    }
+    require_once __DIR__ . '/mail-buffer_rvy.php';
+    $delivered = _rvy_mail_with_lock(static function () use ($address, $title, $message, $args) {
+        rvy_deliver_mail($address, $title, $message, $args, true);
+        return true;
+    });
+    if (false === $delivered) {
+        // Preserve direct delivery on unsupported databases or lock timeout.
+        // The fallback reads history and uses a compare-and-swap append.
+        rvy_deliver_mail($address, $title, $message, $args, false, true);
+    }
+}
+
+function rvy_deliver_mail( $address, $title, $message, $args, $locked = false, $lock_failed = false ) {
 	/*
 	 * [wp-cron action checks wp_option revisionary_mail_buffer. If wait time has elapsed, send buffered emails (up to limit per minute)]
 	 * 
@@ -1215,7 +1231,9 @@ function rvy_mail( $address, $title, $message, $args ) {
 
 	$new_msg = array_merge($send, ['time' => strtotime(current_time( 'mysql' )), 'time_gmt' => time()], $args);
 
-	if (!$buffer_status = rvy_mail_check_buffer($new_msg)) {
+    $buffer_status = $locked ? _rvy_mail_check_buffer_locked($new_msg)
+        : ($lock_failed ? (object) ['sent_mail' => (array) get_option('revisionary_sent_mail', []), 'buffer' => (array) get_option('revisionary_mail_buffer', [])] : rvy_mail_check_buffer($new_msg));
+	if (!$buffer_status) {
 		$buffer_status = (object)[];
 	}
 
@@ -1240,8 +1258,12 @@ function rvy_mail( $address, $title, $message, $args ) {
 				$buffer_status->sent_mail = [];
 			}
 
-			$buffer_status->sent_mail[]= $new_msg;
-			update_option('revisionary_sent_mail', $buffer_status->sent_mail);
+            if ($locked || $lock_failed) {
+                _rvy_mail_append_history($new_msg);
+            } else {
+			    $buffer_status->sent_mail[]= $new_msg;
+			    update_option('revisionary_sent_mail', $buffer_status->sent_mail);
+            }
 		}
 	}
 }
